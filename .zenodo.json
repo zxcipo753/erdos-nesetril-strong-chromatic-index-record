@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "resource_type": {
+      "id": "publication-preprint"
+    },
+    "title": "Boundary variance and upper bounds for the strong chromatic index",
+    "publication_date": "2026-12-10",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0009-2486-2485"
+            }
+          ]
+        },
+        "affiliations": []
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Peiwei",
+          "family_name": "Wu",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0008-3096-1669"
+            }
+          ]
+        },
+        "affiliations": []
+      }
+    ],
+    "contributors": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0009-2486-2485"
+            }
+          ]
+        },
+        "role": {
+          "id": "contactperson"
+        },
+        "affiliations": []
+      }
+    ],
+    "publisher": "Zenodo",
+    "description": "<p>For finite simple graphs of sufficiently large maximum degree Δ, an ordered star-forest construction gives a strong chromatic index at most 1.333167Δ² with the strong-clique coefficient 2607/1987. Under the strong-clique coefficient 5/4, the bound is 1.332875Δ² and a second choice of parameters gives 1.332838Δ². The corresponding fractional bounds hold at every maximum degree. Squared boundary degrees control both detector variance and the number of forbidden colors in a Hall extension.</p><p>Diffuse edges induce a conflict subgraph colorable with at most (21/16)Δ² colors. Regular dyadic constructions give the exact asymptotic coefficient 4/3 for unfiltered reweighting of the star forests. The symplectic generalized quadrangle gives asymptotic sharpness of complement matching even for fractional coloring. Random thinning preserves all limiting fixed-order rooted neighborhood densities while making the strong-clique number subquadratic.</p>",
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "version": "1.0.0",
+    "subjects": [
+      {
+        "subject": "strong chromatic index"
+      },
+      {
+        "subject": "induced matching"
+      },
+      {
+        "subject": "fractional coloring"
+      },
+      {
+        "subject": "star forest"
+      },
+      {
+        "subject": "local lemma"
+      },
+      {
+        "subject": "MSC 2020: 05C15"
+      },
+      {
+        "subject": "MSC 2020: 05C70"
+      }
+    ]
+  },
+  "files": {
+    "enabled": true,
+    "default_preview": "erdos_nesetril_strong_chromatic_index_record.pdf"
+  }
+}
