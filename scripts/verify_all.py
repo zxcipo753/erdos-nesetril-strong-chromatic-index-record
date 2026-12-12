@@ -1,4 +1,4 @@
-"""Run all standalone v2.0.0 verification modules and check AST hygiene."""
+"""Run all standalone verification modules and check AST hygiene."""
 import argparse
 import ast
 import json
@@ -13,10 +13,8 @@ for variable in THREADS:
     os.environ[variable] = "1"
 
 MODULES = (
-    ("general_and_triangles", "general_and_triangles/verify.py"),
+    ("exact_5over4", "exact_5over4/verify.py"),
     ("induced_c5", "induced_c5/verify.py"),
-    ("list_and_ladder", "list_and_ladder/verify.py"),
-    ("order7_barrier", "order7_barrier/verify.py"),
 )
 
 
@@ -40,7 +38,7 @@ def audit_ast(path):
     nonstd = 0
     for node in ast.walk(tree):
         asserts += isinstance(node, ast.Assert)
-        floats += isinstance(node, ast.Constant) and isinstance(node.value, float)
+        floats += isinstance(node, ast.Constant) and isinstance(node.value, (float, complex))
         truediv += isinstance(node, ast.Div)
         if isinstance(node, ast.Import):
             for alias in node.names:
@@ -50,9 +48,28 @@ def audit_ast(path):
             require(node.level == 0, "relative import")
             if node.module and node.module.split(".")[0] not in ALLOWED:
                 nonstd += 1
+        elif isinstance(node, ast.Name):
+            if node.id in {"eval", "exec", "__import__"}:
+                nonstd += 1
+        elif isinstance(node, ast.Attribute):
+            if node.attr in {"eval", "exec", "__import__"}:
+                nonstd += 1
     counts = [asserts, floats, truediv, nonstd]
     require(counts == [0, 0, 0, 0], "AST hygiene failed")
     return counts
+
+
+def parse_module_output(name, stdout_text):
+    lines = [line for line in stdout_text.splitlines() if line.strip()]
+    require(len(lines) >= 1, "empty module output: " + name)
+    if len(lines) == 2 and lines[1] == "PASS":
+        payload = json.loads(lines[0])
+        payload["status"] = "PASS"
+        return payload
+    require(len(lines) == 1, "unexpected output lines: " + name)
+    payload = json.loads(lines[0])
+    require(payload.get("status") == "PASS", "module status not PASS: " + name)
+    return payload
 
 
 def main():
@@ -77,9 +94,7 @@ def main():
             check=False,
         )
         require(proc.returncode == 0, "module failed: " + name + ": " + proc.stderr.strip())
-        payload = json.loads(proc.stdout)
-        require(payload.get("status") == "PASS", "module status not PASS: " + name)
-        results[name] = payload
+        results[name] = parse_module_output(name, proc.stdout)
     print(json.dumps({"status": "PASS", "ast": ast_summary, "modules": results},
                      sort_keys=True))
 

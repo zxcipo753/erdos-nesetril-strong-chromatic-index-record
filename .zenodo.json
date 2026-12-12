@@ -3,7 +3,7 @@
     "resource_type": {
       "id": "publication-preprint"
     },
-    "title": "Strong edge coloring near 5Δ²/4: a general 1.2529Δ² bound, exact 5/4 for sparse-triangle graphs, and 1.2217Δ² without induced five-cycles",
+    "title": "The asymptotic Erdős–Nešetřil conjecture: exact 5Δ²/4 strong clique reciprocal inequality, rigidity, and induced five-cycles",
     "publication_date": "2026-12-12",
     "creators": [
       {
@@ -55,7 +55,7 @@
       }
     ],
     "publisher": "Zenodo",
-    "description": "<p>For finite simple graphs of maximum degree Δ, every strong clique Q satisfies ∑<sub>e∈Q</sub> (2c<sub>*</sub>Δ² − d<sub>e</sub> − 1)<sup>−1</sup> ≤ 1, where d<sub>e</sub> is the degree in the square of the line graph and c<sub>*</sub> = 72588437007238032873/57937000000000000000 ≈ 1.25288567. Consequently the strong clique number is at most ⌊c<sub>*</sub>Δ²⌋. The strong chromatic index is at most c<sub>*</sub>Δ² + O(Δ log(2Δ)), and the list bound has an additional O(log(2 + |V(G)|)) term.</p><p>The reciprocal coefficient is exactly 5/4 when each triangle contains at most one edge of Q. Equality characterizes balanced independent blow-ups of a five-cycle. If each edge belongs to at most k triangles, the quadratic term can be reduced to 5Δ²/4 + 128kΔ whenever smaller. For k = o(Δ) this gives the sharp leading constant 5/4 for ordinary coloring and for lists when log(2 + |V(G)|) = o(Δ²).</p><p>Counting disjoint pairs on induced five-cycles gives coefficient 1.2216587065 for graphs without induced five-cycles, less than 1.22165871. If an edge set of maximum degree r meets every induced five-cycle, the coefficient is at most min{1.2216587065 + 35r/(4Δ), 1.224223409 + 31r/(5Δ)}, strictly below 5/4 for r ≤ Δ/241. A violation of the reciprocal inequality at 5/4 requires more than (25776591/1400000000)Δ⁵/25 induced five-cycles containing a disjoint pair of clique edges.</p><p>The uncolored order-seven system has c₇ ≥ 1.25393019232285. The eight-vertex cubic Möbius ladder violates the induced-path matrix bound with normalized spectral radius (1 + √15)/9, yet all its unequal complete independent blow-ups satisfy the reciprocal inequality at 5/4. Directed transition capacities strictly improve on row-constant and two-rate tests with arbitrary vertex potentials and independent-set weights at every finite depth.</p>",
+    "description": "<p>Every finite simple graph G of maximum degree Δ ≥ 1 has strong chromatic index at most 5Δ²/4 + O(Δ log(2Δ)), uniformly in the number of vertices. Balanced independent blow-ups of the five-cycle attain the leading coefficient. This proves the asymptotic Erdős–Nešetřil conjecture. For strong list edge coloring the bound has an additional O(log(2 + |V(G)|)) term.</p><p>For each edge e, let d<sub>e</sub> be its degree in the square of the line graph. Every strong clique Q satisfies ∑<sub>e∈Q</sub> (5Δ²/2 − d<sub>e</sub> − 1)<sup>−1</sup> ≤ 1 and |Q| ≤ ⌊5Δ²/4⌋. For q = |Q| &gt; 0, put δ = (∑<sub>v</sub> r<sub>v</sub>(Δ − r<sub>v</sub>) + 6T)/(2qΔ), where r<sub>v</sub> counts incident edges of Q and T counts triangles contained in Q. The reciprocal sum is at most 1 − δ/37500 and q/Δ² is at most 5/4 − δ/200. Equality in the reciprocal bound at 1 or in the size bound at 5Δ²/4 characterizes the full edge set of a component obtained by replacing each vertex of a five-cycle by an independent set of size Δ/2 and each link by a complete bipartite graph.</p><p>A weighted count of disjoint edge pairs on induced five-cycles gives the coefficient 1.2216587065 for clique size and for ordinary and list coloring in their absence. If an edge set of maximum degree r meets every induced five-cycle, the coloring coefficient is at most min{1.2216587065 + 35r/(4Δ), 1.224223409 + 31r/(5Δ)}. This is strictly below 5/4 for r ≤ Δ/241.</p>",
     "rights": [
       {
         "id": "cc-by-4.0"
@@ -66,7 +66,7 @@
         "id": "eng"
       }
     ],
-    "version": "2.0.0",
+    "version": "3.0.0",
     "subjects": [
       {
         "subject": "strong chromatic index"
@@ -102,7 +102,7 @@
     "related_identifiers": [
       {
         "scheme": "url",
-        "identifier": "https://github.com/zxcipo753/erdos-nesetril-strong-chromatic-index-record/releases/tag/v2.0.0",
+        "identifier": "https://github.com/zxcipo753/erdos-nesetril-strong-chromatic-index-record/releases/tag/v3.0.0",
         "relation_type": {
           "id": "issupplementedby"
         },

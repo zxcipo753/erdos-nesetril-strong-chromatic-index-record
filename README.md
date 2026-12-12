@@ -1,66 +1,82 @@
-# Strong edge coloring near 5Δ²/4: a general 1.2529Δ² bound, exact 5/4 for sparse-triangle graphs, and 1.2217Δ² without induced five-cycles
+# The asymptotic Erdős–Nešetřil conjecture: exact 5Δ²/4 strong clique reciprocal inequality, rigidity, and induced five-cycles
 
-[Qian Peng](https://orcid.org/0009-0009-2486-2485) (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) · 2026-12-12 · Version 2.0.0
+[Qian Peng](https://orcid.org/0009-0009-2486-2485) (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) · December 12, 2026
 
-[Preprint](erdos_nesetril_strong_chromatic_index_record.pdf) · [LaTeX source](erdos_nesetril_strong_chromatic_index_record.tex) · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25033813) · [Citation metadata](CITATION.cff)
+[Release 3.0.0](https://github.com/zxcipo753/erdos-nesetril-strong-chromatic-index-record/releases/tag/v3.0.0) · [Zenodo concept DOI 10.5281/zenodo.25033813](https://doi.org/10.5281/zenodo.25033813) · [Manuscript source](erdos_nesetril_strong_chromatic_index_record.tex) · [Citation](CITATION.cff)
 
-## Results
-
-For a finite simple graph of maximum degree Δ, let H = L(G)² and let dₑ be the degree of e in H. For every clique Q of H the paper proves
+Every finite simple graph of maximum degree at most $\Delta\ge 1$ admits a strong edge coloring with at most
 
 $$
-\Phi(Q;c_*)=\sum_{e\in Q}\frac{1}{2c_*\Delta^2-d_e-1}\le 1,
-\qquad c_*=\frac{72588437007238032873}{57937000000000000000}\approx1.2528856690411660.
+\frac54\Delta^2+O(\Delta\log(2\Delta))
 $$
 
-The strong clique number is at most $\lfloor c_*\Delta^2\rfloor$. The ordinary strong coloring bound adds O(Δ log(2Δ)) to the quadratic term. The list bound adds a further O(log(2 + |V(G)|)), giving the same leading coefficient when log(2 + |V(G)|) = o(Δ²).
+colors, uniformly in the number of vertices. This proves the asymptotic Erdős–Nešetřil conjecture. Balanced independent blow-ups of a five-cycle show that $5/4$ is sharp. The exact finite coloring conjecture remains open.
 
-| Hypothesis | Quadratic term |
-| --- | --- |
-| General | $c_*\Delta^2$ |
-| At most k triangles per edge | $\min\{c_*\Delta^2,5\Delta^2/4+128k\Delta\}$ |
-| Triangle-free or satisfying the mixed five-cycle tests | $5\Delta^2/4$ |
-| No induced five-cycle | $1.2216587065\Delta^2$ |
+## The reciprocal inequality
 
-- **Triangle defects.** Color Q red. If every triangle contains at most one red edge, the reciprocal inequality holds at 5/4 with equality precisely on a complete balanced five-cycle blow-up component. For q red edges and h pairs of red edges on triangles, the local coefficient is 5/4 + 128h/(qΔ). A red-blue boundary count of at least 10⁸h suffices for 5/4. The ordinary leading constant is sharp for k = o(Δ).
-- **Induced pentagons.** A reciprocal violation at 5/4 requires more than (25776591/1400000000)Δ⁵/25 induced five-cycles containing disjoint edges of Q. Sparse incidence and a dense complete-link condition can be used on different cliques. If an edge set of maximum degree r meets all induced five-cycles, the coloring coefficient is at most min{1.2216587065 + 35r/(4Δ), 1.224223409 + 31r/(5Δ)}, below 5/4 for r ≤ Δ/241.
-- **Lists.** With $D=2\Delta^2$, $s=2^{14}\lceil\log_2 D\rceil\lceil\sqrt D\rceil$, $K=\lceil c\Delta^2\rceil$, $B=As$ and $t=\max\{B,4\lceil\log_2\max(2,|E(G)|)\rceil\}$, the list bound is $\min\{D,K+B+8t\}$. Use A = 4 in the first three rows and A = 5 in the last. The ordinary bounds are capped at D and use K + 2s or K + 10s, respectively. Local partitions and four-cycle-rich graphs with an orientable sparse remainder give order-independent list estimates.
-- **Obstructions.** The uncolored order-seven relaxation has coefficient at least 1.25393019232285. The cubic Möbius ladder on eight vertices is minimal in order and maximum degree for failure of the path-matrix half bound. Its unit ratio is 8/15 and its spectral ratio is (1 + √15)/9. All unequal complete independent blow-ups still satisfy the 5/4 reciprocal test. Directed capacities on a two-core family succeed at K = 308n where even K = 308n + n/8 fails for two-rate transitions with arbitrary potentials and independent-set weights at every finite depth.
+Write $H=L(G)^2$ and $d_e=\deg_H(e)$. A strong clique $Q$ is a set of pairwise conflicting edges of $G$. Theorem 1 gives
 
-The universal 5/4 inequality and the general Erdős–Nešetřil conjecture remain open in this work.
+$$
+\Phi(Q;5/4)=\sum_{e\in Q}\frac{1}{(5/2)\Delta^2-d_e-1}\le1,
+\qquad |Q|\le\left\lfloor\frac54\Delta^2\right\rfloor.
+$$
 
-## Reproduce the finite checks
+Equality in the first inequality or at the unrounded size $5\Delta^2/4$ holds precisely when $Q$ is the entire edge set of a component obtained from a five-cycle by replacing each vertex by $\Delta/2$ independent vertices and each link by a complete bipartite graph.
 
-Use Python 3.9 or newer from the repository root with the release data in place. All five scripts use only the standard library.
+For $q=|Q|>0$, let $r_v$ count edges of $Q$ incident with $v$ and let $T_3$ count triangles with all three edges in $Q$. The quantitative bounds are
+
+$$
+\delta_Q=\frac{\sum_v r_v(\Delta-r_v)+6T_3}{2q\Delta},
+\qquad
+\frac{q}{\Delta^2}\le\frac54-\frac{\delta_Q}{200},
+\qquad
+\Phi(Q;5/4)\le1-\frac{\delta_Q}{37500}.
+$$
+
+Each denominator reflects the individual conflict degree. This information controls how many paths can move an uncolored vertex to the same destination. The proof derives the reciprocal bound from two moments of local counts on a uniformly chosen clique edge.
+
+## Coloring and induced five-cycles
+
+Let $D=2\Delta^2$, $\ell=\lceil\log_2 D\rceil$, $s=2^{14}\ell\lceil\sqrt D\rceil$, $B_A=As$, $m=|E(G)|$ and $t_A(m)=\max\{B_A,4\lceil\log_2\max(2,m)\rceil\}$. Both bounds in each row may also be capped at $D$.
+
+| Graph class | $K$ | Ordinary strong coloring | Strong list coloring |
+| --- | --- | --- | --- |
+| All simple graphs | $\lceil 5\Delta^2/4\rceil$ | $K+2s$ | $K+B_4+8t_4(m)$ |
+| No induced five-cycle | $\lceil 1.2216587065\Delta^2\rceil$ | $K+2B_5$ | $K+B_5+8t_5(m)$ |
+
+The general list estimate has leading coefficient $5/4$ whenever $\log(2+|V(G)|)=o(\Delta^2)$. In the second row the strong clique number is at most $\lfloor1.2216587065\Delta^2\rfloor$. If a set of edges of maximum degree $r$ meets every induced five-cycle, the coloring bounds of that row hold with
+
+$$
+K=\left\lceil\min\left\{1.2216587065\Delta^2+\frac{35}{4}r\Delta,\,
+1.224223409\Delta^2+\frac{31}{5}r\Delta\right\}\right\rceil.
+$$
+
+The coefficient before rounding is below $5/4$ for $r\le\Delta/241$.
+
+## Reproducing the finite calculations
+
+Use Python 3.9 or later from the repository root. Only the standard library is required.
 
 ```sh
 python3 -I -B -W error scripts/verify_all.py --mode fast
 python3 -I -B -W error scripts/verify_all.py --mode full
 ```
 
-Run the modules separately with the following commands. Each also accepts `--mode fast`.
+Each module also runs independently with the same mode options. Both modes check all five integer identities in Section 4 and both weighted inequalities in Section 6.
 
-```sh
-python3 -I -B -W error scripts/general_and_triangles/verify.py --mode full
-python3 -I -B -W error scripts/induced_c5/verify.py --mode full
-python3 -I -B -W error scripts/list_and_ladder/verify.py --mode full
-python3 -I -B -W error scripts/order7_barrier/verify.py --mode full
-```
+- [Exact reciprocal bound](scripts/exact_5over4/verify.py) expands the [integer certificate](scripts/exact_5over4/certificate.txt) over 23,790 colored patterns, checking all 118,950 coefficients, the zero sets and the positive margins. Full mode additionally tests 49,829 maximal strong cliques in 33,861 labeled graphs on two through six vertices with at least one edge. There are 84 reciprocal equalities. This module has 36 negative controls.
+- [Induced five-cycles](scripts/induced_c5/verify.py) contains the two marked tables and accounts for the entire negative coefficient mass in each. Full mode repeats the expansions using ordered flag pairs and a second labeling procedure. This module has 27 negative controls.
+- The [driver](scripts/verify_all.py) runs all 63 negative controls through the two modules. For each of the three files the syntax tree counts are `0/0/0/0` for assertions, floating-point or complex literals, true divisions, and disallowed imports or dynamic execution. The two modes produce the same JSON summary.
 
-Both modes check the exact coefficients, rational moments, positive semidefiniteness, small-host minimality and sextic majorization. The 93 negative controls split as 26 + 27 + 27 + 13 in module order. For each script the counts of assertions, float literals, true divisions and nonstandard imports are 0/0/0/0. The general graph reductions, equality arguments, moving-hole proof and probabilistic estimates are proved in the manuscript.
+The graph sweeps test examples. The manuscript proves the counting rules, moment estimates from the certified inequalities, regular completion, rigidity, and ordinary and list coloring arguments. There is no proof-assistant formalization.
 
-| SHA-256 input | Digest |
+| File or output | SHA-256 |
 | --- | --- |
-| `scripts/general_and_triangles/certificate.txt` | `2bef77916aa03049e1293469b2c226744feca58791b32eef6797afeb90a6614e` |
-| `scripts/order7_barrier/witness_order7.txt` | `bf1cfd580392c4ce8c26a479971c03e15d3d20cdcf1a956a0ad76a82e2a3e7ef` |
-| Unified JSON stdout, either mode | `8512253da362c378c9ca23fa0623df7c8230208ca74cd7eafa6d55e54fdb4100` |
-
-## Build
-
-```sh
-tectonic -X compile --keep-logs erdos_nesetril_strong_chromatic_index_record.tex
-```
+| `scripts/exact_5over4/certificate.txt` (21,648 lines, 2,142,417 bytes) | `32f5c388348a51e155c7335f5f029e8b75148d87fc55ffbbfb7e7f34151c5954` |
+| `scripts/exact_5over4/verify.py` | `cd985221bbb828d7aa54ded6088936de3b8294583603d25b0646615a6d191091` |
+| `scripts/induced_c5/verify.py` | `bc36f3ef9382df189893673d6abebbd4023b33ac9b9a80102b8864d83ec9e3b5` |
+| Unified JSON standard output in either mode | `02173b076a9b616d18d6b6eb114ddc10800d684c7d8bc76028f23c0ab28a885e` |
 
 ## Citation and license
 
-Please cite Qian Peng and Peiwei Wu, *Strong edge coloring near 5Δ²/4: a general 1.2529Δ² bound, exact 5/4 for sparse-triangle graphs, and 1.2217Δ² without induced five-cycles*, preprint, 2026. The [concept DOI](https://doi.org/10.5281/zenodo.25033813) covers all releases. The manuscript and accompanying materials are licensed under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
+Please cite Qian Peng and Peiwei Wu, *The asymptotic Erdős–Nešetřil conjecture: exact 5Δ²/4 strong clique reciprocal inequality, rigidity, and induced five-cycles*, preprint, 2026. The Zenodo concept DOI covers all releases. The manuscript and accompanying materials are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
