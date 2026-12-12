@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying preprint."
-title: "The asymptotic Erdős–Nešetřil conjecture: exact 5Δ²/4 strong clique reciprocal inequality, rigidity, and induced five-cycles"
+title: "The Erdős–Nešetřil conjecture for large maximum degree: exact parity-sharp strong edge coloring, reciprocal strong clique inequality, and induced five-cycles"
 authors:
   - given-names: Qian
     family-names: Peng
@@ -14,11 +14,11 @@ contact:
     family-names: Peng
     email: qianpeng@student.unimelb.edu.au
     orcid: "https://orcid.org/0009-0009-2486-2485"
-version: "3.1.0"
-date-released: "2026-12-12"
+version: "4.0.0"
+date-released: "2026-12-13"
 license: CC-BY-4.0
 repository-code: "https://github.com/zxcipo753/erdos-nesetril-strong-chromatic-index-record"
-url: "https://github.com/zxcipo753/erdos-nesetril-strong-chromatic-index-record/releases/tag/v3.1.0"
+url: "https://github.com/zxcipo753/erdos-nesetril-strong-chromatic-index-record/releases/tag/v4.0.0"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25033813"
@@ -36,7 +36,7 @@ keywords:
   - "MSC 2020: 05D40"
 preferred-citation:
   type: unpublished
-  title: "The asymptotic Erdős–Nešetřil conjecture: exact 5Δ²/4 strong clique reciprocal inequality, rigidity, and induced five-cycles"
+  title: "The Erdős–Nešetřil conjecture for large maximum degree: exact parity-sharp strong edge coloring, reciprocal strong clique inequality, and induced five-cycles"
   authors:
     - given-names: Qian
       family-names: Peng
@@ -47,8 +47,8 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
   month: 12
-  date-released: "2026-12-12"
-  version: "3.1.0"
+  date-released: "2026-12-13"
+  version: "4.0.0"
   doi: "10.5281/zenodo.25033813"
   url: "https://doi.org/10.5281/zenodo.25033813"
   notes: "Preprint. The DOI identifies the work across releases."

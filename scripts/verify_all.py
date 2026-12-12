@@ -1,6 +1,7 @@
 """Run all standalone verification modules and check AST hygiene."""
 import argparse
 import ast
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -13,8 +14,9 @@ for variable in THREADS:
     os.environ[variable] = "1"
 
 MODULES = (
-    ("exact_5over4", "exact_5over4/verify.py"),
-    ("induced_c5", "induced_c5/verify.py"),
+    ("exact_5over4", "exact_5over4/verify.py", True),
+    ("induced_c5", "induced_c5/verify.py", True),
+    ("exact_large_delta", "exact_large_delta/verify.py", False),
 )
 
 
@@ -66,10 +68,20 @@ def parse_module_output(name, stdout_text):
         payload = json.loads(lines[0])
         payload["status"] = "PASS"
         return payload
-    require(len(lines) == 1, "unexpected output lines: " + name)
-    payload = json.loads(lines[0])
-    require(payload.get("status") == "PASS", "module status not PASS: " + name)
-    return payload
+    if len(lines) == 1:
+        payload = json.loads(lines[0])
+        require(payload.get("status") == "PASS", "module status not PASS: " + name)
+        return payload
+    require(lines[-1] == "PASS", "module final line not PASS: " + name)
+    digest = hashlib.sha256(stdout_text.encode("utf-8")).hexdigest()
+    summary = {"status": "PASS", "lines": len(lines), "stdout_sha256": digest}
+    for line in lines:
+        if line.startswith("Named rejections "):
+            summary["negative_controls"] = int(line.split()[-1])
+        elif line.startswith("Totals "):
+            parts = [int(tok) for tok in line.split()[1:]]
+            summary["fixture_totals"] = parts
+    return summary
 
 
 def main():
@@ -84,11 +96,14 @@ def main():
         flags.insert(1, "-OO")
     elif sys.flags.optimize == 1:
         flags.insert(1, "-O")
-    for name, rel in MODULES:
+    for name, rel, uses_mode in MODULES:
         script = base.joinpath(rel)
         ast_summary[name] = audit_ast(script)
+        cmd = [sys.executable, *flags, str(script)]
+        if uses_mode:
+            cmd.extend(["--mode", mode])
         proc = subprocess.run(
-            [sys.executable, *flags, str(script), "--mode", mode],
+            cmd,
             capture_output=True,
             text=True,
             check=False,
