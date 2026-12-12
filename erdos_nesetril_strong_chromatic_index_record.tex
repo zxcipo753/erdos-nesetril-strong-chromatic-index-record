@@ -338,8 +338,8 @@ edges to colors. In Hall's condition, a vertex with many neighbors
 in the core has fewer edges in the exterior. The resulting quadratic
 saving pays for the crossing edges that could block a color on an
 entire deficient set. Two small odd-degree cases require exact
-incidence counts. Once all such cores have been removed, the fixed
-gap in the reciprocal sum gives paths of constant depth. The
+incidence counts. Once no clique exceeds the reciprocal threshold,
+the resulting fixed gap gives paths of constant depth. The
 Lov\'asz local lemma then disperses the uncolored vertices uniformly
 in the graph order. Section~\ref{sec:verification} describes the
 finite calculations and their scope.
@@ -2942,8 +2942,10 @@ nonedge, so within-part edges and chords cannot spoil a selected
 pair. Internal extra edges are charged at both endpoints in
 \eqref{eq:coreinc}.
 
-Once no core remains, the contrapositive of Lemma~\ref{lem:core}
-gives the fixed gap used in Lemma~\ref{lem:fixedslack}. Parity
+Once no strong clique exceeds $1-\alpha$ (which holds in particular
+whenever no core remains, by the contrapositive of Lemma~\ref{lem:core}),
+the terminal graph satisfies the fixed gap hypothesis of
+Lemma~\ref{lem:fixedslack}. Parity
 enters through \eqref{eq:cycleinverse}, \eqref{eq:coresigned}
 and the exact cases of Section~\ref{sec:oddcore}. No limiting
 argument is needed to remove an additive error. The numbers of
