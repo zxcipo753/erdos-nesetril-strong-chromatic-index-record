@@ -1,1390 +1,2598 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1.12in,top=0.97in,bottom=0.97in]{geometry}
+\usepackage[margin=1.08in,top=0.95in,bottom=0.95in]{geometry}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta}
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={Boundary variance and upper bounds for the strong chromatic index},
- pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Strong edge coloring of finite simple graphs},
- pdfkeywords={strong chromatic index, induced matching, fractional coloring, star forest, local lemma}}
+\hypersetup{pdftitle={Strong edge coloring near 5Δ²/4: a general 1.2529Δ² bound, exact 5/4 for sparse-triangle graphs, and 1.2217Δ² without induced five-cycles},
+  pdfauthor={Qian Peng and Peiwei Wu}}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\EE}{\mathbb E}
-\newcommand{\PP}{\mathbb P}
-\newcommand{\Var}{\operatorname{Var}}
-\newcommand{\cs}{\chi'_s}
-\newcommand{\cf}{\chi'_{f,s}}
-\newcommand{\cl}{\chi'_{\ell,s}}
-\newcommand{\cp}{\chi'_{P,s}}
-\newcommand{\ind}{\mathbf 1}
-\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\textup{arXiv:#1}}}
-\DeclareMathOperator{\Exp}{Exp}
-\definecolor{ringblue}{HTML}{265B78}
-\definecolor{ringgold}{HTML}{A76921}
-\definecolor{ringsage}{HTML}{547263}
-\raggedbottom
-\title{Boundary variance and upper bounds\\for the strong chromatic index}
-\author{Qian Peng\thanks{Corresponding author. Email:
- \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.}\\[-1pt]
- {\small\href{https://orcid.org/0009-0009-2486-2485}{ORCID 0009-0009-2486-2485}}
- \and Peiwei Wu\\[-1pt]
- {\small\href{https://orcid.org/0009-0008-3096-1669}{ORCID 0009-0008-3096-1669}}}
-\date{December 10, 2026}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\sci}{\chi'_s}
+\newcommand{\lci}{\chi'_{s,\ell}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\title{Strong edge coloring near $5\Delta^2/4$: a general $1.2529\Delta^2$ bound, exact $5/4$ for sparse-triangle graphs, and $1.2217\Delta^2$ without induced five-cycles}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 12, 2026}
+
 \begin{document}
 \maketitle
+
 \begin{abstract}
-We bound the strong chromatic index of a simple graph of sufficiently large maximum
-degree $\Delta$ by $1.333167\Delta^2$, improving Wang's $1.333168\Delta^2$ with the
-same strong-clique estimate of Kumar, Mohar and Pragada. With the $5\Delta^2/4$
-clique estimate of Lu, Qiao, Ying and Song, the coefficient becomes $1.332838$.
-Both fractional bounds hold at every maximum degree. In an ordered star forest,
-the variance of a stopping-time detector and the number of colors forbidden in
-a Hall extension are controlled by the same boundary degrees. This gives a
-larger saving, with coefficient $21/16$, on a subgraph defined by small exterior
-codegrees. A family of regular graphs gives the exact worst-case coefficient
-$4/3$ for unfiltered reweighting of the forests. Two further constructions
-show the precision of complement matching on strong conflict graphs and the
-insensitivity of fixed-order neighborhood densities to an asymptotically
-vanishing strong-clique fraction.
-\par\smallskip\noindent\emph{2020 Mathematics Subject Classification.}
-Primary 05C15. Secondary 05C70.
-\par\noindent\emph{Keywords.} Strong chromatic index, induced matching,
-fractional coloring, star forest, local lemma.
+For a finite simple graph of maximum degree $\Delta$ we prove
+$\sci(G)\le c_*\Delta^2+O(\Delta\log(2\Delta))$, where
+$c_*\approx1.2528856690411660$.
+The proof bounds a sum of reciprocals over every strong clique.
+Each denominator depends on the number of edges in conflict with
+the individual edge. The coefficient is exactly $5/4$ in this
+inequality when each triangle contains at most one clique edge,
+with equality characterized by balanced blow-ups of the five-cycle.
+If every edge belongs to at most $k$ triangles, the general quadratic
+term can be replaced by $5\Delta^2/4+128k\Delta$ whenever smaller.
+A second estimate counts disjoint pairs on induced five-cycles and
+gives coefficient $1.2216587065$ in their absence.
+We combine finite integer identities on marked graphs with a
+probabilistic argument that moves uncolored vertices along paths.
+The list bounds have an additional $O(\log(2+|V(G)|))$ term.
 \end{abstract}
 
-\section{Introduction}
-Two edges of a finite simple graph $G$ conflict if they meet or if an endpoint
-of one is adjacent to an endpoint of the other. Thus an independent set of
-$X=X_G=L(G)^2$ is an induced matching. Partitioning $E(G)$ into such matchings
-takes $\cs(G)=\chi(X)$ colors. Fractional and list coloring of $X$ give
-$\cf(G)$ and $\cl(G)$ respectively. Write $\Delta=\Delta(G)$. The independent
-blowup $C_5[I_k]$ of a five-cycle has maximum degree $2k$ and all $5k^2$ of
-its edges conflict pairwise. The Erd\H{o}s--Ne\v{s}et\v{r}il conjecture asks,
-in its quadratic form, whether this example gives an upper bound of
-$5\Delta^2/4$ for every graph \cite[p.~81]{Erdos}.
+\noindent\textit{Mathematics Subject Classification (2020).}
+05C15, 05C70, 05D40.
 
-In a preprint dated December 1, 2026, Wang \cite[Theorem~1.2]{Wang} proved
-$\cs(G)\le1.333168\Delta^2$ for sufficiently large $\Delta$. His ordered
-star forests build on the random orders of Luo, Yu and Zhou for bipartite
-graphs \cite{Luo}. Wang combines five independent neighborhood samples
-with a shared random threshold to estimate coverage. His extension already saves a sum of squared
-boundary degrees in counting forbidden colors \cite[\S\S3--4]{Wang}.
-The difficulty is to retain this saving when exterior neighborhoods overlap.
-A single exterior pivot may remove many neighbors of a root edge at once.
+\noindent\textit{Keywords.} Strong chromatic index, strong clique
+number, induced matching, list coloring, flag algebras, induced
+five-cycles, probabilistic method.
 
-We use independent tests on the neighbors of a root edge. The time allowed
-for a test depends on how many of those neighbors an exterior vertex meets.
-Suppressing one test gives two bounds on the variance, one from the squared
-boundary degrees and one from the probability of a unique witness. We match
-the eligible edges before splitting pairs with large total exterior degree.
-This permits both variance bounds to enter the Hall estimate for extension.
-Our transfer and extension are proved below, independently of the strong-coloring
-theorem and the transfer and extension lemmas in \cite{Wang}. The two
-applications of the argument differ only in the external numerical
-strong-clique input.
+\section{Introduction and main results}\label{sec:intro}
 
-\begin{theorem}\label{thm:main}
-Suppose the uniform strong-clique estimate
-$\omega(X_G)\le(\omega_0+o(1))\Delta^2$ holds for finite simple graphs.
-For the following choices of $(\omega_0,c)$,
-\begin{equation}\label{eq:main}
- \cs(G)\le\lfloor c\Delta^2\rfloor\quad(\Delta\text{ sufficiently large}),
- \qquad \cf(G)\le c\Delta^2\quad(\Delta\ge1).
+In a strong edge coloring, edges of one color form an induced
+matching. Thus two distinct edges conflict if they meet or an edge
+joins their endpoints. For a finite simple graph $G$ let $H=L(G)^2$
+be the graph of these conflicts. Its cliques are called strong
+cliques of $G$. We write $\sci(G)=\chi(H)$ and
+$\lci(G)=\ch(H)$ for the strong chromatic index and its list
+analogue. The latter is the least list size guaranteeing a proper
+coloring from arbitrary lists. Edgeless graphs need no colors.
+Throughout, $\Delta\ge1$ is an integer upper bound on the degrees
+in $G$. If only some edges are to be colored, all the original
+conflicts between them remain in force.
+
+The conjecture of Erd\H{o}s and Ne\v{s}et\v{r}il, posed in 1985
+and discussed in its quadratic form $5\Delta^2/4$ by Erd\H{o}s
+\cite{Erdos}, was refined to its parity-sensitive and multigraph
+formulations by Faudree, Schelp, Gy\'arf\'as and Tuza \cite{FGST}:
+\[
+             \sci(G)\le \Delta^2+\fl{\Delta/2}^2
+                       \le 5\Delta^2/4.
+\]
+For even $\Delta$ replace each vertex of a five-cycle by an
+independent set of size $\Delta/2$ and each link by a complete
+bipartite graph. All $5\Delta^2/4$ edges conflict pairwise. In
+particular, even a bound on the leading coefficient alone has to
+account for the entire edge set of this example.
+
+\subsection{The gap between clique size and coloring}
+
+For sufficiently large maximum degree, Molloy and Reed \cite{MR}
+gave the first improvement on the leading constant 2, stating
+$1.998$ (Bruhn and Joos \cite{BJ} point out a numerical correction
+to $1.9987$ in that argument). Bruhn and Joos proved $1.93$,
+Bonamy, Perrett and Postle \cite{BPP} proved $1.835$, and Hurley,
+de Joannis de Verclos and Kang \cite{HJK} proved $1.772$.
+Davey, Hurley, de Joannis de Verclos, Kang and Volec introduced
+local flag algebras \cite{DHHKVLocal} and used them to obtain
+$1.73$ \cite{DHHKV}. Runze Wang improved this to $1.6388$ by the
+same approach \cite{WangLocal} and then obtained $1.333168$ using
+ordered random star forests \cite{Wang}. Kang \cite{Kang} obtains
+$1.5676$ for ordinary coloring and $1.5924$ for lists in simple
+graphs of sufficiently large maximum degree, uniformly in their
+order. Our general list estimate depends on the order, so the two
+list bounds have different ranges of application.
+
+Chung, Gy\'arf\'as, Tuza and Trotter \cite{CGTT} proved the
+parity-sharp bound $\Delta^2+\fl{\Delta/2}^2$ on the number of
+edges of a $2K_2$-free graph and characterized the unique
+extremal construction up to isolated vertices. In that case the
+entire edge set is a strong clique. Faudree, Schelp, Gy\'arf\'as
+and Tuza \cite{FGST} asked for the conjectured bound on the order
+of \emph{any} strong clique. Cames van Batenburg, Kang and Pirot
+\cite{CKP} proved $\omega(H)\le5\Delta^2/4$ for triangle-free
+graphs, as well as $\omega(H)\le\Delta^2$ when every five-cycle
+is forbidden. Kumar, Mohar and Pragada \cite{KMP} obtained
+$(2607/1987)\Delta^2$ in general. A preprint of Lu, Qiao, Ying
+and Song \cite{Lu} claims the full unweighted clique conjecture
+even for loopless multigraphs; their weighted flag densities count
+marked edge copies toward clique cardinality, whereas our
+inequality allows arbitrary nonnegative test weights on a fixed
+simple host and charges each edge its own closed conflict degree.
+All proofs here are independent of that claim.
+
+For chordal graphs Cameron \cite{Cameron} showed that $L(G)^2$
+is chordal. In general an upper bound on clique size alone does
+not supply a coloring with that many colors. Even a bound on the
+average degree within each clique would miss the variation in the
+number of colors that can be moved to a particular vertex. If
+a vertex of degree $d$ sees all $K$ colors, at least $2K-d$ of
+them occur just once. A move using one of these colors has cost
+roughly $1/(2K-d)$. The sum of these costs over a clique will
+control all possible predecessors of a path read backwards.
+This explains the dependence on the \emph{individual} degrees
+$d_e=\deg_H(e)$ in our main inequality.
+
+There are stronger results under other structural assumptions.
+Mahdian \cite{Mahdian} proved an $O(\Delta^2/\log\Delta)$ bound
+when there is no four-cycle, and Bi, Bradshaw, Dhawan and Xu
+\cite{BBDX} proved $(1+o(1))\Delta^2/\log\Delta$ for $K_{t,t}$-free
+graphs. For bipartite graphs of shore maximum degrees
+$\Delta_1,\Delta_2$, Luo, Yu and Zhou \cite{Luo} proved the
+fractional Brualdi--Quinn bound $\Delta_1\Delta_2$ and the
+ordinary bound $(1+o(1))\Delta_1\Delta_2$ as the larger degree
+tends to infinity. For claw-free graphs and chordal graphs, Lu and
+Feng \cite{LF} record exact and all-degree bounds below $5\Delta^2/4$.
+Our estimate without induced five-cycles allows arbitrary triangles,
+four-cycles, and claws. It includes graphs that are neither
+bipartite nor chordal, for instance complete independent blow-ups
+of a seven-cycle with triangles attached at cut vertices.
+
+\subsection{Reciprocal inequalities}
+
+Put
+\[
+ D=2\Delta^2,\qquad \ell=\cl{\log_2 D},\qquad
+ s=2^{14}\ell\cl{\sqrt D},\qquad B_A=As.
+\]
+In $\lci$ the subscript $\ell$ denotes lists. Write
+\[
+ \begin{aligned}
+  p_e(c)&=2c\Delta^2-d_e-1, & \Phi(Q;c)&=\sum_{e\in Q}p_e(c)^{-1},\\
+  K(c)&=\cl{c\Delta^2}, & t_A(m)&=\max\{B_A,4\cl{\log_2\max(2,m)}\}.
+ \end{aligned}
+\]
+We use $m=|E(G)|$ unless specified otherwise. All denominators $p_e(c)$ used here are positive. The extra unit subtracted in $p_e$ lets us count
+closed neighborhoods exactly. We will use the constants
+\[
+ b_*=\frac{14651437007238032873}{28968500000000000000},
+ \qquad c_*=1+\frac{b_*}{2}
+       =\frac{72588437007238032873}{57937000000000000000}.
+\]
+
+\begin{theorem}[General bound]\label{th:general}
+For every strong clique $Q$,
+\[
+          \Phi(Q;c_*)\le1,\qquad |Q|\le\fl{c_*\Delta^2}.
+\]
+Moreover, with $K=K(c_*)$,
+\begin{equation}\label{eq:maincol}
+ \begin{aligned}
+ \sci(G)&\le\min\{D,K+2s\},\\
+ \lci(G)&\le\min\{D,K+B_4+8t_4(m)\}.
+ \end{aligned}
 \end{equation}
-Version~I takes $\omega_0=5/4$ from the preprint of Lu, Qiao, Ying and
-Song \cite{Lu}. One may take $c=10663/8000=1.332875$, or, with the tuned
-parameters, $c=666419/500000=1.332838$. Version~II takes
-$\omega_0=2607/1987$ from Kumar, Mohar and Pragada \cite{KMP} and
-$c=1333167/1000000=1.333167$.
 \end{theorem}
 
-Version~I is conditional on the cited strong-clique estimate. Lu et al.\
-state the stronger bound $\Delta^2+\lfloor\Delta/2\rfloor^2$ for loopless
-multigraphs. Version~II uses precisely the simple-graph clique input in
-\cite[\S3]{Wang}. The improvements over Wang's stated
-coefficient are respectively $0.000330$ for the tuned parameters and
-$0.000001$ with the same clique input. Wang's ordinary coefficient also
-gives a fractional benchmark by the blowup identity proved below. These
-improve the best general coefficients known to us for both parameters.
+The gap $c_*-5/4$ is less than $0.002886$. Thus the reduction
+from the coefficient $1.333168$ of \cite{Wang} accounts for more
+than $96\%$ of its distance to $5/4$. The ordinary error is
+$O(\Delta\log(2\Delta))$ irrespective of order. The list error is
+$O(\Delta\log(2\Delta)+\log(2+|V(G)|))$, so the same leading
+coefficient holds for lists when $|V(G)|=2^{o(\Delta^2)}$.
 
-For an edge $e=xy$ put $B_e=N(x)\cup N(y)$, including $x,y$. Call $e$
-\emph{diffuse at scale $\eta$} if $|N(z)\cap B_e|\le\eta\Delta$ for
-every $z\notin B_e$. All conflict subgraphs in this paper retain the
-conflicts of the ambient graph.
-\begin{theorem}\label{thm:diffuse}
-Let $\eta=\eta(\Delta)\to0$. In a $\Delta$-regular graph let
-$\mathcal D$ be the set of diffuse edges at scale $\eta$. For sufficiently large $\Delta$,
-\begin{equation}\label{eq:diffuse}
- \chi(X_G[\mathcal D])\le\lfloor(21/16)\Delta^2\rfloor .
+Color the edges of $Q$ red and the remaining edges blue. For
+$q=|Q|>0$ put $d_Q(x)=|\{e\in Q:x\in e\}|$ and
+\[
+ h_Q=\sum_{T}\binom{|E(T)\cap Q|}{2},\qquad
+ B_Q=\sum_{uv\in Q}(2\Delta-d_Q(u)-d_Q(v)),
+\]
+where $T$ ranges over triangles. Let $k_\triangle$ be the largest
+number of triangles through an edge, taken as zero for an empty
+graph. The quantity $h_Q$ counts pairs of incident red edges whose
+other ends are adjacent.
+
+\begin{theorem}[Triangles and equality]\label{th:tri}
+For every nonempty strong clique $Q$ the reciprocal and order bounds
+of Theorem~\ref{th:general} hold with
+\[
+                    c_Q=\frac54+\frac{128h_Q}{q\Delta}.
+\]
+They hold at $5/4$ whenever $B_Q\ge10^8h_Q$. In particular this is
+true if every triangle in the graph induced by the endpoints of
+$Q$ contains at most one red edge.
+
+Under this last hypothesis $\Phi(Q;5/4)=1$, or equivalently
+$q=5\Delta^2/4$, holds precisely when $Q$ is the entire edge set
+of a component which is a balanced independent blow-up of $C_5$
+with parts of size $\Delta/2$. In the quadratic inequality on the
+positive support, equality also requires constant weights.
+
+For the whole graph all conclusions of Theorem~\ref{th:general}
+hold with $c_*\Delta^2$ replaced by
+\begin{equation}\label{eq:tri}
+             \min\{c_*\Delta^2,5\Delta^2/4+128 k_\triangle\Delta\}.
 \end{equation}
 \end{theorem}
 
-In a random greedy star forest an edge enters the nested set $F_k$ once the number
-of already removed vertices of $B_e$ plus its rank in its star is at most $k$
-(\S\ref{sec:forests}). A universal weighting spends $k$ units for each
-copy of $F_k$. The next obstruction applies simultaneously to every choice
-of nonnegative weights, even after the graph has been inspected.
+This yields $\sci(G)\le 5\Delta^2/4+O(\Delta\log(2\Delta))$
+for triangle-free graphs and whenever $k_\triangle=O(\log(2\Delta))$.
+For $k_\triangle=o(\Delta)$ it gives $(5/4+o(1))\Delta^2$ as
+an upper bound, with the same list qualification as above. Exactness
+at $5/4$ refers to the reciprocal and real clique bounds under the
+stated local test and to the sharp leading constant in the sparse
+regime. The coloring estimates retain an additive error.
 
-\begin{theorem}\label{thm:barrier}
-For every $\varepsilon>0$ there are regular graphs of arbitrarily large
-degree $\Delta$ such that every nonzero $w\in\mathbb R_{\ge0}^{3\Delta}$ satisfies
+\subsection{Counting induced pentagons}
+
+Write $g_e=D-d_e-1$ for the closed-degree deficit. For disjoint
+edges $e,f$ let $C_{ef}$ count induced five-cycles containing both,
+by vertex sets. Put $C_{ef}=0$ if the edges meet or coincide.
+For nonzero nonnegative weights supported on $Q$, set
 \[
- \frac{\sum_{k=1}^{3\Delta} k w_k}
-      {\min_{e\in E(G)}\sum_{k=1}^{3\Delta}w_k\,\PP(e\in F_k)}
- \ \ge\ \frac{\Delta^2}{3/4+\varepsilon}.
+ W=\sum_e w_e,\qquad Z=\sum_e w_e^2,\qquad
+ \eta(w)=\frac{\sum_{e,f} C_{ef}w_ew_f}{2\Delta^3 Z}.
 \]
-A zero denominator gives $+\infty$. The bound holds for the full greedy
-order and for the local forests of \S\ref{sec:forests}. For both laws the worst-case
-asymptotic coefficient of this covering ratio is exactly $4/3$.
-\end{theorem}
-
-A maximal matching in the complement of a graph on $m$ vertices leaves a
-clique unmatched. Its pairs and singletons give the list bound
-$\lfloor(m+\omega)/2\rfloor$. Could one save proportionally to the number
-of pairs by using larger independent sets in a strong conflict graph?
-
-\begin{theorem}\label{thm:polar}
-For every $\theta\in[0,1]$ there are bipartite graphs $G$ of unbounded
-maximum degree with $m=|E(G)|$, $\omega=\omega(X_G)$ and $\omega/m\to\theta$,
-for which the following bounds differ by $o(\Delta^2)$:
+Pair sums are ordered. Define
 \[
- v+\frac{m_*}{2}\ \le\ \cf(G)\ \le\ \cs(G)\ \le\ \cl(G)\
- \le\ \frac{m+\omega}{2}
- = v+\frac{m_*}{2}+\frac{\omega_*}{2}.
-\]
-Here $G_*$ is the bipartite complement of the incidence graph of $W(3,p)$,
-$m_*=|E(G_*)|$, $\omega_*=\omega(X_{G_*})$, and $v$ counts edges added
-outside a square corner. In particular $\alpha(X_{G_*})\le2$.
-\end{theorem}
-
-For a root edge $e$, a pattern on $r$ labeled vertices is counted by injections
-into the open neighborhood $N_X(e)$ preserving its required adjacencies
-(and its nonadjacencies for an induced pattern). Divide its count by
-$\Delta^{2r}$. A profile is the collection of limits of these densities
-along a sequence of rooted graphs with $\Delta\to\infty$.
-\begin{theorem}\label{thm:profiles}
-Every attainable profile is attainable along a sequence satisfying
-$\omega(X_G)=o(\Delta^2)$. For each fixed $a>0$ the same transfer preserves
-the limiting mean size of an independent set of $N_X(e)$ under the hard-core
-measure of activity $a/\Delta^2$.
-\end{theorem}
-
-Theorems~\ref{thm:barrier}--\ref{thm:profiles} concern respectively a
-covering cost, the price of pairing, and local densities. The first explains
-why the compact extension is needed. The other two describe restrictions on
-possible improvements to it. The last section treats arbitrary lists and the
-online problem on blowups of a fixed base.
-
-\section{Local star forests and a coloring transfer}\label{sec:forests}
-\paragraph{Regularization.}
-From a graph of maximum degree $\Delta$ take two disjoint copies and add an
-edge between each deficient vertex and its twin. Full degrees stay fixed,
-each positive deficiency decreases by one, and the operation preserves
-simplicity. After at most $\Delta$ doublings the graph is regular and
-contains the original as an induced copy. The endpoint description of
-conflict shows that two edges of the copy conflict there exactly when they
-conflict in the ambient graph. In an ordinary coloring contradiction we may
-therefore take an inclusion-minimal uncolorable edge set $Q$ inside the
-original copy, with the regular graph available for sampling. All estimates
-will be uniform in the order of this graph.
-
-\paragraph{The neighborhood of one edge.}
-Fix $e=xy$, write $B=B_e$, $\beta=|B|/\Delta$ and $\delta=2-\beta$.
-Thus $\delta\Delta=|N(x)\cap N(y)|$. For $z\notin B$ write
-$w_z=|N(z)\cap B|/\Delta$. At a threshold $0<s<1$ put
-\[
- C=\{z\notin B:w_z\ge s\},\qquad D=\{z\notin B:0<w_z<s\},\qquad U=B\cup C .
-\]
-Use $\lambda=|U|/\Delta$, $\rho=\Delta^{-1}\sum_D w_z$,
-$t=\Delta^{-1}\sum_C(1-w_z)$ and $b=|\partial U|/\Delta^2$.
-Counting the edges out of $B$ and then those out of $C$ gives
-\begin{equation}\label{eq:geometry}
  \begin{gathered}
- b\le \rho+t,\qquad \rho\le\beta,\qquad
- t\le(1-s)(\lambda-\beta),\\
- 1\le\beta\le2,\qquad \beta\le\lambda\le2+2/s .
+ (a_1,l_1)=(0.886634826,9),\qquad (a_2,l_2)=(0.896893636,28/5),\\
+ c(t)=1+\tfrac14\min_{j=1,2}(a_j+l_jt),\qquad
+ t_*=\frac{25776591}{1400000000}.
  \end{gathered}
-\end{equation}
-Indeed, the $B,D$ cut has $\rho\Delta^2$ edges, and each vertex of $C$
-accounts for at least $s\Delta$ of the at most $\beta\Delta^2$ incidences
-from $B$ to its exterior. Figure~\ref{fig:local} indicates where this cut
-enters the two parts of the proof.
-
-\begin{figure}[htbp]\centering
-\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
- \filldraw[rounded corners=6pt,fill=ringblue!4,draw=ringblue,thick]
-  (0,0) rectangle (7.0,2.35);
- \filldraw[rounded corners=4pt,fill=ringblue!12,draw=ringblue!70]
-  (.28,.28) rectangle (3.7,1.91);
- \filldraw[rounded corners=4pt,fill=ringsage!13,draw=ringsage]
-  (4.0,.28) rectangle (6.68,1.91);
- \filldraw[rounded corners=4pt,fill=ringgold!10,draw=ringgold]
-  (8.0,.32) rectangle (10.95,1.87);
- \node[anchor=west,text=ringblue] at (.18,2.12) {$U=B\cup C$};
- \node at (2,1.65) {$B=N(x)\cup N(y)$};
- \node at (5.33,1.48) {$C$};
- \node at (5.33,.99) {$w_z\ge s$};
- \node at (9.48,1.48) {$D$};
- \node at (9.48,.98) {$0<w_z<s$};
- \draw[ringblue,very thick] (.91,.86)--(1.73,.86);
- \fill[ringblue] (.91,.86) circle (2pt) (1.73,.86) circle (2pt) (2.95,.89) circle (2pt);
- \node[below] at (.91,.84) {$x$}; \node[below] at (1.73,.84) {$y$};
- \node[below] at (2.95,.86) {$v$};
- \draw[ringgold,thick,-{Stealth[length=4pt]}] (2.95,.89) .. controls (4.1,-.54) and (7.1,-.54) .. (8.65,.68);
- \node[below,text=ringgold] at (5.75,-.10) {$|N(v)\cap D|=x_v\Delta$};
-\end{tikzpicture}
-\caption{The square of the exterior degree at $v\in B$ bounds the effect of
-its test clock. The same degree leaves at most $(1-x_v)\Delta$ internal
-edges through $v$ available to conflict across the cut.}\label{fig:local}
-\end{figure}
-
-\paragraph{Order and rank.}
-A live pivot removes itself and all its live neighbors. Keep the star
-centered there, and order its leaves by an independent uniform permutation
-of its neighbors restricted to the live ones. Order stars chronologically.
-An edge $xy$ can be taken only at the first pivot in $B$. Immediately
-before that pivot put $u_\tau=|B\setminus\{\text{live vertices}\}|/\Delta$,
-and put $u_\tau=\beta$ in its absence. Include a taken edge in $F_k$ if
-$u_\tau\Delta+i\le k$, where $i$ is its leaf rank starting at one. Each
-earlier conflicting star edge has a leaf in $B$, since an earlier center in
-$B$ would have removed one of $x,y$. The charged leaves are distinct. The
-same star contributes at most $i-1$ predecessors. Thus $X[F_k]$ has at most
-$k-1$ earlier neighbors at each vertex, even if some vertices were discarded
-without stars.
-
-For a prefix of the greedy order without discards the same charge is
-exact before thresholding. If $x$ takes $s_x$ leaves, $y$ has rank $i$
-and $P_{<x}$ is the set of leaves of earlier pivots, the backward degree of
-$xy$ in the full prefix forest is
-\[
- d_G(x)-s_x+i-1+
- \big|P_{<x}\cap\big(N(y)\setminus(N(x)\cup\{x\})\big)\big|.
 \]
-Indeed all $d_G(x)-s_x$ previously removed neighbors of $x$ were leaves.
-The last term counts just the additional leaves adjacent to $y$.
+The terminating decimals in bounds are exact.
 
-\begin{lemma}\label{lem:inclusion}
-There is a choice of these forests whose edge memberships use independent
-vertex data within radius $O(\log^2(\Delta+2))$. Put
-$f(u)=(1-u/s)^2/(1-u)$ for $0\le u<s$ and $f(u)=0$ for $u\ge s$. Then
-\begin{equation}\label{eq:inclusion}
- \sum_{\lfloor s\Delta\rfloor<k\le2\Delta}\PP(e\in F_k)
- \ \ge\ \frac32-\frac{s^2}{2}\EE f(u_\tau)-o(1).
-\end{equation}
-Starting the sum at $k=1$ gives $3/2-o(1)$, including for the full greedy
-order without discards.
-\end{lemma}
-\begin{proof}
-First consider a uniform next live pivot, conditional on its being in $B$,
-with both endpoints live. Set $\alpha=\beta-u$, where $u\Delta$ vertices
-of $B$ have gone, and let $a_i\Delta$ be the live degree of endpoint
-$i=x,y$. Each endpoint has conditional probability $1/(\alpha\Delta)$
-of pivoting. At rank $r$ it contributes $2\Delta-u\Delta-r+1$ indices
-to the full sum, since $u+a_i\le\beta\le2$. The rank is uniform on
-$[a_i\Delta]$. The full conditional expectation is therefore
-\[
- \frac{4-2u-(a_x+a_y)/2+1/\Delta}{\alpha}
- \ \ge\ \frac32+\frac{3\delta/2+1/\Delta}{\alpha}.
-\]
-Here the union of the live endpoint neighborhoods has size $\alpha\Delta$,
-and their overlap is at most $\delta\Delta$.
-
-If $u<s$, let $h=\lfloor s\Delta\rfloor-u\Delta$. We have
-$0\le h\le a_i\Delta$ because $a_i\ge1-u$. The deleted conditional credit is
-\[
- \frac{h(h+1)}{2\alpha\Delta^2}\left(\frac1{a_x}+\frac1{a_y}\right).
-\]
-Its linear part is at most $1/(\alpha\Delta)$, exactly the discrete
-credit available above. Using $a_x+a_y\ge\alpha$ gives
-\[
- \sum_i\frac1{a_i}\le2+\frac{2-a_x-a_y}{1-u}
- \le\frac{\alpha+2\delta}{1-u}.
-\]
-The quadratic cost is thus at most $s^2 f(u)/2+\delta s^2 f(u)/\alpha$.
-Since $0\le f\le1$, the positive triangle credit pays the second term.
-For $u\ge s$ no index is deleted. This proves the conditional bound with
-its full discrete and common-neighbor corrections.
-
-We now localize the pivots. Set $T=100\log(\Delta+2)$ and
-$r=\lceil10T\rceil$. A stage starts with live maximum degree at most $d$,
-for $d=\Delta,\Delta/2,\ldots$ through the last $d\ge1$. In an exact stage,
-give the live vertices fresh independent rate-one exponential clocks and visit
-arrivals through time $T/d$, pivoting at vertices still live. Discard all
-remaining vertices of live degree greater than $d/2$ simultaneously. In
-the local stage skip a timely candidate if it starts a strictly decreasing
-path of $r$ edges of clock times in the stage-start graph. A skipped
-candidate may still become a leaf. Make the same end-of-stage degree test.
-
-Conditional on any common starting state, a specified timely arrival starts
-such a path with probability (jointly with timeliness) at most
-$d^r(T/d)^r/r!\le(eT/r)^r$. Strict descent uses distinct vertices, each
-with clock density at most one. A changed acceptance either starts at a
-skipped vertex or traces to one along strictly earlier adjacent decisions.
-Concatenating the paths preserves strict descent. Thus except on an event
-of probability $\epsilon_\Delta=O(\Delta^4)(eT/r)^r$, the exact and local
-decisions agree within distance three of $B$, including the local
-removals, endpoint degree tests and leaf ranks there. Each skip flag uses
-radius $r$, and the remaining acceptance recursion has depth at most $r$.
-Adding the stage radii and the leaf and degree tests proves locality.
-
-In an exact stage the residual clocks at live vertices are independent
-exponentials given the exposed past. While a specified vertex is live with
-live degree $>d/2$, the rate at which a neighbor removes it is at least
-$d/2$. The condition can only cease, so its probability at time $t$ is at
-most $e^{-dt/2}$. The chance that either endpoint is ever discarded in the
-local stages is $O(\log(\Delta+2))(2e^{-T/2}+O(\epsilon_\Delta))
-=o(\Delta^{-2})$.
-
-At the start of each stage use the \emph{actual} past, with both endpoints
-live and no earlier $B$-pivot. From this state compare one exact stage.
-At each prospective live arrival the identity is uniform independently of
-the waiting time. Sum the conditional rank bound over timely first
-$B$-pivots in that stage, multiplying its right side by the corresponding
-indicator. On the local agreement event both the index count and the
-first-pivot indicator with its value of $u$ coincide. Replacing both sides
-by the local stage costs $O(\Delta\epsilon_\Delta)$. Summing the conditional
-inequalities introduces no conditioning on future success. Without endpoint
-discard a first $B$-pivot must occur, since the last live graph has no edge.
-This proves \eqref{eq:inclusion}. Omitting the subtraction proves the full-sum
-assertion, directly also for an unrestricted uniform order.
-\end{proof}
-
-\paragraph{Two applications of the local lemma.}
-Suppose $Q\subseteq E(G)$ has summed inclusion probability at least
-$A_0'-o(1)$ on each edge in the range $s\Delta<k\le2\Delta$.
-Fix $0<A<A_0'$ and $\zeta>0$. Take $q=\lceil\Delta^{1/3}\rceil$
-independent copies for each $k$, independently across $k$. The number of
-options for each edge is a sum of independent indicators, with lower tail
-at $qA$ of order $\exp(-\Omega(q))$. Overlap of the data balls gives
-dependency degree $\exp(O(\log^3(\Delta+2)))$. The local lemma fixes a
-family with at least $qA$ options everywhere on $Q$.
-
-Now let each edge choose uniformly and independently among its options.
-For each edge in each option count its backward neighbors choosing that
-option, regardless of the edge's own choice. The count has mean at most
-$k/(qA)$. The upper tail above $(1+\zeta)k/(qA)$ is
-$\exp(-\Omega(\Delta/q))$ for fixed $s>0$. The variables are now just the
-edge choices. Intersecting supports have their centers within distance two
-in $X$, whose maximum degree is at most $2\Delta^2$. There are at most
-$O(\Delta^5 q)$ dependencies per event. A second application of the local
-lemma bounds every count.
-
-\begin{samepage}
-\noindent Greedy coloring in each prescribed order uses disjoint palettes
-of total size at most
-\[
- \sum_{s\Delta<k\le2\Delta}q\left((1+\zeta)k/(qA)+1\right)
- =\frac{(1+\zeta)(2-s^2/2)}{A}\Delta^2+o(\Delta^2).
-\]
-\end{samepage}
-For clarity, the tail bounds follow by multiplying the indicator
-exponential moments, bounded by $\exp(\mu(e^t-1))$ for mean $\mu$.
-For dependency degree $D'$ and probability $\le x(1-x)^{D'}$, induction
-bounds each event's probability conditioned on avoidance of earlier events
-by $x$: discard its at most $D'$ neighbors in the numerator and bound their
-conditional avoidance probabilities below by $1-x$ in the denominator.
-Multiplication gives positive probability of joint avoidance. In both
-applications $x=1/(D'+1)$ suffices for large $\Delta$.
-
-For Theorem~\ref{thm:main} use $s=13/20$ and choose the row of
-Table~\ref{tab:parameters} corresponding to the clique input. Its first
-strict inequality is
-\begin{equation}\label{eq:transfer}
- c(3/2-s^2/L)>2-s^2/2 .
-\end{equation}
-Hence if $X[Q]$ is minimally uncolorable from $\lfloor c\Delta^2\rfloor$
-colors, some $e\in Q$ satisfies $\EE f(u_\tau)>2/L$. Otherwise
-\eqref{eq:inclusion} permits $A$ close to $3/2-s^2/L$ and $\zeta$ small
-enough to color $Q$ within the palette. The minimum degree of $X[Q]$ is
-at least $\lfloor c\Delta^2\rfloor$. Its closed neighborhood at $e$ lies
-among the edges incident to $B$. Their number is at most $\beta\Delta^2$
-and equals $(\lambda+\rho-t)\Delta^2/2$ by the degree sum on $B$. Thus
-\begin{equation}\label{eq:critical}
- \beta\ge c-o(1),\qquad \lambda\ge 2c+t-\rho-o(1).
-\end{equation}
-For a contradiction take a sequence $\Delta\to\infty$ of such edges.
-Bounded normalized quantities may be passed to a common convergent
-subsequence. We retain the same symbols for limits when writing closed
-inequalities. All final coloring inequalities have fixed strict slack.
-
-\section{A stopping-time detector and the squared boundary degrees}\label{sec:detector}
-An exterior vertex meeting half of $B$ can remove that half at once.
-Replacing the removed set by independent hits would give the wrong
-stopping credit. Instead, test vertices of $B$ independently of the entire
-forest, and require the detection of a particular exterior neighborhood
-to imply detection of the actual removed set.
-
-Put $g=1-f$, $r_0=2/s-1$, $r_s=1/s$ and $A_0=s/(1-s)$. For $0<w<s$ set
-\[
- r(w)=\frac{g(w)}{w}=\frac{r_0-w/s^2}{1-w},\qquad
- a(w)=\frac{-\log f(w)}{w}.
-\]
-The derivative of $r$ is $-(1/s-1)^2/(1-w)^2$, so $r_s\le r(w)\le r_0$.
-The function $-\log f$ vanishes at zero and has positive second derivative
-$2/(s-w)^2-1/(1-w)^2$. Its secant slope $a$ increases. Extend $a$ by
-its right limit at zero and by infinity on $[s,\infty)$.
-
-Give each $v\in B$ an independent rate-one \emph{test} clock. Put $z\in D$
-in $S$ if some neighbor in $B$ rings by $a(w_z)/\Delta$. Its inclusion
-probability is $g(w_z)$. Conditional on the set of $u\Delta$ previously
-removed vertices of $B$, the chance of detecting a member of this set by
-$a(u)/\Delta$ is $g(u)$, since the tests are independent of the forest.
-Use all of $B$ if no pivot occurs. If $z\in S$ and all its $B$-neighbors
-were removed, the test for the removed set succeeds: $w_z\le u$ and the
-witnessing clock rang by $a(w_z)/\Delta\le a(u)/\Delta$.
-
-\begin{lemma}\label{lem:race}
-Write $d=|S|/\Delta$, $D_0=\EE d$ and
-$W=\Delta^{-1}\sum_D w_zg(w_z)$. Then
-\begin{equation}\label{eq:race}
- \EE f(u_\tau)\le o(1)+\frac{t}{\lambda^2}
- +\frac{\beta}{\lambda}\left(1-
- \frac{D_0^2}{(\lambda+1)D_0+\EE d^2-W}\right),
-\end{equation}
-where the subtracted term is zero for $D_0=0$.
-\end{lemma}
-\begin{proof}
-Use the first-stage \emph{pivot} clocks. Their minimum in $U$ has rate
-$\lambda\Delta$ independently of its identity and of clocks outside $U$.
-Ignore the event that the minimum is later than $T/\Delta$, at cost
-$e^{-\lambda T}$. A timely arrival preceding every neighbor is unskipped
-and accepted. If the minimum occurs at $z\in C$, there are at most
-$(1-w_z)\Delta$ outside competitors. On a win $u_\tau\ge w_z\ge s$.
-Failures in this case have total probability at most
-\[
- \sum_{z\in C}\frac1{\lambda\Delta}
-       \frac{1-w_z}{\lambda+1-w_z}\le \frac{t}{\lambda^2}.
-\]
-If the minimum's identity is in $B$, condition also on $S$. For $z\in S$,
-race it against $U$, $S\setminus\{z\}$ and its remaining neighbors.
-Its chance to win is at least $1/[(\lambda+d+1-w_z)\Delta]$. These wins
-are disjoint, since each winner must be first in $S$. On its own win, $z$
-pivots before every $B$ clock and all its $B$-neighbors are removed in
-time. This suffices for the test even if some neighbors were removed by
-earlier pivots. The averaged measure assigning mass $\ind_{\{z\in S\}}/\Delta$
-to $z$ has mass $D_0$ and integral of $\lambda+d+1-w_z$ equal to
-$(\lambda+1)D_0+\EE d^2-W$. Cauchy--Schwarz bounds the integral of the
-reciprocal below by the fraction in \eqref{eq:race}.
-\end{proof}
-
-For $v\in B$ set $q_v=|N(v)\cap D|/\Delta$ and
-$P_B=\Delta^{-1}\sum_{v\in B}q_v^2$. When $\rho>0$ let $p=P_B/\rho$ and
-$m=D_0/\rho$. Then $0\le p\le1$ and $r_s\le m\le r_0$. Indeed,
-$\Delta^{-1}\sum_B q_v=\rho$ and $m$ is the mean of $r(w_z)$ under the
-probability measure with masses $w_z/(\rho\Delta)$ on $D$.
-
-\begin{lemma}\label{lem:var}
-Uniformly for $\rho>0$,
-\begin{equation}\label{eq:var}
- \frac{\Var d}{\rho}\le r_0\min\left\{p,\frac{m-r_s}{r_0-r_s}\right\}+o(1).
-\end{equation}
-\end{lemma}
-\begin{proof}
-Suppress the clock at $v$ (set its time to infinity) and let $\ell_v$ be
-the decrease in $d$. The martingale of successive revelations of the
-independent clocks gives $\Var d\le\sum_v\EE\ell_v^2$. In fact the Doob
-difference at $v$ of the suppressed function vanishes. The difference
-for $d$ equals the difference for $\ell_v$, whose squared norm is at most
-$\EE\ell_v^2$ by orthogonal projection. Sum over the orthogonal differences.
-For each neighbor $z\in D$ the chance of unique detection via $v$ is at
-most $g(w_z)/(w_z\Delta)\le r_0/\Delta$ by symmetry. Therefore
-$\ell_v\le q_v$, $\EE\ell_v\le r_0q_v/\Delta$, and
-$\Var d\le r_0 P_B$.
-
-The inequality $\ell_v^2\le\ell_v$ instead counts unique detections.
-Put $k=w\Delta$ and $v_0=-\log f(w)>0$. The ratio of unique detection to
-any detection is
-\[
- \frac{k(e^{v_0/k}-1)}{e^{v_0}-1}
- =e^{-v_0(1-1/k)/2}\,
-      \frac{k\sinh(v_0/(2k))}{\sinh(v_0/2)}
- \le e^{-v_0(1-1/k)/2},
-\]
-by convexity of $\sinh$ on the positive half-line. This is at most
-$\sqrt{f(w)}+o(1)$ uniformly. If $k<\sqrt\Delta$, $w<1/\sqrt\Delta$
-and $\sqrt f=1-o(1)$. Otherwise use
-$\max_{0\le x\le1}(x^{1-1/k}-x)\le1/k$ with $x=\sqrt f$.
-Direct algebra gives
-\[
- \sqrt{f(w)}=\frac{(r(w)-r_s)\sqrt{1-w}}{r_0-r_s}.
-\]
-Thus $\sum_v\EE\ell_v/\rho$ is bounded by the mass mean of
-$r(w)(\sqrt{f(w)}+o(1))$, at most $r_0(m-r_s)/(r_0-r_s)+o(1)$.
-The vanishing error multiplies a mean bounded by $r_0$ even for small
-total mass $\rho$. Combining the two estimates proves \eqref{eq:var}.
-\end{proof}
-
-Since $A_0(r_0-r(w))=(1/s-1)w/(1-w)\le w/s\le wr(w)$, we have
-$W/\rho\ge A_0(r_0-m)$. In \eqref{eq:race} separate $D_0^2$ from
-$\EE d^2$. The second term after $t/\lambda^2$ is
-$\beta/(\lambda+\lambda D_0^2/M_0)$ where
-$M_0=(\lambda+1)D_0+\Var d-W>0$ for $D_0>0$.
-At the critical edge $\EE f(u_\tau)>2/L$. An upper bound on $M_0$
-now gives in the limit
-\begin{equation}\label{eq:h}
- \frac2L\le\frac{t}{\lambda^2}+\frac{\beta}{\lambda+h\rho},\qquad
- h=\frac{\lambda m^2}
- {(\lambda+1+A_0)m-A_0r_0+
-      r_0\min\{p,(m-r_s)/(r_0-r_s)\}} .
-\end{equation}
-The part $(1+A_0)m-A_0r_0$ is at least $(1-s)r_s>0$. When
-$\rho\to0$ one simply drops the nonnegative increment in the denominator
-of \eqref{eq:race} and uses $h\rho=0$ in the limit.
-
-\section{Locating and extending the compact region}\label{sec:hall}
-The rate $\lambda$ measures the size of $U$. Large failure probability
-forces this size and the cut to be small enough for a single extension
-of the critical coloring. Write $E=L-2c$, and take all numerical values
-from Table~\ref{tab:parameters}. Terminating decimals throughout denote
-exact rationals. Put
-\[
- v(p)=r_s+(r_0-r_s)p,\qquad
- H(p)=\frac{x_0v(p)^2}{(x_0+1+A_0)v(p)-A_0r_0+r_0p}.
-\]
-
-\begin{table}[htbp]\centering\small
-\caption{Parameters for the three certificates at threshold $s=13/20$.}
-\label{tab:parameters}\smallskip
-\begin{tabular}{lrrrrrr}
-\toprule
- & $c$ & $L$ & $x_1$ & $x_0$ & $K$ & $b_{\max}$\\
-\midrule
-I & 1.332875 & 2.6745 & 2.43 & 2.59 & .55 & .052\\
-I (tuned) & 1.332838 & 2.67509 & 2.42 & 2.596 & .542 & .055\\
-II & 1.333167 & 2.6695 & 2.58 & 2.64 & .515 & .018\\
-\bottomrule
-\end{tabular}\par\smallskip
-\begin{tabular}{lrrrrr}
-\toprule
- & $\omega_0$ & $R$ & $a_*$ & $j$ & $J$\\
-\midrule
-I & $5/4$ & 1.16 & .42 & .10 & 1.21\\
-I (tuned) & $5/4$ & 1.176 & .38 & .09 & 1.23\\
-II & $2607/1987$ & 1.28 & .47 & .033 & 1.30\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{lemma}\label{lem:compact}
-In the critical-edge limit,
-\begin{equation}\label{eq:compact}
- \begin{gathered}
- (H(p)-1)\rho+(1-K)t\le E,\qquad
- \lambda\le L+Kt-H(p)\rho,\\
- \rho+t<b_{\max}.
- \end{gathered}
-\end{equation}
-\end{lemma}
-\begin{proof}
-For fixed $m,p$, $h$ is increasing in $\lambda$ by positivity of the
-constant part of its denominator. For $0<y\le x_0$, replacing the minimum
-at $\lambda=y$ by its second argument bounds $h$ below by
-$ym^2/(a m-d_0)$, where
-\[
- a=y+1+A_0+r_0/(r_0-r_s),\qquad
- d_0=A_0r_0+r_0r_s/(r_0-r_s).
-\]
-Its derivative has the sign of $a m-2d_0$, nonpositive up to $r_0$ since
-$a(x_0)r_0\le2d_0$. Evaluation at $r_0$ gives
-$h_{\rm c}(y)=yr_0/(y+2)$. Thus $h\ge h_{\rm c}(y)$ whenever
-$\lambda\ge y$ and $y\le x_0$. At $y=x_0$ the unclipped branch decreases
-up to $m=v(p)$. Above $v(p)$ the derivative of the branch using $p$ has
-the sign of $(x_0+1+A_0)m-2A_0r_0+2r_0p$, nonnegative since
-$(x_0+1+A_0)r_s\ge2A_0r_0$. The minimum is $H(p)$. It is nonincreasing
-in $p$ by evaluating the decreasing first branch at $v(p)$.
-
-If $\lambda\le2$, insert $\beta\le\lambda-t/(1-s)$ and $h_{\rm c}(\lambda)$
-in \eqref{eq:h}. The coefficient of $t$ is nonpositive because
-$\lambda+h_{\rm c}(\lambda)\rho\le(1+r_0)\lambda<\lambda^2/(1-s)$,
-using $\rho\le2$ and $\lambda\ge c>(1-s)(1+r_0)$. This would require
-$r_0\rho/(\lambda+2)\le L/2-1$, whereas \eqref{eq:critical} gives
-$r_0\rho/(\lambda+2)\ge r_0(2c-2)/4>L/2-1$.
-
-For $\lambda\ge2$, we have $Lt<2\lambda^2$ by \eqref{eq:geometry} and
-$L(1-s)<2$. Invert \eqref{eq:h} to get
-\[
- \lambda+h\rho\le\frac{L\beta}{2}
-       +\frac{L^2\beta}{4\lambda^2-2Lt}\,t\le L+0.9t .
-\]
-Indeed replacing $t$ in the coefficient by $(1-s)(\lambda-\beta)$ gives
-an increasing function of $\beta$, since $4\lambda^2>2L(1-s)\lambda$.
-At $\beta=2$ its value is $L^2/[2\lambda^2-L(1-s)(\lambda-2)]\le L^2/8<0.9$.
-Combining with \eqref{eq:critical} gives $(h-1)\rho+0.1t\le E$.
-Since $h_{\rm c}(2)=1+1/26$, first $t\le10E$ and
-$\lambda\ge2c-E/(h_{\rm c}(2)-1)\ge x_1$, then
-$\lambda\ge2c-E/(h_{\rm c}(x_1)-1)\ge x_0$. We can now use $h\ge H(p)$
-and bound the coefficient of $t$ by $L^2/(2x_0^2-10LE)<K$.
-These facts and \eqref{eq:critical} give the first two conclusions.
-The last follows from $E/\min\{H(1)-1,1-K\}<b_{\max}$.
-\end{proof}
-
-\paragraph{Precoloring and splitting pairs.}
-For $v\in U$ put $x_v=|N(v)\setminus U|/\Delta$ and
-$P=\Delta^{-1}\sum_{v\in U}x_v^2$. Then $\sum_U x_v=b\Delta$ and
-$P_B=p\rho\le P\le b$. There are $(\lambda-b)\Delta^2/2$ internal
-edges. Call an internal edge $uv$ heavy when $x_u+x_v>R$, and write
-$l\Delta^2$ for their number in $Q$. Since $x_ux_v\ge x_u+x_v-1$,
-simplicity and summation over unordered vertex pairs give
-\begin{equation}\label{eq:heavy}
- l\le b^2/[2(R-1)] .
-\end{equation}
-Precolor $Q$ except for its nonheavy internal edges. This is a proper
-subset because the root $xy$ has $x_x=x_y=0$. Remove from the common
-palette all colors used by heavy edges. At least $(c-l-o(1))\Delta^2$
-colors remain.
-
-Take a maximal matching of nonconflicting pairs of omitted edges. The
-unmatched edges form a strong clique. The resulting number of classes
-in units of $\Delta^2$ is at most $(\lambda-b)/4-l/2+\omega_0/2+o(1)$.
-This is the only invocation of the external clique estimate. Split each
-pair into singletons if the sum of $x_v$ over its four endpoints exceeds
-$R$. The number of splits, divided by $\Delta^2$, is at most
-\begin{equation}\label{eq:split}
- A_PP+B_P b^2,\qquad
- A_P=\frac{(1-a_*)^2}{4a_*(R-2a_*)},\qquad
- B_P=\frac1{2a_*(R-2a_*)}.
-\end{equation}
-Indeed each split costs at most the sum of $(x_u+x_v-a_*)_+/(R-2a_*)$
-over its two edges. For $a=a_*$,
-\[
- (x+y-a)_+\le (x-a)_++(y-a)_++xy/a,\qquad
- (x-a)_+(1-x)\le(1-a)^2x^2/(4a).
-\]
-For the first inequality use $(a-x)(a-y)\ge0$ when $x,y\le a$ and
-$xy/a\ge y$ when $x\ge a$, with the symmetric case identical. For $x\ge a$
-the second inequality has squared difference $((1+a)x-2a)^2$ after
-clearing $4a$. Each vertex occurs at most $(1-x_v)\Delta$ times. Summing
-the product term over the used edges costs at most $b^2\Delta^2/(2a)$.
-Division by $R-2a$ proves \eqref{eq:split}.
-
-\paragraph{Forbidden colors across the cut.}
-Each final class has total endpoint weight at most $R$. We seek a different
-representative color for each class. Within the remaining pool, only
-precolored noninternal edges can forbid colors. A class loses at most
-$(R+b)\Delta^2$ colors: count edges at the exterior neighbors of its
-endpoints, then all cut edges. Over all classes the sum of forbidden-color
-counts is at most $2(b-P)\Delta^4$. To see the saving $P$, first count
-incidences of an omitted edge and a conflicting precolored noninternal edge.
-For a cut edge $vz$ with $v\in U$ and $z\notin U$, there are two charges.
+\begin{theorem}[Induced five-cycles]\label{th:five}
+\leavevmode
 \begin{enumerate}
-\item Couple an omitted edge through $v$ to a precolored edge through $z$.
-There are at most $(1-x_v)\Delta^2$ choices, including a precolored $vz$.
-\item If no such adjacency accounts for the conflict, the precolored edge
-must itself cross the cut. For $vz$ its remaining conflicts touch an
-internal neighbor of $v$. There are at most $(1-x_v)\Delta$ such neighbors
-and at most $\Delta$ internal edges at each.
-\end{enumerate}
-These alternatives include shared endpoints and every possible joining
-edge. Each charge totals at most
-$\sum_{v\in U}x_v(1-x_v)\Delta^3=(b-P)\Delta^4$. Taking a union of
-forbidden colors within each class only decreases the incidence count.
-
-If Hall's condition fails, choose a deficient family of $n\Delta^2$
-classes. Along a subsequence its normalized size has a limit $n$.
-The minimum available list size and the colors simultaneously forbidden
-to every member imply, respectively,
-\begin{equation}\label{eq:hall}
- n\ge c-l-R-b,\qquad n(c-l-n)\le2(b-P).
+\item[(a)] For all such $G,Q,w$,
+\begin{equation}\label{eq:five}
+ W^2-\sum_e g_e w_e^2\le
+ \frac{\Delta^2 Z}{2}\min\{0.886634826+9\eta(w),\
+                              0.896893636+\tfrac{28}{5}\eta(w)\}.
 \end{equation}
-The cap and \eqref{eq:heavy} give $c-l-R-b>j$ and
-$n(c-l-n)>2b$ at $n=j,J$. Concavity excludes the entire interval $[j,J]$.
-Consequently $n>J$. Add $l+2(b-P)/J$ to the upper bound on the total
-class count and use $l/2\le b^2/[4(R-1)]$. To contradict \eqref{eq:hall}
-it is enough that
-\begin{equation}\label{eq:extension}
- \frac{\lambda}{4}+\frac{\omega_0}{2}
- +\left(\frac2J-\frac14\right)b
- -\left(\frac2J-A_P\right)P+B_* b^2<c,\qquad
- B_*=B_P+\frac1{4(R-1)} .
-\end{equation}
-Indeed this gives $c-l-n>2(b-P)/J$. When Hall's condition holds,
-representatives give a proper extension because each class is independent.
-
-\paragraph{The rational certificate.}
-Put $V=2/J-1/4$, $W_*=2/J-A_P$ and $d_*=c-L/4-\omega_0/2$. Both $V$ and
-$W_*$ are positive. Substitution of \eqref{eq:compact}, $P\ge p\rho$ and
-$b\le\rho+t$ in \eqref{eq:extension} reduces it to
-\begin{equation}\label{eq:certificate}
- (V-H(p)/4-W_*p)\rho+(V+K/4)t+B_*(\rho+t)^2<d_* .
-\end{equation}
-For fixed $p$ the left side is convex on the closed triangle in
-\eqref{eq:compact}. Write any point as a convex combination of the origin
-and the two intercepts. It suffices to check the three vertices. At the
-$t$-intercept use $z=E/(1-K)$. For the $\rho$-intercept, partition $[0,1]$
-into 2000 closed intervals with endpoints $p_i=i/2000$. On the $i$th
-interval $h_-=H(p_{i+1})\le H(p)$ and $\rho\le y=E/(h_--1)$. An upper
-bound throughout that interval is
+\item[(b)] If $G$ has no induced five-cycle then $\Phi(Q;c(0))\le1$
+for every $Q$, where $c(0)=1.2216587065$. With $K=K(c(0))$,
 \[
- \max(0,V-h_-/4-W_*p_i)y+B_*y^2 .
+ \sci(G)\le\min\{D,K+2B_5\},\qquad
+ \lci(G)\le\min\{D,K+B_5+8t_5(m)\}.
 \]
-Taking the positive part allows the linear coefficient to change sign.
-Table~\ref{tab:gaps} gives strict rational lower bounds for the resulting
-slacks. The finite calculation consists of substituting each row of
-Table~\ref{tab:parameters} in these expressions. It also checks the
-derivative signs, the two bootstrap bounds, the cap, and the two endpoints
-in \eqref{eq:hall}. All divisions used here have positive denominators.
+If an edge set of maximum degree $r$ meets every induced five-cycle,
+the same coloring bounds hold with $K$ replaced by the ceiling of
+\[
+ \min\{1.2216587065\Delta^2+\tfrac{35}{4}r\Delta,\
+       1.224223409\Delta^2+\tfrac{31}{5}r\Delta\}.
+\]
+This quadratic coefficient is strictly below $5/4$ for $r\le\Delta/241$.
+\item[(c)] If $\Phi(Q;5/4)>1$, more than $t_*\Delta^5/25$ induced
+five-cycles contain a disjoint pair from $Q$, and some $e\in Q$
+has $\sum_{f\in Q}C_{ef}>2t_*\Delta^3$. Conversely, the bounds
+at $5/4$ in Theorem~\ref{th:general} hold if every nonempty $Q$
+passes at least one of the two corresponding upper tests or the
+complete-link test of Section~\ref{sec:dense}. The latter allows
+dense families of pentagons, including all complete independent
+blow-ups of $C_5$. The leading coefficient on this mixed class
+is sharp.
+\end{enumerate}
+\end{theorem}
 
-\begin{table}[htbp]\centering\small
-\caption{Strict lower bounds on slack, rounded down. The bound for
-\eqref{eq:certificate} covers all three vertices. Interval indices start at zero.}
-\label{tab:gaps}\smallskip
-\begin{tabular}{lrrr}
+\subsection{Limits of three possible approaches}
+
+For $e,f\in Q$ let $J_{ef}$ indicate that they are disjoint end
+edges of an induced path on four vertices. The matrix $J$ represents
+the contribution left after discarding two nonnegative corrections
+in \eqref{eq:credit}. Denote by $b_7$ the least shift in the closed
+cone of uncolored identities and inequalities specified in
+Section~\ref{sec:obstruction}, and put $c_7=1+b_7/2$.
+
+\begin{theorem}[Structural obstructions]\label{th:barriers}
+\leavevmode
+\begin{enumerate}
+\item[(a)] The uncolored two-mark system through order seven satisfies
+\[
+ b_7\ge 5078603846457/10^{13},\qquad c_7\ge1.25393019232285>c_*.
+\]
+\item[(b)] On the cubic M\"obius ladder $M_8$ a ten-edge strong
+clique gives $w^{\mathsf T}Jw/(\Delta^2 Z)=8/15$ at unit weights
+and maximum $(1+\sqrt{15})/9$. Both exceed $1/2$. Order eight
+and maximum degree three are separately minimal for a violation.
+Nevertheless every complete independent blow-up of $M_8$, with
+arbitrary positive part sizes, satisfies $\Phi(Q;5/4)\le1$ on
+every strong clique.
+\item[(c)] For $8\mid n$, $n>0$, the graph $H_n$ of
+Section~\ref{sec:separation} admits the directed capacities of
+Section~\ref{sec:transfer} at $K=308n$. Even at $K=308n+n/8$
+the corresponding tests fail at every finite depth for row-constant
+capacities and for the two rates defined there, with arbitrary
+positive vertex potentials and independent-set weights.
+\end{enumerate}
+\end{theorem}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
 \toprule
- & \eqref{eq:transfer} & \eqref{eq:certificate} & worst $\rho$-interval index\\
+Hypothesis & Quadratic term $x$ & Ordinary excess & List excess\\
 \midrule
-I & $3.63\cdot10^{-6}$ & $0.003655$ & 767\\
-I (tuned) & $4.17\cdot10^{-7}$ & $0.002494$ & 730\\
-II & $1.04\cdot10^{-6}$ & $0.000355$ & 348\\
+None & $c_*\Delta^2$ & $2s$ & $B_4+8t_4(m)$\\
+Few triangles per edge & \eqref{eq:tri} & $2s$ & $B_4+8t_4(m)$\\
+Triangle-free or mixed class & $5\Delta^2/4$ & $2s$ & $B_4+8t_4(m)$\\
+No induced five-cycle & $1.2216587065\Delta^2$ & $2B_5$ & $B_5+8t_5(m)$\\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{center}
+\noindent
+Add the stated excess to $\cl{x}$ and take the minimum with $D$.
+In each row the clique bound is $\fl{x}$. The first obstruction
+explains the use of colors and optimizer inequalities in
+Sections~\ref{sec:flags}--\ref{sec:general}. The second explains
+why we keep internal edges in Sections~\ref{sec:tri} and
+\ref{sec:five}. Section~\ref{sec:transfer} proves the common
+coloring step. We leave open the universal reciprocal inequality
+at $5/4$, the asymptotic conjecture in general, and a general list
+bound with coefficient $c_*$ and order-independent subquadratic
+error.
 
-This proves \eqref{eq:extension}, hence extends the coloring on every
-putative critical sequence. Uniform vanishing errors and floors are
-absorbed by the strict inequalities. The ordinary assertion of
-Theorem~\ref{thm:main} follows.
+\section{Closed neighborhoods and local flag algebras}\label{sec:flags}
 
-\paragraph{Fractional scaling.}
-Write $H[I_t]$ for replacement of every vertex by $t$ independent clones,
-with all links across each original edge. There is an identity
+\subsection{The quadratic form and regular completion}
+
+For $e=uv$ write
 \[
- X_{H[I_t]}=X_H[K_{t^2}].
+ S_e=N_G(u)\cup N_G(v),\qquad t_e=|N_G(u)\cap N_G(v)|,\qquad
+ m_e=|E(G[S_e])|.
 \]
-The $t^2$ lifts of one edge conflict pairwise. Lifts of two incident base
-edges conflict even if they use different clones of the common endpoint:
-one clone links to the opposite endpoint of the other edge. A joining
-base edge also lifts to all required links. Conversely an incidence or a
-joining edge of lifts projects to a base conflict or equal base edges.
+Precisely the edges touching $S_e$ form $N_H[e]$. Both $u$ and
+$v$ belong to $S_e$, and each internal edge contributes two
+incidences. Thus
+\begin{equation}\label{eq:closed}
+ d_e+1=\sum_{x\in S_e}\deg_G(x)-m_e
+ \le (2\Delta-t_e)\Delta-m_e\le D.
+\end{equation}
+In particular $g_e\ge\Delta t_e+m_e$, with equality in a
+$\Delta$-regular graph. To keep the two scales distinct write
+$\bar g_e=g_e/\Delta^2$. In a regular graph
+$\bar g_e=t_e/\Delta+m_e/\Delta^2$.
 
-A fractional coloring assigns nonnegative weights to independent sets,
-of total weight minimized subject to coverage at least one at each vertex.
-Multiply a base coloring by $t^2$ and distribute each set's weight over
-independent uniform choices of one clone in each of its fibers. This
-covers every clone. Conversely project each independent set of the blowup
-and divide its weight by $t^2$. It met each fiber at most once, and the
-summed coverage of a fiber was at least $t^2$. Hence
-$\cf(H[I_t])=t^2\cf(H)$. Since $\Delta(H[I_t])=t\Delta(H)$ and the clique
-input is uniform along these blowups, the ordinary bound divided by $t^2$
-gives the stated fractional bound for every $\Delta(H)\ge1$.
+For $c>1$ set $b=2c-2$. Then $p_e(c)=b\Delta^2+g_e>0$.
+For nonempty $Q$ we have the three equivalent conditions below.
+The last two are required for all nonzero nonnegative weights on $Q$.
+\begin{equation}\label{eq:equiv}
+ \begin{aligned}
+ \Phi(Q;c)&\le1,\\
+ W^2&\le\sum_e p_e(c)w_e^2,\\
+ F+b&\ge0,\qquad
+ F=\frac{\sum_e\bar g_e w_e^2}{Z}-\frac{W^2}{\Delta^2 Z}.
+ \end{aligned}
+\end{equation}
+Indeed Cauchy--Schwarz on the factors $\sqrt{p_e(c)}w_e$ and
+$1/\sqrt{p_e(c)}$ proves the second from the first. At
+$w_e=1/p_e(c)$ on $Q$ it reads $\Phi^2\le\Phi$. Dividing by
+$\Delta^2 Z$ gives the third formulation. Also $d_e+1\ge q$ on
+$Q$, so $q/(2c\Delta^2-q)\le\Phi(Q;c)\le1$ implies
+$q\le\fl{c\Delta^2}$. For the empty clique both conclusions
+are immediate.
 
-\section{Simultaneous coverage on diffuse edges}\label{sec:diffuse}
-In the diffuse regime many exterior pivots can contribute to the same root.
-A witness for a vertex $b\in B$ should count $b$ only once, even when
-several early pivots could remove it. The following local minimum among
-competitors provides such a witness. We use the forests of
-\S\ref{sec:forests} with a variable threshold $s$ and the corresponding
-function $f=f_s$.
+To complete degrees, take two disjoint copies and join each
+deficient vertex in the first to its counterpart in the second.
+This matching reduces every positive deficit by one. After at
+most $\Delta$ steps we have a finite simple $\Delta$-regular
+graph. Retain our original $Q$ and extend its weights by zero.
+The old vertices stay induced at each step. Whether two old
+edges conflict depends only on their endpoints and hence is
+unchanged. Their conflict degrees can only increase, making the
+desired inequalities harder. No triangle crosses a matching cut,
+as this would use two matching edges at one vertex. In particular
+triangle-freeness persists, and $h_Q,B_Q$ and the condition of at
+most one red edge per triangle are preserved. Nor can a new vertex
+complete an induced path on four old vertices to a five-cycle,
+since it has at most one neighbor in the old copy. This preserves
+$C_{ef}$ for every old pair. We need no assertion about cycles
+with several new vertices. We may now work in a regular graph
+for both quadratic estimates.
 
-\begin{lemma}\label{lem:many}
-Put $\eta_D=\max_{z\notin U}w_z$, taking an empty maximum as zero. For
-$0<H\le T$,
+\subsection{Positions, marks and colors}
+
+The two weights in a product mark two possibly coincident edges. To record what
+the other edges can do, we sometimes distinguish the entire clique
+inside a small configuration. These are two different systems of
+finite sums. All counts below allow repeated images, which is
+important even for the endpoints of two independently chosen edges.
+
+Let $P$ be a connected simple graph on positions $0,\ldots,n-1$,
+$n\ge2$, with marks $i,j\in E(P)$, possibly equal. Sum over
+maps $\psi$ from the positions into $V(G)$ such that for distinct
+positions $x,y$,
 \[
-\begin{split}
- \EE f(u_\tau)\le{}&\frac{t}{\lambda^2}+e^{-\lambda T}\\
- &+\frac{\beta}{\lambda}\left[
- \int_0^\infty \lambda e^{-\lambda h}
- f\left(\tfrac{\rho}{2}(1-e^{-2h})\right)\,dh
- +e^{-H}+(2/s-1)\sqrt{\eta_D\rho(2H+H^2+2H^3)}
- \right].
-\end{split}
+       xy\in E(P)\quad\Longleftrightarrow\quad
+                         \psi(x)\psi(y)\in E(G).
 \]
+Thus two nonadjacent positions may coincide in the image. Write
+$\psi(i)$ for the unordered image edge. The uncolored symbol is
+\begin{equation}\label{eq:X}
+ X(P;i,j)=\frac{1}{2Z\Delta^{n-2}}\sum_\psi
+                    w_{\psi(i)}w_{\psi(j)}.
+\end{equation}
+For a red set $R\subseteq E(P)$ containing both marks,
+$X(P,R;i,j)$ restricts the maps to those for which exactly $R$
+maps into $Q$. Each ordered map is counted once. Relabeling or
+exchanging the marks preserves the sum. We use one key per
+isomorphism class with mark exchange, without an automorphism
+divisor. The two-position symbol is the unit $\one$ by the two
+orientations of an edge.
+
+All symbols lie in $[0,1]$. For a repeated mark, fix its oriented
+image and add the other positions along a spanning tree containing
+that edge. Each addition has at most $\Delta$ choices. Summing
+the initial weight squares gives $2Z$. For distinct marks use
+$2xy\le x^2+y^2$ map by map. Call two edges linked if an endpoint
+of one is adjacent to an endpoint of the other, including incident
+and identical edges. Unlinked marks have zero product in every
+map. Indeed any link between positive image edges comes from two
+distinct adjacent positions. Likewise every two red edges must be
+linked. We remove keys failing the relevant linkage test.
+
+For fixed labeled marks an uncolored sum splits into a sum over
+all labeled choices of $R$ containing them, because any missing
+maps have zero product. Write $p(y)$ for the key obtained by
+forgetting the colors of $y$. For a fixed graph let $h$ be the
+orbit size of the red mask under automorphisms, $j$ the orbit
+size of the \emph{ordered} pair of marks under the red stabilizer
+and exchange, and $l$ its orbit size under the whole group and
+exchange. Then
+\begin{equation}\label{eq:fiber}
+             X_x=\sum_{p(y)=x}m_y X_y,\qquad m_y=hj/l.
+\end{equation}
+The combined orbit has $hj$ choices of mask and ordered pair.
+Transitivity gives the same number over each of the $l$ pairs.
+This proves the formula and integrality, also for repeated marks.
+
+\subsection{The objective and the identities}
+
+Let $\mathcal P$ consist of the 15 graphs on four positions with
+edges $01,23$ and at least one cross adjacency. Let $\mathcal I$
+consist of those in which both 2 and 3 see $\{0,1\}$. We have
+\begin{equation}\label{eq:objective}
+ F=X(K_3;01,01)+\frac12\sum_{P\in\mathcal I}X(P;01,01)
+                -\frac12\sum_{P\in\mathcal P}X(P;01,23).
+\end{equation}
+The first numerator is $2\sum_e t_e w_e^2$. In the second sum
+orient $e$ and then any edge internal to $S_e$, giving numerator
+$4\sum_e m_e w_e^2$. The last numerator is $4W^2$ by orienting
+each edge of an ordered pair independently. All pairs with positive
+weight are linked, including the diagonal. Dividing gives
+\eqref{eq:objective}. In the colored expansion $01$ is red in
+each term, and $23$ is required red only in the last sum.
+
+The following rules apply in either system, with the red set
+suppressed from the notation. Append one position adjacent to
+$v$ and specify all other adjacencies to the old positions in
+every way. Include every color of each new edge, even the
+mandatory edge, in the colored system. With unchanged marks,
+\begin{align}
+ \mathcal D(P;i,j;v)&=X(P;i,j)-\sum_{P'}X(P';i,j)=0,
+                                                  \label{eq:degree}\\
+ \mathcal A(P;i,j)&=X(P;i,i)+X(P;j,j)-2X(P;i,j)\ge0.
+                                                  \label{eq:diff}
+\end{align}
+For the first rule there are exactly $\Delta$ choices of a new
+image for each old map. Its other incidences determine the
+extension uniquely, and the additional $\Delta$ in the denominator
+cancels this count. The second sums squared weight differences
+on a common pattern with both candidate marks red when colored.
+
+Fix a labeled root on $k\ge1$ positions, possibly disconnected.
+A flag is a connected graph on these and $m'\ge0$ additional
+positions, with $k+m'\ge2$, inducing the prescribed root including
+any colors. It has one marked edge anywhere, red when colored.
+Given flags $i,j$ of this size on the same root, retain both on
+separate lists of extra positions. Define $M_{ij}$ by summing the
+symbols with their two marks over all states of all pairs between
+the extra lists. Each pair has two states, or three with colors.
+Every union is connected since the root is nonempty. For a fixed
+root map $u$ let $f_i(u)$ sum the marked weights over extensions
+to flag $i$. Then
+\begin{equation}\label{eq:square}
+ \mathcal S(z)=z^{\mathsf T}Mz
+ =\frac{1}{2Z\Delta^{k+2m'-2}}\sum_u
+                 \left(\sum_i z_i f_i(u)\right)^2\ge0.
+\end{equation}
+Indeed the two completions are independent choices at $u$ and
+determine their cross states uniquely, even when they have common
+images. This gives the formula for every real $z$, also when
+$m'=0$. No limiting argument in $\Delta$ is needed.
+
+\subsection{Enumerating the keys}\label{sec:keys}
+
+For $i<j$ use bit $j(j-1)/2+i$, starting at zero. Thus the first
+six bits stand for $01,02,12,03,13,23$. Graph and red masks
+$g,r$ are integers and a mark is a bit index. Obtain all connected
+graphs up to isomorphism by successively adjoining a vertex with
+an arbitrary nonempty neighborhood starting from one vertex. The
+deletion of a leaf of a spanning tree proves completeness. Sort
+vertices by degree and the sorted list of neighbor degrees, trying
+every permutation within ties. Isomorphisms preserve these keys,
+so this procedure detects all isomorphisms and automorphisms.
+Group the red subsets by automorphisms, then the pairs of marks by
+the stabilizer and exchange. Without colors use the entire group
+for the marks. After the linkage tests the counts are
+\[
+\begin{array}{c|rrrrrr}
+ n&2&3&4&5&6&7\\ \hline
+ \text{Uncolored}&1&4&25&178&1\,925&31\,043\\
+ \text{Colored}&1&8&144&4\,568&335\,135&\text{--}
+\end{array}
+\]
+There are $33\,176$ uncolored keys through seven and $339\,856$
+colored keys through six. In every expansion we add the coefficient
+of each labeled term to its key, even if several terms give that
+same key. A missing coefficient is zero.
+
+\section{Conditional inequalities and the general bound}\label{sec:general}
+
+\subsection{Choosing weights before taking moments}
+
+A proof of \eqref{eq:equiv} need only rule out one vector per
+clique. At a violation this vector satisfies additional inequalities
+even after we prescribe the whole pattern around the two marks.
+This is the reason for keeping the roles of the marks distinct
+until the extensions have been formed.
+
+Take a connected uncolored parent $P$ on $n\le5$ positions with
+ordered linked marks $i,j$. Use $\mathcal C_i$ for the extensions
+by one common neighbor of the ends of $i$. Let $\mathcal I_i$ and
+$\mathcal L_i$ append an ordered adjacent pair forming edge $l$,
+with respectively both or at least one of its positions adjacent
+to an end of $i$. Sum over every remaining adjacency to the parent.
+Set $\gamma=50577/100000$ and define
+\begin{equation}\label{eq:optimizer}
+ \begin{aligned}
+ \mathcal O_\gamma(P;i,j)={}&
+ \tfrac12\sum_{P'\in\mathcal L_i}X(P';j,l)-\gamma X(P;i,j)\\
+ &-\sum_{P'\in\mathcal C_i}X(P';i,j)
+     -\tfrac12\sum_{P'\in\mathcal I_i}X(P';i,j).
+ \end{aligned}
+\end{equation}
+For a parent map write $e=\psi(i)$, $f=\psi(j)$ and let $W_e^*$
+sum the weights on all edges linked to $e$, including $e$ itself.
+Before division by $2Z\Delta^{n-2}$ the map contributes
+\[
+                w_f\big(W_e^*/\Delta^2-(\gamma+\bar g_e)w_e\big).
+\]
+In fact the ordered pairs enumerate linked edges or internal edges
+of $S_e$ twice each, and the one-position extensions contribute
+$t_e/\Delta$. This includes $i=j$.
+
+Suppose now that $\Phi(Q;c_*)>1$ in a regular graph. Take
+\begin{equation}\label{eq:weights}
+              w_e=\frac{\one_{\{e\in Q\}}}{b_*+\bar g_e}.
+\end{equation}
+Then $W=\Delta^2\Phi(Q;c_*)>\Delta^2$. For $e\in Q$ we have
+$W_e^*=W$ and $(\gamma+\bar g_e)w_e\le1$ since $\gamma\le b_*$.
+For $e\notin Q$ the subtracted term vanishes. Hence every map
+contributes nonnegatively to \eqref{eq:optimizer}. This is the
+only use of its sign.
+
+\subsection{An integer identity in two systems}\label{sec:generaldata}
+
+We describe the five sections of the ASCII file
+\path{scripts/general_and_triangles/certificate.txt}.
+Section~\ref{sec:verify} gives its digest. The following instructions
+specify the finite arithmetic independently of the search for the
+vectors. All numeric fields are integers. Require connected parents,
+present marks, legitimate red masks and roots, and the order bounds
+of Section~\ref{sec:keys}. With marks, $r=0$ denotes uncolored
+data. Use the full objective \eqref{eq:objective} throughout,
+including triangles. In the four-position loop on $0\le g<64$
+require both bits of mask 33 and some bit of mask 30. For the
+internal sum require intersections with both masks 6 and 24.
+
+\begin{enumerate}
+\item The first header is $\mathtt V\ N\ L$ with
+$N=5057713712871998$, $L=10^{16}$. Initialize at $LF$ in uncolored
+symbols. Keep a second dictionary for colored corrections.
+A line $\mathtt D\ t\ n\ g\ r\ a\ b'\ v$ subtracts
+$t\mathcal D(P;a,b';v)$, giving $-t$ on the parent and $+t$
+on each labeled extension, with $t$ signed. A line
+$\mathtt A\ t\ n\ g\ r\ a\ b'$ subtracts $t\mathcal A(P;a,b')$
+with $t>0$. For $r\ne0$ work in the colored dictionary, with
+both colors available on all new edges.
+\item Within this same section a line
+$\mathtt O\ t\ n\ g\ a\ b'$ subtracts $100000t\mathcal O_\gamma$
+for $t>0$. Add $50577t$ on the parent, $100000t$ on common-neighbor
+extensions, $50000t$ on internal-edge extensions and $-50000t$
+on linked-edge extensions, with the marks in \eqref{eq:optimizer}.
+Apply both pair rules when both pass.
+\item A header $\mathtt S\ k\ m'\ h$ followed by flag triples
+$g_i.r_i.a_i$ lists one family in \eqref{eq:square}. The next
+$h$ lines are integer vectors in this order, padded with trailing
+zeros. Subtract their squares. Equivalently for each unordered
+flag pair subtract the dot product of their columns on every
+valid gluing, doubled for different flags. Swapping the two
+extra lists justifies the doubling. Check agreement on the
+first $k$ positions and transport the second mark when moving
+its extra positions.
+\item Each of the next three sections begins with $\mathtt T$
+and its own positive even scale. Start anew with that multiple
+of $F$, expanding all colors. In particular bit 0 of the
+triangle is red, with four possibilities for the other two
+bits before linkage tests. The records are colored $\mathtt D$
+as above and $\mathtt Q\ t\ k\ m'$ followed by flag triples and
+one vector on the next line. Subtract $t$ times its square
+for $t>0$. Add half the scale to the unit in each remainder.
+\item The final $\mathtt W$ section uses unmarked colored
+patterns. Its instructions are given in Section~\ref{sec:defect}.
+\end{enumerate}
+
+The first $\mathtt T$ calculation has 976 degree records and
+1,032 squares. Under triangle-freeness it has 2,815 positive
+coefficients and 107 zeros, but the full expansion has 32,653
+negative coefficients. We use the \emph{second} $\mathtt T$
+calculation, of scale $M$, for the general bound. The third,
+of scale $M_1$, will give the local triangle results.
+
+Write $P_U,P_R$ for the sums subtracted in the first section and
+the second $\mathtt T$ section respectively. Adjust the unit of
+the first by $N$. Thus with $U_x$ the uncolored remainder, $Y_y$
+the colored correction and $R_y$ the adjusted second remainder,
+\begin{align*}
+ LF+N&=P_U+\sum_x U_x X_x+\sum_y Y_y X_y,\\
+ MF+M/2&=P_R+\sum_y R_y X_y.
+\end{align*}
+The counts in the first section are
+\[
+\begin{array}{c|rrrrrrr}
+ &\mathtt D&\mathtt A&\text{colored D}&\text{colored A}
+     &\mathtt O&\mathtt S&\text{vectors}\\ \hline
+ &12\,554&4\,000&7\,468&26\,295&258&983&18\,039
+\end{array}
+\]
+where the first two columns count only uncolored records. The
+second $\mathtt T$ section has 1,342 degree records and 2,623
+squares. Some of its unrestricted coefficients are negative,
+as are 24 in the uncolored calculation before combination.
+
+\begin{lemma}[Integer comparison]\label{lem:merge}
+With $K_0=173810$ the two dictionaries satisfy
+\begin{equation}\label{eq:merge}
+ \begin{aligned}
+ U_x&\ge9999 &&(|x|=7),\\
+ K_0M(m_y U_{p(y)}+Y_y)+LR_y&\ge0 &&(2\le |y|\le6).
+ \end{aligned}
+\end{equation}
+Only the unit is zero in the second line.
+\end{lemma}
+
+\begin{proof}
+The finite calculation in the general and triangle verifier uses
+the enumeration of Section~\ref{sec:keys} and the additions above.
+After grouping, the minimum on the 31,043 keys of order seven
+is 9,999. For each of the 2,133 lower-order uncolored keys take
+all red masks containing the marks, remove incompatible masks and
+compute the multiplicities in \eqref{eq:fiber}. For each resulting
+colored key evaluate the second integer in \eqref{eq:merge}.
+The numbers strictly positive, zero and negative are respectively
+$339\,855,1,0$. The unit entries of $U,Y,R$ are all zero.
+This test includes every colored key even when one of the
+dictionaries has no entry for it.
+\end{proof}
+
+Multiply the two identities by $K_0 M$ and $L$, respectively,
+and add. Refining the smaller uncolored terms by \eqref{eq:fiber}
+gives precisely the second line of \eqref{eq:merge}. All symbols
+are nonnegative, and the subtracted forms are nonnegative at
+\eqref{eq:weights}, including the conditional ones. Dividing by
+$(K_0+1)LM$ gives $F+b_*\ge0$, since
+\[
+          b_*=\frac{K_0N+L/2}{(K_0+1)L}.
+\]
+But $\sum_e (b_*+\bar g_e)w_e^2=W$ at these weights, so that
+\begin{equation}\label{eq:contradiction}
+              Z(F+b_*)=W-W^2/\Delta^2<0.
+\end{equation}
+This rules out the violation. By regular completion and
+\eqref{eq:equiv} it proves the reciprocal, quadratic and clique
+assertions of Theorem~\ref{th:general}, now for arbitrary weights.
+Section~\ref{sec:apply} derives \eqref{eq:maincol}.
+
+\section{The sharp coefficient and triangle defects}\label{sec:tri}
+
+\subsection{A boundary term}
+
+The second $\mathtt T$ remainder alone is nonnegative if no red
+edge lies on a triangle. Of the 3,627 allowed keys, 3,520 have
+positive coefficients and 107 have zero coefficients. To see why
+this condition may be too restrictive, take a triangle $uvw$ with
+one pendant edge $wx$. The edges $uv,wx$ form a strong clique
+and exactly one triangle edge is red. The next identity allows
+this configuration.
+
+\begin{lemma}\label{lem:margin}
+Suppose $G$ is $\Delta$-regular and each triangle has at most one
+red edge. For $e=uv\in Q$ put $B_e=2\Delta-d_Q(u)-d_Q(v)$. Then
+\begin{equation}\label{eq:boundary}
+       F+\tfrac12\ \ge\
+       \frac{13}{2\cdot10^6 Z\Delta}\sum_{e\in Q} B_e w_e^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expand the third $\mathtt T$ section by the rules of
+Section~\ref{sec:generaldata}. In the identity
+\[
+ M_1(F+\tfrac12)=P_1+\sum_y R^1_y X_y
+\]
+the sum $P_1$ contains 3,228 signed degree identities and 9,891
+positively weighted squares. For each key count the red edges in
+each triangle of its mask. A triangle maps to three different
+vertices, so a count above one forces the whole symbol to vanish.
+The integer check on the 15,859 remaining keys gives 15,752
+positive coefficients and 107 zeros. In particular it gives
+\[
+ 10^6 R^1_y>13 M_1
+ \quad\text{for}\quad (n,g,r,a,b')=(3,3,1,0,0),\ (3,7,1,0,0).
+\]
+These two symbols count a red edge and an incident blue edge,
+without and with the closing edge. When present, the closing edge
+must be blue. Each such incidence specifies position 0 as the
+common end, so it contributes exactly once. Their sum is
+$\sum_{e\in Q} B_e w_e^2/(2Z\Delta)$, proving the result.
+\end{proof}
+
+\subsection{Equality in the regular case}
+
+For equality in $F\ge-1/2$ use exactly the positive support as
+the red set. The hypothesis is inherited on shrinking the support.
+By \eqref{eq:boundary}, $B_e=0$ at every red edge, hence every
+edge incident with a red edge is red. Linkage puts the whole
+support in one component, and it is the entire edge set of that
+component $C$. Thus $C$ is regular, triangle-free and $2K_2$-free.
+
+If $C$ is bipartite, two incomparable neighborhoods on one shore
+would witness an induced $2K_2$. Equal degrees therefore make all
+these neighborhoods identical. We get $C=K_{\Delta,\Delta}$,
+where $\bar g_e=1$ and $W^2\le\Delta^2 Z$, excluding equality.
+
+Otherwise take a shortest odd cycle. It is chordless, since a chord
+yields a shorter odd cycle, and has length five, since a chordless
+cycle of length at least seven has two unlinked edges. Label the
+cycle $v_i$ modulo five. Triangle-freeness gives every vertex at
+most two neighbors on the cycle. A vertex $x$ seeing none has a
+neighbor $y$ off the cycle. The at most two cycle neighbors of $y$
+cannot cover its five edges, so some cycle edge is unlinked from
+$xy$. If $x$ off the cycle sees $v_i$, linkage of $xv_i$ with
+$v_{i+2}v_{i+3}$ forces a second neighbor. Thus every vertex sees
+exactly two nonconsecutive cycle vertices.
+
+Let $A_i$ be the vertices seeing $v_{i-1},v_{i+1}$. These sets
+partition $C$ and contain $v_i$ respectively. Vertices in the same
+or distance-two sets have a common neighbor, so they cannot be
+adjacent. For $x\in A_i$ and $y\in A_{i+1}$ the only possible
+link between $xv_{i-1}$ and $yv_{i+2}$ is $xy$. Hence consecutive
+sets are completely joined. The sizes $a_i=|A_i|$ satisfy
+$a_{i-1}+a_{i+1}=\Delta$, giving $a_{i+4}=a_i$ and then
+$a_i=a=\Delta/2$.
+
+Conversely in that blow-up all $5a^2$ edges are linked and have
+$t_e=0$, $m_e=3a^2$. Thus $\bar g_e=3/4$ and
+$F\ge3/4-5/4=-1/2$, with equality exactly at uniform positive
+weights by Cauchy--Schwarz. For reciprocal equality take the
+positive reciprocal vector on the entire clique. Equality at the
+real clique bound also implies reciprocal equality by
+\eqref{eq:equiv} and its order consequence. In the irregular case
+equality in the actual closed-degree bound persists on regular
+completion, since the right side can only decrease. All the
+edges of the resulting balanced component are original red edges,
+so it is already a component of $G$. This classifies equality
+without any rounding assumption.
+
+\subsection{Using only the endpoints}
+
+Put $J_0=G[V(Q)]$, with $V(Q)$ the set of endpoints. A triangle
+with two red edges is already in $J_0$. We can even remove the
+cost of triangles with one red edge and third vertex outside
+$J_0$. With superscripts indicating counts taken inside $J_0$,
+\begin{equation}\label{eq:endpoint}
+    W^2\le\sum_{e\in Q}
+        (\Delta^2/2+\Delta t^{J_0}_e+m^{J_0}_e)w_e^2
+               \qquad(h_Q=0).
+\end{equation}
+
+Indeed all links persist in $J_0$. Replace each vertex by $r$
+independent copies and each edge by a complete link. Select all
+lifts of $Q$ and assign them the old weights. These edges form a
+strong clique, since even lifts of identical or incident edges
+have a cross adjacency. Give each copy distinct private neighbors
+to reach degree $r\Delta$, and each private neighbor new leaves
+to reach the same degree. Finish by regular completion, keeping
+only the designated clique red. Triangles in the blow-up project
+to triangles with the same colors. No further triangle is created
+at a designated red edge.
+
+For a lift of $uv$ the union of neighborhoods consists of all copies
+in the old union and the private neighbors of the two chosen ends.
+Neither copies nor private neighbors receive edges during regular
+completion. Thus the common-neighbor and internal-edge counts are
+\[
+ r t^{J_0}_e,\qquad
+ r^2m^{J_0}_e+r(2\Delta-\deg_{J_0}(u)-\deg_{J_0}(v)),
+\]
+respectively. The total weight is $r^2 W$ and there are $r^2$
+lifts per edge. Apply Lemma~\ref{lem:margin} in its quadratic
+form, divide by $r^4$ and let $r$ tend to infinity. This gives
+\eqref{eq:endpoint}. By \eqref{eq:closed} its coefficients are
+at most $\Delta^2/2+g_e$ in the original host.
+
+\subsection{Covering the negative terms by triangles}\label{sec:defect}
+
+We now allow all triangles, still working first in the regular
+completion. The unrestricted remainder $R^1$ has 58,159 negative
+keys. What matters is their total contribution to a graph.
+To bound it we first remove the marks. For a connected colored
+pattern $J'$ with nonempty red set define
+\[
+ Y(J')=\frac{\#\{\text{ordered color-preserving induced maps of }J'\}}
+                    {2\Delta^{|J'|-2}}.
+\]
+Here and below the order of a pattern is its number of positions.
+Images may still repeat, so the degree rule \eqref{eq:degree}
+holds verbatim. Let $s_{J'}$ be the sum of $-R^1_y$ over negative
+marked keys above $J'$ after forgetting the marks. This is a sum
+of existing coefficients, with no refinement multiplier. If
+$w_+=\max w_e$, then $X_y\le w_+^2Y(J')/Z$ for each such key.
+
+Denote by $J_2,J_3$ the triangles with two and three red edges.
+The unmarked certificate gives
+\begin{equation}\label{eq:cover}
+ \frac{1}{M_1}\sum_{J'}s_{J'}Y(J')\le
+   \xi\big(Y(J_2)+Y(J_3)\big)=\frac{\xi h_Q}{\Delta},
+ \qquad \xi=\frac{4055006949}{10^8}.
+\end{equation}
+For the equality there are two allowed orientations on a triangle
+with two red edges and six on an all-red triangle. For the inequality
+read the final header $\mathtt W\ d\ a$ giving
+$a/d=40550069490/10^9=\xi$. Start with $-d s_{J'}$ at each key
+and add $aM_1$ at each of $J_2,J_3$. For a record
+$\mathtt P\ t\ n\ g\ r\ v$ subtract $tM_1$ on the parent and
+add $tM_1$ on each one-position extension adjacent to $v$,
+with all allowed colorings, dropping incompatible red sets.
+Group by colored isomorphism without marks. The integer check
+after the 954 records gives nonnegative coefficients at every
+key. Since the changes are degree identities, division by $dM_1$
+proves \eqref{eq:cover}.
+
+Take $b=2c_Q-2$ and $w_e=1/(b+\bar g_e)$ on $Q$, zero elsewhere.
+At a violation $W>\Delta^2$, hence $Z\ge W^2/q>\Delta^4/q$.
+Discarding positive terms and using $w_+\le2$ gives
+\[
+ \begin{aligned}
+ F+\tfrac12
+ &\ge-\frac{\xi h_Q w_+^2}{Z\Delta}
+ \ge-\frac{4\xi h_Q q}{\Delta^5}\\
+ &\ge-\frac{4\xi c_*^2h_Q}{q\Delta}
+ \ge-\frac{256h_Q}{q\Delta}.
+ \end{aligned}
+\]
+Here $q\le c_*\Delta^2$ by Theorem~\ref{th:general} and
+$2\xi c_*^2\le128$ by clearing denominators. Thus $F+b\ge0$,
+contradicting $Z(F+b)=W-W^2/\Delta^2<0$.
+
+For the stronger local test take $b=1/2$. The inequality
+$2m_e\le(2\Delta-t_e)\Delta$ gives
+$\bar g_e\le1+t_e/(2\Delta)\le3/2$. Thus the least positive
+weight $w_-$ is at least $1/2$ and $w_+/w_-\le4$.
+Of the $B_Q$ incident red-blue pairs, only those in triangles
+with two red edges can fail the two three-position tests of
+Lemma~\ref{lem:margin}. There are at most $2h_Q$ exceptions.
+Retaining these positive coefficients in the same estimate gives
+\[
+ Z\Delta(F+\tfrac12)\ge
+ w_-^2\left(\frac{13(B_Q-2h_Q)}{2\cdot10^6}-16\xi h_Q\right).
+\]
+This is nonnegative for $B_Q\ge10^8h_Q$, strictly positive then
+if $h_Q>0$. Substitution of the reciprocal vector proves the
+claimed test, including strictness in the latter case.
+
+The completion preserved both $h_Q$ and $B_Q$. In the original
+graph $\binom{j}{2}\le j$ for $0\le j\le3$ gives
+$h_Q\le\sum_{e\in Q}t_e\le qk_\triangle$. Monotonicity in $c$
+and the general theorem now yield \eqref{eq:tri} simultaneously
+on all cliques. This proves the local and global inequalities
+of Theorem~\ref{th:tri}. Its coloring consequences follow in
+Section~\ref{sec:apply}.
+
+\section{Disjoint pairs on induced five-cycles}\label{sec:five}
+
+\subsection{Middle edges and internal edges}
+
+For $e,f\in Q$ let $k_{ef}$ count adjacencies between the two
+lists of endpoints, counting positions even when vertices coincide.
+We have $k_{ef}\ge1$ and $k_{ef}\ge2$ if the edges meet or are
+equal. In particular $J_{ef}=\one_{\{k_{ef}=1\}}$. Put
+$p_x=\sum_{e\ni x}w_e$. Each orientation of a middle edge $xy$
+contributes one product for every choice of edges at its two ends.
+It follows that
+\begin{equation}\label{eq:middle}
+ 2\sum_{xy\in E(G)}p_xp_y
+ =\sum_{e,f\in Q} k_{ef}w_e w_f
+ =W^2+\sum_{e,f\in Q}(k_{ef}-1)w_e w_f .
+\end{equation}
+In a four-vertex path with only the two end edges selected,
+the middle edge is essential in this count. It has weight zero,
+yet its two orientations account for both orders of the pair.
+
+Write $r_e=|\{f\in Q:J_{ef}=0\}|$. When $k_{ef}\ge2$, either
+both ends of $f$ lie in $S_e$ or one is a common neighbor of
+the ends of $e$. Thus $r_e\le m_e+\Delta t_e\le g_e$.
+Symmetrizing $w_e w_f$ over the zero entries gives the identity
+\begin{equation}\label{eq:credit}
+ W^2-\sum_e g_e w_e^2
+ = w^{\mathsf T}Jw-\sum_{e\in Q}(g_e-r_e)w_e^2
+       -\tfrac12\sum_{\substack{e,f\in Q\\J_{ef}=0}}(w_e-w_f)^2 .
+\end{equation}
+Both terms subtracted can be useful. Section~\ref{sec:ladder}
+exhibits a graph where discarding just the first of them at unit
+weights loses the desired bound.
+
+When $J_{ef}=1$ write the path in order $u,x,y,v$ with
+$e=ux$, $f=yv$. The fifth vertex must close the path without
+creating a chord. Thus
+\begin{equation}\label{eq:completion}
+ C_{ef}=|(N_G(u)\cap N_G(v))\setminus(N_G(x)\cup N_G(y))|.
+\end{equation}
+No such completion exists for $J_{ef}=0$. This makes the count
+sensitive to induced cycles even in a host with many extra edges.
+
+\subsection{Two six-position calculations}\label{sec:pentdata}
+
+By the completion argument in Section~\ref{sec:flags} we can
+assume regularity. Give $C^*$ cyclic order $0,3,2,1,4$. In the
+notation of \eqref{eq:X} we have $X(C^*;03,12)=\eta(w)$. Indeed
+nonadjacent positions on a pentagon have different adjacencies
+to some third position, so every map is injective. For an ordered
+pair of disjoint edges on an induced pentagon, the unique middle
+edge fixes both orientations, giving one map per completion.
+Thus for $\lambda=l_1,l_2$ the form to bound below is
+\begin{equation}\label{eq:pentobj}
+ L_\lambda=2F+\lambda X(C^*;03,12)
+   =\frac{2(\sum_e g_e w_e^2-W^2)}{\Delta^2 Z}+\lambda\eta(w).
+\end{equation}
+
+Here are the integer rules for the two tables embedded in
+\path{scripts/induced_c5/verify.py}. Use $S=10^{22}$,
+$V=10^{10}$ and a dictionary on the uncolored keys of
+Section~\ref{sec:keys}. Let $\operatorname{put}(n,g,i,j,t)$ add
+$t$ to that key, skipping a zero addition or unlinked marks but
+keeping a touched key that later cancels. Initialize $SL_\lambda$
+by the following operations.
+\begin{enumerate}
+\item Put $2S$ at $(3,7,0,0)$. For every four-position mask
+containing bits 0 and 5 and meeting mask 30, put $-S$ at
+$(4,g,0,5)$. If it also meets masks 6 and 24, put $S$ at
+$(4,g,0,0)$.
+\item Put $S\lambda$ at $(5,236,3,2)$, the pentagon with the
+specified marks.
+\end{enumerate}
+The field order of these tables differs from that of the colored
+certificate. Check connectedness, mark presence and ranges throughout.
+For each record perform the following subtractions.
+\begin{itemize}
+\item $\mathtt D\ n\ g\ i\ j\ v\ t$, $n<6$, subtracts
+$tV\mathcal D$. Put $-tV$ at the parent and $tV$ at each
+$(n+1,g+x2^{\binom n2},i,j)$ for $0\le x<2^n$ with bit $v$ set.
+\item $\mathtt A\ n\ g\ i\ j\ t$, $t>0$, subtracts $tV\mathcal A$.
+The increments on $(i,i),(j,j),(i,j)$ are $-tV,-tV,2tV$.
+\item $\mathtt S\ k\ m'\ h\ r$ is followed on that line by $h$
+flags written as mask and mark index separated by a dot. Require
+$k\ge1$, $m'\ge0$, $k+m'\ge2$, $k+2m'\le6$, $h,r>0$ and common
+low $\binom k2$ bits. Read $r$ vectors of length $h$. For every
+ordered pair of flags $a,b$, subtract $\sum_z z_a z_b$ on
+each gluing, summed over the vector lines $z$. Keep the labels
+of the first flag and add $m'$ to labels at least $k$ of the
+second, moving its mark as well. Enumerate all subsets of the
+$m'^2$ cross pairs. This is exactly \eqref{eq:square}.
+\end{itemize}
+
+The table summarizes the expansion of \eqref{eq:pentobj}.
+The last two rows are magnitudes.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& $\lambda=9$ & $\lambda=28/5$\\
+\midrule
+Degree records &727&726\\
+Differences &573&638\\
+Square families &123&129\\
+Vectors &1,098&1,137\\
+Touched keys &2,133&2,132\\
+Negative coefficients &707&731\\
+Unit loss &8866348134440000000000&8968936218410000000000\\
+Total loss &8866348255333956938852&8968936350801365040015\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each column the last entry is at most $Sa_j$. Each negative
+coefficient costs at most its full magnitude because $X\le1$.
+Positive entries and the subtracted forms are nonnegative on
+evaluation. Hence $L_{l_j}\ge-a_j$ in both cases, proving
+\eqref{eq:five}. In particular no small negative coefficient
+has been rounded to zero.
+
+\subsection{From one vector to stability}
+
+Let $U\subseteq E(G)$ and $t\ge0$. If every nonempty clique of
+$H[U]$ satisfies
+\begin{equation}\label{eq:rows}
+                \max_{e\in Q}\sum_{f\in Q} C_{ef}\le2t\Delta^3,
+\end{equation}
+then symmetry and $2w_e w_f\le w_e^2+w_f^2$ give $\eta(w)\le t$.
+It suffices to have this last estimate just at $w_e=1/p_e(c(t))$
+on each $Q$, zero elsewhere, using full conflict degrees. By
+\eqref{eq:five}, at this vector
+\[
+             W^2\le\sum_{e\in Q}p_e(c(t))w_e^2=W .
+\]
+Thus $\Phi(Q;c(t))\le1$. For $t=0$ this gives $c(0)=1.2216587065$.
+Also $a_2+l_2t_*=1<a_1+l_1t_*$, so $c(t_*)=5/4$.
+
+Suppose $\Phi(Q;c)>1$ at $c=5/4$ and put $w_e=\Delta^2/p_e(c)$
+on $Q$, zero elsewhere. Then $W>\Delta^2$ and $w_e\le1/(2c-2)$.
+We claim $Z>\Delta^2/c$. For $q\le c\Delta^2$ this follows from
+$Z\ge W^2/q$. For $q>c\Delta^2$ use $d_e+1\ge q$ to get
+$w_e>1/c$ throughout $Q$, proving the same claim. If $M$ induced
+pentagons contain a disjoint pair from $Q$, each contributes
+at most ten ordered pairs. Hence
+\[
+       \eta(w)\le \frac{5c}{(2c-2)^2}\frac{M}{\Delta^5}
+                      =25\frac{M}{\Delta^5}.
+\]
+Since $\eta$ is scale invariant, the preceding one-vector argument
+forces $\eta(w)>t_*$. This proves both the strict cycle-count
+and row conclusions of Theorem~\ref{th:five}(c).
+
+\subsection{An edge set meeting every induced pentagon}
+
+Let $R$ be such a set, of maximum degree $r$, and put
+$U=E(G)\setminus R$. Keep even the links through $R$ when forming
+$H[U]$. Fix an oriented $e\in Q\subseteq U$ as slot 0 of a cycle
+in cyclic order. A disjoint $f\in Q$ occupies slot 2 or 3, and
+an edge of $R$ must occupy one of the three other slots. For
+each of these six choices, the remaining four-edge path between
+the ends of $e$ has at most $r\Delta^2$ possibilities. Omit
+one step other than the prescribed $R$ step. Grow the two
+segments from their known ends, then check the omitted join.
+Of the three new vertices one has at most $r$ choices and the
+others at most $\Delta$ each. Overcounting only enlarges this
+bound. Thus \eqref{eq:rows} holds with $t=3r/\Delta$.
+
+At most $2r\Delta$ edges of $R$ touch $S_e$ for any $e$.
+Color $R$ \emph{first}. In $H[R]$ even the closed degrees are
+at most $2r\Delta$, so this uses at most $2r\Delta$ colors
+greedily, also from lists of that size. Delete the colors used
+by these neighbors at every edge of $U$. At most $2r\Delta$
+entries are lost per list, regardless of the total number of
+distinct colors used. Thus both transfers on $H[U]$ cost at most
+$2r\Delta$ extra. For $R=\varnothing$ there is no extra cost.
+Inserting $t=3r/\Delta$ gives
+\[
+ \begin{aligned}
+ c(3r/\Delta)\Delta^2+2r\Delta
+   =\min\{&1.2216587065\Delta^2+\tfrac{35}4r\Delta,\\
+          &1.224223409\Delta^2+\tfrac{31}5r\Delta\}.
+ \end{aligned}
+\]
+At $r/\Delta=1/241$ the second coefficient is
+$301237841569/241000000000<5/4$. This proves the strict claim
+about the quadratic term. The error terms are accounted for in
+Section~\ref{sec:apply}.
+
+\subsection{Complete links and the mixed class}\label{sec:dense}
+
+Suppose a simple template has disjoint nonempty parts of sizes
+$p_i$ in $G$, with complete bipartite links for every template
+edge. Additional host edges are allowed. Require that $Q$ be
+supported on links which already form a strong clique in the
+template. Join two used links if there is exactly one cross
+adjacency in the template, counted by positions. The complete-link
+test is that this graph on used links has maximum degree at most two.
+
+Indeed only pairs of such links can contribute to $J$. Completeness
+preserves every cross adjacency, even for lifts of incident or
+coincident links. For an eligible path of parts $i,j,k,l$ the
+middle degrees give $p_i+p_k,p_j+p_l\le\Delta$. If $q_a,q_b$
+are the counts of clique edges on its end links, then
+\[
+          \sqrt{q_aq_b}\le\sqrt{p_i p_j p_k p_l}\le\Delta^2/4.
+\]
+Let $z_a^2$ be the sum of weight squares on link $a$, $z_a\ge0$.
+By Cauchy--Schwarz the two orders of this pair contribute at
+most $2\sqrt{q_aq_b}z_a z_b\le(\Delta^2/4)(z_a^2+z_b^2)$.
+Each link occurs at most twice, so $w^{\mathsf T}Jw\le\Delta^2Z/2$.
+Now \eqref{eq:credit} and \eqref{eq:equiv} give the reciprocal
+test at $5/4$. Each clique can use its own template or either
+sparsity test.
+
+On a complete five-cycle blow-up each link has at most two
+partners. For equal part size $a$ the conflict graph is complete
+on $5a^2$ vertices, so both coloring numbers equal $5\Delta^2/4$.
+Yet every edge has $2a^3$ paired completions, giving $\eta=1/8$
+on the full unit clique. The two affine expressions in
+\eqref{eq:five} both exceed one there. This explains the need
+for the dense case.
+
+\section{Moving holes, directed capacities and lists}\label{sec:transfer}
+
+We give the coloring argument in full. The backward words, saved
+distributions, menus and simultaneous shifts adapt the method of
+Wu and Peng \cite{WP}. A difficulty here is that the least number
+of available moves can be much smaller than a clique order. In a
+backward tree we may choose a different worst representative at
+each child. The representatives form a clique even if they come
+from paths of different lengths. We first state the two estimates
+we will prove together.
+
+\subsection{Two forms of the transfer}
+
+Here $H$ is any finite simple graph with $|N_H[x]|\le D$, $D\ge2$
+integral, and $d_x=\deg_H(x)$. Continue to use
+$\ell=\cl{\log_2 D}$, $s=2^{14}\ell\cl{\sqrt D}$ and
+$b_0(A)=B_A=As$. The parameter $b$ in this section counts extra
+colors. A hole is an uncolored vertex in a partial proper coloring.
+A maximum partial coloring colors as many vertices as possible.
+
+\begin{theorem}[Common palette]\label{th:common}
+If $K$ is a positive integer, $r_x=2K-d_x\ge D/4$, and
+$\sum_{x\in Q}1/r_x\le1$ for every clique, then
+\[
+           \chi(H)\le\min\{D,K+2^{15}\ell\cl{\sqrt D}\}.
+\]
+\end{theorem}
+
+\begin{theorem}[Two parameters and directed moves]\label{th:directed}
+Let $A,b,h$ be positive integers with
+\begin{equation}\label{eq:bh}
+                b\ge b_0(A),\qquad bh\ge2^{28}A^2D\ell^2.
+\end{equation}
+For lists $L(x)$ set aside the vertices with $|L(x)|\ge d_x+1$.
+On the induced graph $H_0$ of the others suppose that $s_x>0$ and
+\begin{equation}\label{eq:listgap}
+                   2|L(x)|-d_x\ge s_x+2b.
+\end{equation}
+It suffices that $s_x\ge D/A$ and $\sum_{x\in Q}1/s_x\le1$
+for each clique of $H_0$. More generally these last two requirements
+can be replaced by the following directed conditions on $H_0$.
+
+Give every vertex a potential $1\le\beta_x\le P$, every ordered
+adjacency a capacity $u_{xy}\ge0$ and every nonempty independent
+set a weight $1\le f(I)\le F_0$. Require
+\begin{align}
+ PF_0&\le A,\qquad D u_{xy}\max(P,F_0)\le A,\label{eq:size}\\
+ \sum_{y\in U}u_{xy}\beta_y&\ge\beta_x
+ \quad(U\subseteq N_{H_0}(x),\ |U|=\cl{s_x}). \label{eq:row}
+\end{align}
+Rows without such subsets are vacuous. For nonempty independent
+$M$ let
+\[
+ E(M)=\{x\notin M:|N_{H_0}(x)\cap M|=1\},
+ \qquad y_M(x)=\text{the unique neighbor in }M.
+\]
+For disjoint nonempty independent $I_i\subseteq E(M)$ with all
+pairs from distinct groups adjacent, require
+\begin{equation}\label{eq:col}
+             \sum_i f(I_i)\max_{x\in I_i}u_{x,y_M(x)}\le f(M).
+\end{equation}
+Then there exists a maximum partial list coloring with fewer
+than $h$ holes in every open neighborhood of $H$.
+\end{theorem}
+
+The reciprocal case follows by taking $\beta=f=1$ and
+$u_{xy}=1/s_x$. One maximizing vertex from each group in
+\eqref{eq:col} gives a clique. More generally, for a prescribed
+potential the smallest feasible constant on an outgoing row is
+\[
+ u_{xy}=\frac{\beta_x}{\min_{|U|=\cl{s_x}}\sum_{y'\in U}\beta_{y'}},
+\]
+using neighbor subsets and value zero on vacuous rows. The
+denominator is the sum of the $\cl{s_x}$ smallest potentials.
+For $f=1$ a clique bound on these row constants again suffices for
+\eqref{eq:col}. All three directed tests persist under induced
+restriction with budgets unchanged, since each tested configuration
+in the smaller graph is also tested in the larger one.
+
+\subsection{Paths and extension probabilities}
+
+For Theorem~\ref{th:directed} work on $H_0$, keeping the original
+$d_x$ in \eqref{eq:listgap} and testing the neighborhoods of
+\emph{all} vertices at the end of each round. Any partial coloring
+on $H_0$ extends greedily over all vertices set aside. Conversely a
+partial coloring of $H$ restricts to one of $H_0$, so extending a
+maximum one gives a maximum one. The assertion is automatic for
+$h\ge D$ or $H_0$ empty. Otherwise \eqref{eq:listgap} and
+$|L(x)|\le d_x$ imply $2b<D$.
+
+For Theorem~\ref{th:common} greedy coloring with $D$ colors
+settles $K+2s\ge D$. In the remaining case take $H_0=H$,
+$b=h=s$ and all lists equal to a palette of size $K+s$.
+For parameter estimates in this case only, put $A=1$ in
+\eqref{eq:bh}. We will use the clique hypothesis of
+Theorem~\ref{th:common} directly. In both proofs let
+\begin{equation}\label{eq:T}
+ \begin{gathered}
+ T=\cl{2D\ell/b},\qquad
+ D\ge16,\qquad A^2\le D,\qquad 1\le T\le3D\ell/b\le b<D,\\
+ \frac{\ell T}{b}\le\frac{3}{2^{28}A^2},\qquad
+ \frac{T^2}{D}\le\frac{9}{2^{28}A^2}.
+ \end{gathered}
+\end{equation}
+Indeed $b^2\ge2^{28}A^2D\ell^2$, $2b<D$ and $D\ell/b>1$
+give these inequalities including the rounding in $T$.
+
+Fix a maximum partial coloring $\phi$ of $H_0$ for this round,
+with hole set $U_0$. If there are no holes we are done. An arrow
+$x\to y$ means that $y$ is a colored neighbor of $x$, that
+$\phi(y)\in L(x)$, and that $y$ alone has this color among
+the neighbors of $x$ in $H_0$. All arrows refer to $\phi$.
+
+Start at $x_0\in U_0$ and follow arrows to $x_1,\ldots,x_j$
+with distinct old colors $c_i=\phi(x_i)$ for $1\le i\le j$.
+The vertices are distinct. Assign $c_i$ to $x_{i-1}$ and clear
+$x_j$. This is a proper shift because arrows protect against
+unchanged neighbors, and all new colors are different. It
+preserves the maximum number colored. The empty shift does nothing.
+
+After a shift of length $j<T$, all colors in $L(x_j)$ must occur
+at neighbors of the new hole, or the number colored could increase.
+If $n_1$ occur just once, then $2|L(x_j)|-n_1\le d_{x_j}$.
+Remove all path colors. The remaining color classes were unchanged,
+so at $x=x_j$ there are at least $2|L(x)|-d_x-j$ original arrows
+to unused colors. This includes $j=0$.
+
+\paragraph{Directed case.}
+Let $U$ be the available targets. There are at least $\cl{s_x}+b$
+by \eqref{eq:listgap} and \eqref{eq:T}. The smallest $\cl{s_x}$
+terms $u_{xy}\beta_y$ on $U$ have average at least
+$\beta_x/\cl{s_x}$ by \eqref{eq:row}. Each further term is at
+least this average and $\cl{s_x}\le D$. Thus the sum is at least
+$(1+b/D)\beta_x$. Choose proportionally to these terms, omitting
+zero transitions. With $\rho=(1+b/D)^{-1}$ the probabilities obey
+\[
+  \Pr(x\to y\mid U)
+      \le \rho u_{xy}\beta_y/\beta_x\le A/D.
+\]
+The forward probability $a(R)$ of a prefix $R$ from its own start
+therefore satisfies
+\[
+           a(R)\le P\rho^{|R|}\prod_{i<|R|}u_{x_i x_{i+1}}
+\]
+by telescoping, with $|R|$ its length.
+
+\paragraph{Common palette.}
+Put $R_x=r_x+s$ and $\rho=1-s/(2D)$. At each prefix fix any
+$R_x$ available targets, possible since $j<T\le s$. Choose
+uniformly, giving $a(R)=\prod_{i<|R|}1/R_{x_i}$. We have
+$D/4\le R_x<2D$, and on every clique
+\begin{equation}\label{eq:contract}
+           \sum_{x\in Q}\frac{1}{R_x}
+       =\sum_{x\in Q}\frac{1-s/R_x}{r_x}\le\rho .
+\end{equation}
+
+\subsection{The opening invariant and the backward tree}
+
+Take all positive-probability prefixes through length $T$.
+A path of positive length to a specified colored vertex $v$ has
+backward word
+\[
+                       c_{j-1},\ldots,c_1,x_0.
+\]
+Hole identities and colors are disjoint alphabets. The endpoint
+supplies the missing last color $c_j$. Reading forwards from the
+specified hole determines each arrow uniquely, so a realized word
+determines just one path. A hole symbol ends a word.
+
+Initially all colored vertices are closed. When we open a vertex
+$x$, we save a probability distribution on arrivals there and
+never change it during the round. Let $q_x(z)$ be the probability
+that symbol $z$ appears in its saved word. In particular
+$q_x(\phi(x))=0$. With $M_0=1/(1024\ell)$ the invariant is
+\begin{equation}\label{inv}
+        \sum_z q_x(z)\le T,\qquad \max_z q_x(z)\le M_0,\qquad
+                         \sum_z q_x(z)^2<1/32.
+\end{equation}
+Call a positive prefix admissible if every interior vertex $x_i$
+is open and satisfies
+\begin{equation}\label{eq:avoid}
+                        \sum_{r=i+1}^j q_{x_i}(c_r)\le1/8 .
+\end{equation}
+No test is imposed on the endpoint. Truncation to any positive
+prefix preserves admissibility.
+
+Fix a colored endpoint $v$. Form the tree of prefixes of the
+backward words of all admissible arrivals there, pooling all lengths
+and starts. At a node with children there is a fixed nonempty
+suffix of forward colors including $\phi(v)$. Let $M$ consist of
+all vertices that can own the first color of this suffix at this
+node. Initially $M=\{v\}$. Group the predecessors of the suffix
+by child symbol into sets $I_i$. Each is independent, being of
+one old color or a singleton hole. The sets are disjoint, $M$ is
+independent, and every predecessor is in $E(M)$ by uniqueness of
+the arrow to the first color. At a color child the new owner set
+is exactly $I_i$.
+
+\begin{lemma}\label{lem:fork}
+Assuming \eqref{inv} for open vertices, every two different child
+groups are completely joined.
 \end{lemma}
 \begin{proof}
-If the first raw pivot clock of $U$ lies in $C$, use the race of
-Lemma~\ref{lem:race}. Otherwise condition on the first clock being in $B$
-at time $h/\Delta$, first taking $h\le H$. Write $O=V(G)\setminus U$ and
-$D_v=N(v)\cap O$. For $b\in B$ and $z\in D_b$, count a witness when $z$
-rings before $h/\Delta$ and has the earliest clock in $D_b\cup D_z$.
-No neighbor of $z$ rang earlier anywhere, so it is a local pivot before
-the first $B$ pivot. Witnesses for fixed $b$ are mutually exclusive.
-Their total number divided by $\Delta$, denoted by $Y$, is at most $u_\tau$.
-For $d'=|D_b\cup D_z|\le2\Delta$ each witness has probability
-$\int_0^{h/\Delta}e^{-d'v}\,dv\ge(1-e^{-2h})/(2\Delta)$. Consequently
-$\EE Y\ge(\rho/2)(1-e^{-2h})$ under the conditioning.
+Suppose $x,y$ from distinct groups are nonadjacent. Take witnessing
+tails from these vertices to $v$. Any meeting of the tails is at
+the same suffix position since the suffix colors are distinct.
+Their fixed symbols, old colors or hole identities, are different
+and avoid the suffix. Truncate the tails at their first meeting.
+We seek new prefixes which can be shifted together along these
+tails.
 
-Resample the clock of $v\in O$. With $p_0=1-e^{-h/\Delta}$ let $I_v$
-indicate that either its old or new clock is early. If $b$ is adjacent to
-$v$ its indicator can change. Otherwise it can change only through an
-early $z$ adjacent to $v$. Thus
+A colored representative was interior on its witness, hence open.
+Independently draw a prefix to each such representative from its
+saved law. A hole uses its empty prefix, with zero word marginals.
+Include the representative's fixed symbol alongside each word.
+By \eqref{eq:avoid} the probability either word hits a suffix
+color is at most $2/8$. The chance either word hits the other's
+fixed symbol is at most $2M_0$. Independence and \eqref{inv} bound
+the probability of a shared word symbol by
 \[
- |Y-Y^{(v)}|\le I_v\left(w_v+\sum_{z\in D_v} w_z
-                         \ind_{\{\xi_z<h/\Delta\}}\right).
+       \sum_z q_x(z)q_y(z)
+       \le\tfrac12\sum_z(q_x(z)^2+q_y(z)^2)<1/32 .
 \]
-The sum is independent of $I_v$. For $S_v=\sum_{D_v}w_z$ and
-$Q_v=\sum_{D_v}w_z^2$, variance tensorization bounds $\Var Y$ by half the
-sum of the mean squared resampling changes. This follows by revealing the
-coordinates as in Lemma~\ref{lem:var}, bounding each squared martingale
-difference by the expected variance conditional on all other coordinates.
-Using $\PP(I_v=1)\le2p_0$ gives
-\[
- \Var Y\le p_0\sum_{v\in O}\big((w_v+p_0 S_v)^2+p_0Q_v\big).
-\]
-Here $\sum w_v^2\le\eta_D\rho\Delta$, $\max S_v\le\eta_D\Delta$,
-$\sum S_v\le\rho\Delta^2$ and $\sum Q_v\le\eta_D\rho\Delta^2$. With
-$p_0\le H/\Delta$ and $(a+b)^2\le2a^2+2b^2$, the claimed polynomial
-variance factor follows.
+The sum of the three upper bounds is less than one. There exist
+prefixes with disjoint symbol sets from distinct holes avoiding
+the suffix. A shared vertex would supply a shared symbol, so the
+prefixes are disjoint and avoid every positive suffix position.
 
-On $[0,s]$ we have
-\[
- f(u)=1-(2/s-1)u+(1/s-1)^2u^2/(1-u).
-\]
-Its derivative increases from $1-2/s$ to zero, and $f$ is constant
-thereafter. Thus $\EE f(u_\tau)\le f(\EE Y)+(2/s-1)\sqrt{\Var Y}$
-under the conditioning. Integrate against $\Exp(\lambda)$, bounding the
-probability of $h>H$ by $e^{-H}$ since $\lambda\ge1$. This proves the lemma.
+Append the truncated tails. The resulting paths need only be legal
+for shifting, even if longer than $T$. Shift both, clearing their
+meeting vertex once. The first repeated color goes to $x,y$,
+nonadjacent by supposition. Each subsequent repeated color goes
+to distinct vertices of one old color, hence to nonadjacent
+vertices. All other new colors are distinct, the arrows protect
+against unchanged neighbors, and each assignment is in its list.
+This fills two holes at the cost of one, a contradiction. It also
+covers nodes with both hole and color children.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:diffuse}]
-Use $c=21/16$, $s=9/20$. If a minimal uncolorable subgraph exists inside
-$X[\mathcal D]$, each of its vertices has closed ambient neighborhood
-larger than $c\Delta^2$. For large $\Delta$, $C$ is empty on every such
-edge. Thus $\lambda=\beta\le2$ and the degree sum
-$(\beta+\rho)\Delta^2/2$ gives $\rho>2c-\beta\ge2(c-1)$. In
-Lemma~\ref{lem:many} first hold $H$ fixed and let $\Delta$ grow, then let
-$H$ grow. The errors tend uniformly to zero. A time of law $\Exp(\beta)$
-stochastically dominates one of law $\Exp(2)$, for which $1-e^{-2h}$ is
-uniform on $[0,1]$. With $A=c-1=5/16<s$ and $f$ decreasing, we obtain
+\subsection{Counting all lengths and opening vertices}
+
+For the directed case put on the edge to child $I_i$ the weight
 \[
- \EE f(u_\tau)\le\int_0^1 f(Av)\,dv+o(1).
+ v_i=\frac{f(I_i)}{f(M)}\max_{x\in I_i}u_{x,y_M(x)},
 \]
-Expand $1/(1-u)=1+u+u^2/(1-u)$ in the quadratic term of $f$, bounding
-the final denominator below by $1-A$. The integral is at most
+with numerator factor 1 in place of $f(I_i)$ for a hole. By
+Lemma~\ref{lem:fork}, \eqref{eq:size} and \eqref{eq:col},
+$\sum_i v_i\le1$ and $v_i\le A/D$. Along a branch the independent-set
+factors telescope to $1/f(\{v\})$. Together with the forward
+potential bound this gives $a(R)\le A\prod_i(\rho v_i)$ over
+the branch. For the common palette assign to each child edge
+the largest $1/R_x$ among its realizing predecessors. By
+Lemma~\ref{lem:fork} the maximizing representatives form a clique.
+The weights sum to at most $\rho$ by \eqref{eq:contract}, each
+is at most $4/D$ and their product dominates $a(R)$. Maxima at
+successive nodes need not belong to the same path.
+
+For notation in the next estimates let $C$ be the outside factor
+in the product bound and $\alpha_x$ a bound on an individual
+forward transition from $x$. The table also defines the symbol
+bound $L_0$, the allowed set size $s_0$ and the opening threshold
+$\theta$.
 \[
- 1-\frac{31}{9}\frac A2+
- \left(\frac{11}{9}\right)^2
- \left(\frac{A^2}{3}+\frac{A^3}{4}+\frac{A^4}{5(1-A)}\right)
- =\frac{23034737}{43794432}<\frac{263}{500}.
+\begin{array}{c|ccccc}
+ &C&\alpha_x&L_0&s_0&\theta\\ \hline
+ \text{Directed}&A&A/D&A^2/b&\fl{b/(2A)}&1024A^2\ell/b\\
+ \text{Common}&1&1/R_x&8/s&s/16&8192\ell/s
+\end{array}
 \]
-Finally $c(3-s^2\cdot263/500)-(4-s^2)=637/3200000>0$.
-The two local-lemma steps after Lemma~\ref{lem:inclusion} color the
-critical subgraph within the required floor, a contradiction.
-\end{proof}
+For the arrival family at $v$ write $n_S(R)$ for the number
+of symbols of the word in $S$. Then
+\begin{equation}\label{words}
+ \begin{aligned}
+ \sum_R a(R)\rho^{-|R|}&\le C,&
+ \sum_{R:\ z\text{ occurs}}a(R)&\le L_0,\\
+ \sum_R a(R)e^{n_S(R)}&\le C &&(|S|\le s_0).
+ \end{aligned}
+\end{equation}
+For the first bound divide each edge factor by $\rho$ and sum
+products upwards with value 1 at leaves. The modified child sums
+are at most one. The empty family contributes zero. For the second,
+at depth $j$ the total product mass before the outside factor
+is at most $\rho^j$. At most one edge per node supplies $z$
+immediately, with remaining subtree mass at most one. Summing
+the geometric series gives $A(\rho A/D)/(1-\rho)=A^2/b$ or
+$(4/D)/(1-\rho)=8/s$, respectively. For the last bound multiply
+the affected child factors by $e<3$, using the exponential series.
+The resulting child sums are at most $\rho(1+2A|S|/D)$ and
+$\rho+8|S|/D$, respectively, both at most one. The same induction
+proves the bound. In particular $\sum_R a(R)\le C$.
 
-\section{An exact obstruction to reweighting the forests}\label{sec:dyadic}
-To make a single weighting fail, it suffices to build a distribution on
-root edges whose average inclusion probability is linear in $k$ up to
-$2\Delta$. This takes several components. In each, distinct exterior
-groups successively halve the live neighborhood while maintaining equal
-live degrees at the two endpoints. The probability of reaching each
-successive size must also be realized by the pivot process.
-
-Suppose $|B|=2\Delta$. If just before the first $B$ pivot there are
-$a\Delta$ live vertices in $B$, half in each endpoint neighborhood, the
-conditional inclusion profile for $k=v\Delta$, multiplied by $\Delta$, is
+While some closed vertex has total admissible mass $a\ge\theta$,
+open it, saving the probabilities $a(R)/a$ on its present arrivals.
+In both cases $C/D\le\theta<1$ by \eqref{eq:bh} and \eqref{eq:T}.
+The word length and $L_0/\theta=M_0$ prove the first two parts
+of \eqref{inv}. Let $S$ consist of the $s_0$ largest marginals,
+or all if fewer. Convexity of the exponential and \eqref{words}
+give
 \[
- D_a(v)=\frac2a\min\left\{1,\frac{(v-2+a)_+}{a/2}\right\}.
+        \exp\left(\sum_{z\in S}q_x(z)\right)
+             \le\E e^{n_S}\le C/a\le D.
 \]
-This is the endpoint-pivot probability times its rank probability,
-including the integer endpoint of the rank interval. Let $a_j=2^{1-j}$,
-$\mu_j=(3/4)4^{-j}$ for $j\ge0$. The rising intervals
-$[2-a_j,2-a_j/2]$ tile $[0,2)$, and on the $j$th interval the weighted
-slope is $4\mu_j/a_j^2=3/4$. The series converges uniformly since
-$\sum_j 2\mu_j/a_j<\infty$. Thus
+Their sum is at most $\log D\le\ell$, where $\log$ without base
+is natural. Every remaining marginal is at most $\ell/s_0$.
+Consequently
 \[
- \sum_{j\ge0}\mu_jD_{a_j}(v)=\tfrac34\min(v,2)\qquad(v\ge0).
+ \sum_z q_x(z)^2\le M_0\ell+T\ell/s_0<1/32,
 \]
+since $s_0\ge b/(4A)$ in the directed case and $s_0=s/16$ in
+the common case, by \eqref{eq:T}. This proves the invariant
+inductively. The fixed saved laws ensure that opening only adds
+admissible paths. The process terminates after finitely many
+openings, and every remaining closed vertex has mass below $\theta$.
 
-\paragraph{Regular components with the prescribed races.}
-Fix $N\ge1$. Take arbitrarily large $\Delta$ divisible by $3\cdot2^N N!$.
-For each $q=1,\ldots,N$, start a component with an edge $xy$ and disjoint
-sets $X_0,Y_0$ of $\Delta-1$ vertices adjacent to $x,y$ respectively.
-The two sides $N(x)=X_0\cup\{y\}$ and $N(y)=Y_0\cup\{x\}$ each have
-$\Delta$ vertices. On each side use every binary label of length $q$
-exactly $\Delta/2^q$ times, assigning the all-zero label to the root
-endpoint on that side. Add $q$ exterior groups $Z_i$, each of size
-$h=2\Delta/(3q)$. Join every member of $Z_i$ to all vertices with bit
-$i$ equal to one. This gives each exterior vertex exactly $\Delta$
-neighbors and leaves the two endpoint neighborhoods unchanged.
+\subsection{Stopping and conditioning}
 
-It remains to fill degrees within $X_0\cup Y_0$. Write $D'=\Delta-1$.
-A vertex of label weight $j$ requires $D'-hj$ more edges. The two sides
-have identical residual multisets, so their total sum is even. The entries
-lie between $r=\Delta/3-1$ and $D'$. In the Erd\H{o}s--Gallai criterion
-for their decreasing order, the left side at index $k$ is at most $kD'$.
-For $k\le r$ the right side is $k(2D'-1)$, and for $k>D'$ it is at least
-$k(k-1)\ge kD'$. Otherwise the excess of the right side over $kD'$ is
-at least
+From each hole use the forward transitions until reaching a closed
+colored vertex or length $T$, whichever occurs first. Reject the
+draw at the end if a test \eqref{eq:avoid} failed. Condition on
+a reached open interior vertex $x_i$ and its prefix. At each later
+step put $Y_r=q_{x_i}(c_r)$, padded by zeros after stopping.
+Before the acceptance test, conditional on the past, $0\le Y_r\le
+M_0$ and its mean is at most $\alpha T$, with $\alpha=A/D$ or
+$4/D$ respectively. Indeed the options have distinct colors,
+individual probability at most $\alpha$, and \eqref{inv} bounds
+the sum of their marginals. The chord bound $e^u\le1+2u$ for
+$0\le u\le1$ gives
 \[
- k(k-1)+(2D'-k)r-kD'\ge
- 2D'r-(D'+r+1)^2/4=2\Delta^2/9-2\Delta+7/4>0
+ \E\big[\exp(Y_r/M_0)\mid\text{past}\big]\le
+                                       \exp(2\alpha T/M_0).
 \]
-for sufficiently large $\Delta$. The criterion supplies a simple
-realization entirely on these vertices \cite{EG}. At the root,
-$\delta=0$. All exterior vertices have $w_z=1$, so $U$ is the whole
-component and $b=0$. In particular the normalized closed-neighborhood
-parameter is \emph{exactly}
+By successive conditioning and the pointwise bound
+$\one_{\{Y\ge a\}}\le Y/a$ for $Y\ge0$, $a>0$, the probability
+that this test fails is at most
 \[
- M:=\beta+\Delta^{-1}\sum_{z\notin B}w_z=2+2/3=8/3 .
+             \exp((2\alpha T^2-1/8)/M_0)\le e^{-64\ell}
 \]
+by \eqref{eq:T}. At most $D$ tests are encountered, so the
+rejection probability at any start is less than $1/2$.
 
-Before the first $B$ pivot, the first clock in an unhit $Z_i$ is accepted.
-Further clocks from that group remove no additional $B$ vertices. After
-$j$ distinct hits the two sides each have $\Delta/2^j$ live vertices,
-including their distinguished zero label. The next relevant clock belongs
-to an unhit group with probability
+Under the accepted laws $\mathbb P_a$ at holes $a$, at every
+vertex $v$ of $H_0$ and for every color $j$,
+\begin{equation}\label{laws}
+ \begin{aligned}
+ \sum_a\mathbb P_a(\text{visit }v)&\le2C,\\
+ \sum_a\mathbb P_a(\text{assign }j\text{ at }v)&\le2C\alpha_v,\\
+ \sum_a\mathbb P_a(\text{end at }v)&\le h/(1024D).
+ \end{aligned}
+\end{equation}
+Indeed before conditioning an accepted visit entails an admissible
+prefix or the unique empty prefix at a starting hole. Sum
+\eqref{words} over these prefixes. An assignment needs one further
+prescribed choice. A closed endpoint has mass below $\theta$, and
+an open endpoint has length $T$ and mass at most
+$C\rho^T\le C/D\le\theta$. Here $\log(1+b/D)\ge b/(2D)$ by
+integration, and $1-s/(2D)\le e^{-s/(2D)}$. There are no hole
+endpoints. Conditioning costs at most a factor two, and
+$2\theta\le h/(1024D)$ follows directly from \eqref{eq:bh}
+in the directed case and $s^2\ge2^{28}D\ell^2$ in the common case.
+
+\subsection{Two probability estimates and finite menus}
+
+We record the probabilistic facts used to obtain simultaneous
+choices. For a sum $Y$ of independent indicators of total mean
+$\mu$, multiplication and $1+x\le e^x$ give
+$\E e^{uY}\le\exp((e^u-1)\mu)$. Comparing with the threshold
+exponential at $u=\log 2$ and $u=-\log 2$ respectively gives
+\begin{equation}\label{eq:chernoff}
+ \Pr(Y\ge a)\le e^{\mu-a\log2},\qquad
+ \Pr(Y\le\mu/2)\le e^{-(1-\log2)\mu/2}\le e^{-\mu/8}.
+\end{equation}
+We used $2/3\le\log2<3/4$ from integrating the tangent at $3/2$
+and the chord of $1/x$ on $[1,2]$.
+
+For a finite set of bad events determined by independent variables,
+join events sharing a variable, allowing extra edges. Suppose each
+event has probability at most $q$, the maximum dependency degree
+is $d$, and $4q(d+1)\le1$. Then simultaneous avoidance has positive
+probability. To prove this symmetric local lemma, take
+$z=1/(2(d+1))$. Induction gives $(1-z)^d\ge1-dz\ge1/2$ and
+hence $q\le z(1-z)^d$. Induct on the length of a list of other
+events avoided to bound each conditional probability by $z$.
+The empty case is immediate, and shorter bounds ensure positivity
+of the conditioning event by the product rule. First condition on
+avoiding the nonneighbors on the list. Disjoint variables leave
+the event independent of that entire family. If neighbors also
+occur, adding avoidance of these events costs a denominator at
+least $(1-z)^d$ by the product rule and shorter bounds. The
+numerator is at most $q$, proving the induction. A final product
+of positive conditional probabilities proves the assertion.
+
+The support of a path distribution might involve too many starts
+in a local conflict test. Independently sample $m_0=D^6$ accepted
+paths per hole, independently also between holes. We can fix
+these menus so that uniform sampling of entries, counting repetitions,
+has laws $\Pr_a$ satisfying
+\begin{equation}\label{menus}
+ \begin{aligned}
+ \sum_a\Pr_a(\text{visit }v)&\le8C,\\
+ \sum_a\Pr_a(\text{assign }j\text{ at }v)&\le8C\alpha_v,\\
+ \sum_a\Pr_a(\text{end at }v)&\le h/(128D).
+ \end{aligned}
+\end{equation}
+Multiply each threshold by $m_0$. The resulting count is a sum
+of independent indicators of mean at most a quarter of its
+threshold $a$ by \eqref{laws}. Each $a\ge D^5$, using $R_v<2D$
+in the common case and $h\ge128$ from \eqref{eq:bh} and $b<D$.
+By \eqref{eq:chernoff} each failure probability is at most
+$e^{-D^5/4}$. Only original colors of neighbors can be assigned,
+so there are at most $D+2$ events at each vertex. Each uses
+samples from starts at distance at most $T$. A ball of radius
+$r$ has at most $D^r$ vertices by repeated closed neighborhoods.
+Thus dependency degree plus one is at most $(D+2)D^{2T}$, and
 \[
- b_j(q)=\frac{(q-j)h}{2\Delta/2^j+(q-j)h}
-       =\frac{1-j/q}{1-j/q+3/2^j}\qquad(0\le j\le q).
+       \log(4(D+2)D^{2T})\le(2D+2)D<D^5/4
 \]
-The surviving $B$ clocks and unhit group clocks are unexpired independent
-exponentials. If a $B$ vertex wins, its identity is uniform on the live
-set. Consequently stop at depth $j$ has the profile $D_{a_j}$ exactly.
+by $D\ge16$, $T\le D$. The local lemma gives \eqref{menus}.
+In particular at most $8Cm_0$ entries in all menus visit any
+one vertex.
 
-Write $r_j(q)=\prod_{i<j} b_i(q)$ for $j\le q$, with $r_0(q)=1$ and
-$r_j(q)=0$ for $j>q$. Solve backwards for mixture weights
+\subsection{A forest bound for simultaneous shifts}
+
+Activate each start independently and, when active, let it propose
+a uniform menu entry. Use activation probability
 \[
- \lambda_j=\frac{4^{-j}-\sum_{q>j}\lambda_q r_j(q)}{r_j(j)}
- \qquad(j=N,\ldots,1).
+ p=\begin{cases}
+ b/(2^{16}A^2D\ell)&\text{in the directed case},\\
+ 1/(2^{15}T)&\text{for the common palette}.
+ \end{cases}
 \]
-At $j=N$ the numerator is positive. For $q>j\ge1$,
-$1-j/q\ge1/(j+1)\ge2^{-j}$, hence $b_j(q)\ge1/4$. The sum subtracted at
-stage $j$ is at most $4\sum_{q>j}\lambda_q r_{j+1}(q)=4^{-j}$.
-Thus all the weights are nonnegative. Since $r_1(q)=1/4$, their sum is one.
-The equations give $\sum_q\lambda_qr_j(q)=4^{-j}$ for $1\le j\le N$.
-The stop mass equals $\mu_j$ for $j<N$, and $4^{-N}$ for $j=N$.
+These lie in $(0,1)$. Proposals conflict if they meet at any
+vertex or assign equal colors to adjacent vertices. Keep only
+proposals having no conflict. Their shifts are jointly proper
+by the distinct paths, the assignment test and arrow protection
+against unchanged neighbors. They preserve the maximum number
+of colored vertices.
 
-The finite mixture has average profile at most
-$(3/4)\min(v,2)+2^{-N}$, because its entire terminal mass contributes at
-most $4^{-N}(2/a_N)=2^{-N}$. For $0<v<1/2$, only the initial state
-contributes and the profile is exactly $3v/4$. Consequently for every
-integer $1\le k\le3\Delta$ the mixture average of the root probabilities
-is at most $(3/4+2^{1-N})k/\Delta^2$ for the full greedy order.
-
-For the local forests, each component has only $O(\Delta)$ vertices.
-Starting a stage in a common state, the probability of any skipped timely
-candidate or any exact degree discard anywhere in the component is at most
-$O(\Delta)((eT/r')^{r'}+e^{-T/2})$, where $r'=\lceil10T\rceil$.
-In the absence of either event, resuming the exact order with fresh
-exponentials gives the conditional law of its unexpired clocks. Couple
-stage by stage up to the final edgeless live graph. Over all stages the
-probability of divergence is $o(\Delta^{-2})$. This bounds the additive
-error even for $k=1$. Multiplying probabilities by $w_k$, summing, and
-using that the minimum is at most the mixture average proves the lower
-bound of Theorem~\ref{thm:barrier}. For the reverse direction use unit
-weights on $1,\ldots,2\Delta$ and zero elsewhere. Their cost is
-$2\Delta^2+O(\Delta)$ and their coverage is at least $3/2-o(1)$ by
-Lemma~\ref{lem:inclusion}. This proves the exact asymptotic coefficient.
-The constructed edges are precisely in compact components where the
-extension can be used separately.
-
-\section{Finite detectors and the effect of pivot suppression}\label{sec:finite}
-The first clock in $B$ and the first accepted pivot in $B$ lead to
-different detector laws. The following finite formulas identify the
-distinction. Here let $B,D$ be any disjoint finite sets, with $b_0=|B|>0$
-and $n=|D|$. Expose the uniform clock order on $B\cup D$ up to its first
-$B$ vertex, using at most the first $m$ vertices, $0\le m\le b_0+n$.
-A vertex of $B$ is hit when adjacent to a used vertex. For $A\subseteq B$
-let $d_A=|N(A)\cap D|$. Then
+Fix one proposal. By \eqref{menus} the sum over other starts
+of the probabilities of active proposals conflicting with it is
+bounded by $\lambda$, where we can take
 \[
- \PP(A\text{ is hit})=h_m(d_A),\qquad
- h_m(d)=\frac{d}{b_0+d}\left(1-\frac{\binom{n-d}{m}}{\binom{b_0+n}{m}}\right),
+ \begin{array}{ll}
+ 8pA(T+1)+8pA^2 T\le24pA^2T\le72/2^{16}
+            &\text{in the directed case},\\
+ 8p(T+1)+32pT\le48/2^{15}
+            &\text{for the common palette}.
+ \end{array}
 \]
-using zero for an out-of-range binomial coefficient in the numerator.
-Indeed, the first of the $b_0+d$ special vertices has uniform identity
-independently of its position, and must be one of the $d$ neighbors
-within the first $m$ positions.
+Both upper bounds are below $1/512$. The first term counts
+visits to any vertex of the fixed path. For each recipient check
+the assigned color at all of its at most $D$ neighbors for the
+second term. Each such bound sums over all possible positions
+on the other path.
 
-If $U_m$ counts unhit vertices then every function $\phi$ on
-$\{0,\ldots,b_0\}$ satisfies
+For $X\subseteq U_0$ let $Z_X$ count active starts in $X$ with
+at least one conflict. We claim
+\begin{equation}\label{forest}
+                 \Pr(Z_X\ge p|X|/4)\le e^{-p|X|/16}.
+\end{equation}
+The loss indicators are dependent. In each nonsingleton component
+of the active conflict graph meeting $X$, grow a spanning tree by
+adjoining new neighbors, rooting it in $X$ and ordering its
+children. These trees cover all counted starts. Consequently
+$2^{Z_X}$ is at most the sum of
+$2^{|V(\mathcal F)|}\one_{\{\mathcal F\ {\rm present}\}}$
+over unordered families of disjoint ordered rooted trees on
+distinct hole labels. Each tree must have an edge and root in
+$X$. Include the empty family. Presence requires only activation
+and the conflicts on the tree edges.
+
+For an ordered rooted shape with $j$ edges the sum of its presence
+probabilities over injective labelings is at most $p|X|\lambda^j$.
+Remove one nonroot leaf and expose the other proposals. When the
+smaller tree is present, summing over unused labels for the leaf
+costs at most $\lambda$ by independence and the fixed-proposal
+bound at its parent. Iteration leaves the root activation sum
+$p|X|$. A depth-first record of descents and ascents determines
+the shape in $2j$ bits, giving at most $4^j$ possibilities.
+Disjoint trees have independent presence events. After factoring
+their probabilities, dropping disjointness in the sum of products
+increases the bound. For $k$ trees divide by $k!$ to count each
+disjoint family once. The exponential series gives
 \[
- \EE\phi(U_m)=
- \sum_{j=0}^{b_0}\left(\sum_{i=0}^j(-1)^{j-i}\binom ji\phi(i)\right)
- \sum_{\substack{A\subseteq B\\|A|=j}}(1-h_m(d_A)).
+ \begin{aligned}
+ \E 2^{Z_X}
+ &\le \exp\left(p|X|\sum_{j\ge1}2^{j+1}4^j\lambda^j\right)\\
+ &=\exp\left(p|X|\frac{16\lambda}{1-8\lambda}\right)
+ \le e^{p|X|/16}.
+ \end{aligned}
 \]
-The inner sum over subsets is $\EE\binom{U_m}{j}$. Newton's binomial
-expansion follows by summing $\binom ui\binom{u-i}{j-i}(-1)^{j-i}$ over
-$j$ for fixed $u=U_m,i$. When $m=b_0+n$, let $d_b=|N(b)\cap D|$ and
-$R_0=\sum_b d_b$. Concavity gives expected coverage
-$\sum_b d_b/(b_0+d_b)\le b_0R_0/(b_0^2+R_0)$.
-For $b_0=2\Delta$ and $d_b\le\Delta$ this covers at most a third of $B$
-in expectation.
+The fraction is at most $2/63$. Comparing with $2^{p|X|/4}$
+and using $\log2\ge1/2$ proves \eqref{forest}.
 
-For greedy pivots in an ambient graph the probability a given $b$ is
-covered by a $D$ pivot before the first raw $B$ clock is at least
+\subsection{Dispersing the holes}
+
+At each vertex $v$ of the original graph $H$, including vertices
+set aside, take $X=N_H(v)\cap U_0$ and $u=|X|$. Require at most
+$ph/16$ active endpoints in $N_H(v)$ before discards. For $u\ge h/2$
+also require at least $pu/2$ activations in $X$ and at most
+$pu/4$ active starts in conflicts there. By \eqref{menus} the
+endpoint count is a sum of independent indicators with mean at
+most $ph/128$. By \eqref{eq:chernoff} its failure probability is
+at most $e^{-ph/64}$. The other probabilities are at most
+$e^{-pu/8}$ and $e^{-pu/16}$ by \eqref{eq:chernoff} and
+\eqref{forest}. The combined bad event at $v$ has probability
+at most $3e^{-ph/64}$.
+
+One variable records a start's activity and menu choice. The
+combined event reads at most
 \[
- \sum_{z\in A_b}\frac1{|W_z|}
- \ \ge\ \frac{d_b}{b_0+d_b+\Delta},\qquad
- A_b=N(b)\cap D,\quad W_z=B\cup A_b\cup N(z).
+            8CDm_0+D+8CD^2m_0^2(T+1)\le D^{18}
 \]
-The event that $z$ is first in $W_z$ ensures acceptance. These events
-are disjoint because each wins against all of $A_b$. If the first $m$
-positions in $D$ alone are eligible, one may multiply each summand by
-$1-\binom{|D\setminus W_z|}{m}/\binom{|D\cup W_z|}{m}$ for $m\le n$:
-it suffices that the first $W_z$ vertex occurs by position $m$ in the
-combined order. Identical sets $A_b$ and disjoint sets $A_b$ of the same
-size give the same untruncated expected coverage. Only in the second
-example can the number unhit take intermediate values. Moreover a first
-raw $B$ clock can belong to a vertex already removed. These distinctions
-explain the use of the suppressed process and the variance estimate in
-the function $H(p)$.
+variables. The first term allows all starts with possible endpoints
+in the neighborhood, the second those in $X$. For each of at
+most $Dm_0$ entries from $X$, each of its $T+1$ or fewer vertices
+has a closed neighborhood meeting at most $8CDm_0$ entries.
+This includes all possible conflicts. Only direct conflicts
+affect discards. Conversely one variable affects at most
+\[
+               m_0D+D+8CD^2m_0^2(T+1)\le D^{18}
+\]
+combined events. Count the neighbors of its possible endpoints,
+the neighbors of its own start, and the neighbors of starts of
+entries coming within distance one of any of its $m_0$ paths.
+Both estimates use $C\le D$, $T+1\le2D$, $m_0=D^6$ and $D\ge16$.
+Thus the dependency degree plus one is at most $D^{36}$.
 
-\section{Complement matching on strong conflict graphs}\label{sec:polar}
-We first record the list version of the pairing bound. It applies to every
-graph. We then construct strong conflict graphs for which the corresponding
-fractional lower bound agrees to leading order.
+In the directed case $ph/64\ge64\ell$ by \eqref{eq:bh}. For
+the common palette,
+\[
+       ph/64\ge s^2/(3\cdot2^{21}D\ell)\ge (128/3)\ell .
+\]
+Since $12D^{36}e^{-(128/3)\ell}<1$ by $\ell\ge\log D$ and
+$D\ge16$, the local lemma supplies a simultaneous successful round.
 
-\begin{lemma}\label{lem:pair}
-If the vertices of a graph $H$ are partitioned into $r$ independent classes
-of size at most two, then $H$ is $r$-choosable. In particular an $m$-vertex
-graph satisfies $\chi_\ell(H)\le\lfloor(m+\omega(H))/2\rfloor$.
-\end{lemma}
+After the retained shifts a count $u\ge h/2$ becomes at most
+\[
+                  u-pu/4+ph/16\le u-ph/16.
+\]
+A shift with both ends in the neighborhood is counted in both
+changes. A smaller count remains below $h/2+ph/16<h$. Thus
+counts below $h$ stay below $h$, and those still at least $h$
+fall by a fixed positive amount. Reconstruct the laws and menus
+in the new maximum partial coloring each round. After at most
+$\cl{16D/(ph)}+1$ rounds every count is below $h$. Greedy
+extension over the vertices set aside proves
+Theorem~\ref{th:directed}. With a common palette the graph on
+the remaining holes has maximum degree at most $s-1$. Greedy
+coloring with $s$ new colors proves Theorem~\ref{th:common}.
+
+\subsection{Separated reserves and occurrence components}\label{sec:reserve}
+
+In the rest of this section let $D/2\le K<D$ be integral.
+Assume the directed tests hold on the vertices of degree at
+least $K$ for budgets $s_x=2K-d_x$ using original degrees.
+Write $B=b_0(A)$. Vertices of lower degree can always be set
+aside when using at least $K$ main colors. All applications to
+induced subgraphs retain the same budgets, since degrees can
+only decrease. For full coloring we may truncate lists to the
+stated size. A size of at least $D$ always suffices greedily.
+
+For \eqref{eq:bh}, suppose each list contains disjoint main and
+reserve sets of sizes $K+b$ and $h$, and no reserve meets a
+neighbor's main set. The main sets give \eqref{eq:listgap}, so
+Theorem~\ref{th:directed} leaves fewer than $h$ holes per open
+neighborhood. Greedily fill the holes from their reserves. At
+most $h-1$ previous hole neighbors can obstruct them. More
+generally a reserve of size $h+a$ suffices if at each vertex
+at most $a$ neighbors may violate separation, since each such
+neighbor forbids at most one further color.
+
+For example, suppose that at $v$ at most $a$ neighbors $u$ have
+$|L(u)\setminus L(v)|>t'$ for fixed nonnegative integers $a,t'$.
+Lists of size at least $K+2B+a+t'$ suffice. Set aside infinite
+lists for greedy completion. Order the remaining color names once
+and reserve the first $B+a$ entries at each vertex. Choose the
+main $K+B$ entries strictly after the first $B+a+t'$. At a
+nonexceptional neighbor the rank of a common color can exceed
+its rank at $v$ by at most $t'$, which proves the required
+separation with $b=h=B$.
+
+\begin{proposition}\label{prop:occ}
+For integer $t\ge B$, lists of size at least $K+B+8t$ suffice
+if every component of the subgraph induced by the occurrences
+of any one color has at most $2^{t/4}$ vertices. In particular
+\[
+           \ch(H)\le\min\{D,K+B+8t_A(|V(H)|)\}.
+\]
+With lists of size $K+9B$ or more there is a distribution on
+partial list colorings under which every vertex is missed with
+probability at most $2e^{-B/2}$.
+\end{proposition}
 \begin{proof}
-Give each vertex a list of size at least $r$. If the two lists of a pair
-intersect, use a common color there, delete the pair and that color, and
-induct on $r$. If all paired lists are disjoint, a nonempty set of at most
-$r$ vertices sees at least $r$ colors. A larger set contains a whole pair,
-so sees at least $2r$ colors, at least its size. Hall's theorem gives
-distinct representatives. For the last assertion take a maximal matching
-in $\overline H$. The $u$ unmatched vertices form a clique in $H$, and
-the class count is $(m+u)/2$.
+Truncate to $s'=K+B+8t<D$ in the nontrivial case. Truncation
+can only split or shrink occurrence components. For each color
+and each component of its occurrence graph, independently mark
+that color throughout that component with probability $4t/s'$.
+At a vertex the count of marks has mean $4t$ and independent
+summands over colors. By \eqref{eq:chernoff} the probabilities
+of fewer than $t$ and more than $8t$ marks are bounded by
+$e^{-t/2}$ and $e^{-4t/3}$ respectively. At passing vertices take
+$B$ marked entries as reserves and $K+B$ unmarked entries as
+main. Adjacent occurrences of the same color have the same mark,
+so the sets are separated.
+
+Each test uses fewer than $D$ variables, each shared by at most
+$2^{t/4}$ tests. The local lemma applies since
+$8D\,2^{t/4}e^{-t/2}\le8De^{-t/4}<1$ by $t\ge B\ge2^{14}\ell$.
+This proves full coloring. Taking $t=t_A(|V(H)|)$ ensures the
+component hypothesis. With no component bound take $t=B$,
+delete the failing vertices and choose a separated coloring of
+the survivors for each outcome. Leave just the deleted vertices
+uncolored. Their individual failure probabilities give the stated
+bound. The resulting partial colorings need not be maximum.
 \end{proof}
 
-The first assertion also follows from the theorem of Noel, Reed and
-Wu \cite{Ohba} by completing all joins between classes. The elementary
-argument will let us specify the pairs explicitly for prism graphs.
+\subsection{A partition and a four-cycle condition}
 
-\paragraph{The incidence graph.}
-For a prime $p$ take the alternating form on $\mathbb F_p^4$ given by
-$[x,y]=x_1y_2-x_2y_1+x_3y_4-x_4y_3$. It is nondegenerate by evaluating
-against coordinate vectors. The points are the one-dimensional subspaces
-and the lines are the totally isotropic two-dimensional subspaces. This
-is the symplectic generalized quadrangle $W(3,p)$ \cite{PayneThas}.
-There are $q=(p^4-1)/(p-1)=(p+1)(p^2+1)$ points, with $d=p+1$ points
-per line. Lines through a point $x$ are the one-dimensional subspaces of
-$x^\perp/x$, hence there are $d$ such lines. Double counting gives
-$q$ lines as well. Two distinct points lie on a common line precisely
-when they are orthogonal, in which case their span is the unique line.
-Let $M$ be the $q$-by-$q$ point-line incidence matrix.
+\begin{proposition}[One mark per part and color]\label{prop:partition}
+Suppose the vertices of $H$ are partitioned into parts of size
+at most $D$, with each closed neighborhood meeting at most $r$
+parts, $1\le r\le D$. If \eqref{eq:bh} holds and $h\ge128\ell$,
+then
+\begin{equation}\label{eq:parts}
+ \ch(H)\le\min\{D,K+b+8rh\}.
+\end{equation}
+In particular the excess over $K$ is at most $8B\sqrt r+8r$.
+\end{proposition}
+\begin{proof}
+Truncate to $s'=K+b+8rh<D$ if necessary. Independently for
+each part and color mark with probability $4h/s'$. At a vertex
+reserve from colors marked in its own part. Exclude from the main
+set all colors marked in any part meeting its closed neighborhood.
+This ensures separation. The expected reserve count is $4h$,
+and the expected exclusion count is at most $4rh$ by the union
+bound. Within either count the indicators for distinct colors
+are independent. By \eqref{eq:chernoff}, failure to obtain $h$
+reserve entries or exclusion of more than $8rh$ entries has
+probability at most $e^{-h/2}+e^{-4rh/3}\le2e^{-h/2}$.
+A test uses at most $s'r\le D^2$ variables and any variable
+can affect only the at most $D^2$ vertices whose closed neighborhoods
+meet its part. Since $8D^4e^{-h/2}<1$, the local lemma and separated
+completion prove \eqref{eq:parts}.
 
-A six-cycle in its incidence graph would give three pairwise orthogonal
-points on three distinct pair lines. Their span is contained in its
-perpendicular, so has dimension at most two. This forces all three pair
-lines to coincide. Let $A$ be the point collinearity matrix with zero
-diagonal. Its degree is $p(p+1)$. For two distinct points $x,y$, the
-space $x^\perp\cap y^\perp$ has dimension two and contains $p+1$ points.
-It includes $x,y$ when they are adjacent and neither otherwise. Hence
-the respective common-neighbor counts are $p-1$ and $p+1$. With $J$ the
-all-ones matrix,
-\[
- A^2=p(p+1)I+(p-1)A+(p+1)(J-I-A),\qquad MM^\top=dI+A .
-\]
-On the space orthogonal to constants, each eigenvalue of $A$ satisfies
-$a^2+2a-(p^2-1)=0$. The roots are $p-1$ and $-p-1$. The singular value
-of $M$ on constants is $d$, and every other singular value is at most
-$\lambda=\sqrt{2p}$.
-
-\paragraph{The corner.}
-Delete the incidence edges of $M$ from $K_{q,q}$ to obtain $G_*$ with
-$m_*=q^2-dq$ edges. An induced matching of size three would give three
-distinct rows and three distinct columns with all six off-matching links
-missing. Those links form a six-cycle of $M$, so $\alpha(X_{G_*})\le2$.
-
-To bound a strong clique, let $Y$ be the indicator matrix of its edge
-set $S$. On matrices with the Frobenius inner product use
-$T(Y)=MY^\top M$. Its coefficient between positions $(i,j)$ and $(k,l)$
-is $M_{il}M_{kj}$, which is symmetric in the positions. Thus $T$ is
-self-adjoint. For our $Y$, $\langle Y,T(Y)\rangle=0$: two disjoint
-clique members cannot have both cross links missing, and if they share
-an endpoint one factor already records a present host edge.
-We have $T(J)=d^2J$ and $T^2(Y)=MM^\top Y M^\top M$. Outer products
-of the left and right singular bases diagonalize $T^2$. Off the constant
-matrix the eigenvalue product is at most $d^2\lambda^2$. Thus
-$\|T(Z)\|_F\le d\lambda\|Z\|_F$ for $Z\perp J$. The squared norm of
-the constant projection of $Y$ is $|S|^2/q^2$ and its total squared
-norm is $|S|$. It follows that
-\[
- 0\ge d^2|S|^2/q^2-d\lambda(|S|-|S|^2/q^2),\qquad
- \omega_*=\omega(X_{G_*})\le\frac{q^2\lambda}{d+\lambda}=o(q^2).
-\]
-
-\begin{figure}[htbp]\centering
-\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
- \fill[ringgold!14] (0,0) rectangle (3.45,3.45);
- \fill[ringblue!14] (0,1.18) rectangle (2.27,3.45);
- \draw[ringblue,thick] (0,0) rectangle (3.45,3.45);
- \draw[ringblue] (0,1.18)--(2.27,1.18)--(2.27,3.45);
- \node at (1.13,2.48) {$J_q-M$};
- \node at (1.13,2.05) {$m_*=q^2-dq$};
- \node at (2.87,2.23) {$1$}; \node at (1.66,.57) {$1$};
- \draw[|<->|,ringblue] (0,3.68)--node[above]{$q$}(2.27,3.68);
- \draw[|<->|,ringblue] (0,-.22)--node[below]{$N$}(3.45,-.22);
- \node[anchor=west] at (4.02,2.76) {Strong conflict graph};
- \draw[rounded corners=4pt,fill=ringblue!12,draw=ringblue]
-  (4.06,1.28) rectangle (6.43,2.22);
- \draw[rounded corners=4pt,fill=ringgold!14,draw=ringgold]
-  (7.91,1.28) rectangle (9.91,2.22);
- \node at (5.245,1.75) {$X_{G_*}$}; \node at (8.91,1.75) {$K_v$};
- \draw[thick] (6.43,1.75)--node[above,font=\footnotesize]{join}(7.91,1.75);
- \node[align=center] at (5.245,.73) {independent sets\\of size at most two};
- \node[align=center] at (8.91,.73) {universal\\vertices};
-\end{tikzpicture}
-\caption{Bipartite adjacency matrix and the resulting conflict graph.
-Outside the $q$-by-$q$ corner all links are present. Every one of the
-$v=N^2-q^2$ outside edges contributes a separate color even fractionally.}
-\label{fig:polar}
-\end{figure}
-
-\begin{proof}[Proof of Theorem~\ref{thm:polar}]
-Embed the missing incidence matrix in one corner of $K_{N,N}$, $N>q$,
-deleting exactly its $dq$ links (Figure~\ref{fig:polar}). Each of the
-$v=N^2-q^2$ outside edges has a full row or column and conflicts with
-every other host edge. Conflicts within the corner are determined by
-its internal links. Therefore $\Delta=N$, $m=v+m_*$ and $\omega=v+\omega_*$.
-In the fractional coloring dual put weight $1$ on each outside edge and
-$1/2$ on each corner edge. Every induced matching has total weight at
-most one. Summing the primal cover constraints against these weights
-gives $\cf(G)\ge v+m_*/2$. Ordinary and list coloring dominate fractional
-coloring, and Lemma~\ref{lem:pair} gives the stated upper bound. Its
-excess over the lower bound is $\omega_*/2=o(\Delta^2)$.
-
-For $0<\theta<1$ use $N=\lceil q/\sqrt{1-\theta}\rceil$. For the endpoints
-use $q+1$ and $q^2$ respectively. Along primes $p\to\infty$,
-$q^2/N^2\to1-\theta$ and $dq/N^2\to0$, proving $\omega/m\to\theta$.
-For every fixed $\theta<1$ the same example excludes a uniform saving
-of positive order $m-\omega$ from pairing, even with fractional colors
-and the actual strong-clique number.
+Choose $j=\cl{\sqrt{8r}}$, $b=jB$, $h=\cl{B/j}$.
+Then $bh\ge B^2$, $j\le4\sqrt r\le4\sqrt D$ and
+$h\ge2^{12}\ell$. Since $j^2\ge8r$,
+$b+8rh\le2jB+8r\le8B\sqrt r+8r$.
 \end{proof}
 
-\section{Preserving rooted densities while reducing strong cliques}\label{sec:patterns}
-Independent blowups preserve normalized counts to leading order but retain
-large strong cliques. Delete a vanishing fraction of the links \emph{after}
-the blowup. A fixed tuple has only finitely many witnesses to protect,
-whereas a large strong clique must protect at least one cross link for
-every pair of edges in a large ordinary matching.
+For bounded $A$, the last bound is $o(D)$ when $r=o(D/\ell^2)$.
+In a host graph $G$ call an edge rich if it belongs to at least
+$\delta\Delta^2$ four-cycles, where $0<\delta\le1$. They need
+not be induced.
 
-\begin{proof}[Proof of Theorem~\ref{thm:profiles}]
-Start with any finite rooted graph $(G_0,e_0)$ of maximum degree
-$\Delta_0>0$. Blow it up independently by $k=t^8$, designate a lift $e$
-of $e_0$, and put $D_0=k\Delta_0$. Delete each host edge independently
-with probability $1/t$. For a fixed ordinary matching of $h=t^6$ edges
-each pair has at most four joining links. The chance none survives is at
-least $t^{-4}$. Different pairs use disjoint sets of link variables.
-The probability that some such matching lies in a surviving strong clique
-is at most
+\begin{proposition}\label{prop:rich}
+If the edges that are not rich admit an orientation of outdegree
+at most $a$, Proposition~\ref{prop:partition} applies to $L(G)^2$
+with
 \[
- (|V(G_0)|k)^{2h}(1-t^{-4})^{\binom h2}=o(1).
+ r=\min\{D,2\Delta(1+a+\cl{128\ell/\delta})\}.
 \]
-Indeed the logarithm divided by $h$ is at most
-$2\log(|V(G_0)|t^8)-(h-1)t^{-4}/2\to-\infty$ with the base fixed.
-Greedy ordinary matching within any clique deletes at most $2D_0-1$
-members per step, so all strong cliques then have size $<2D_0h=o(D_0^2)$.
+For fixed $\delta>0$ and bounded $a,A$ this gives a list error
+$O_{\delta,A,a}(\Delta^{3/2}\log^{3/2}(2\Delta))$ independent of
+order.
+\end{proposition}
+\begin{proof}
+Group the oriented edges by their heads. At most $1+a$ such
+parts occur at any one vertex. We will group each rich edge
+by one selected edge opposite it on a four-cycle. Select each
+host edge independently with probability
+$\min\{1,32\ell/(\delta\Delta^2)\}$. Require each rich edge
+to have a selected opposite and at each vertex $v$ require at
+most $\cl{128\ell/\delta}$ selected edges touching $N_G(v)$.
 
-The root survives with probability $1-1/t$. A fixed clone of a vertex of
-maximum degree loses in expectation $D_0/t$ edges. By Markov's inequality
-its degree is at least $(1-1/\sqrt t)D_0$ except with probability
-$1/\sqrt t$. For each vertex of the unthinned conflict neighborhood choose
-one joining edge to the root when needed. Keeping the two edges and that
-witness suffices, so its loss probability is at most $3/t$. For an
-adjacent pair in that neighborhood at most six edges suffice to preserve
-both vertices and their adjacency to each other and the root. Its loss
-probability is at most $6/t$. There are at most $2D_0^2$ neighbors and
-$2D_0^4$ pairs. Markov's inequality bounds the probabilities of losing
-more than $D_0^2/\sqrt t$ vertices or $D_0^4/\sqrt t$ pairs by
-$6/\sqrt t$ and $12/\sqrt t$ respectively. All required events therefore
-hold simultaneously in some thinning. Deleting edges creates no new conflict.
+At probability one these requirements are automatic, as at most
+$\Delta^2$ edges touch $N_G(v)$. Otherwise at least
+$\delta\Delta^2/2$ distinct opposites are possible for a rich
+edge, since one opposite gives at most two cyclic orders. The
+probability of missing all is at most $e^{-16\ell}$. The vertex
+test has mean at most $32\ell/\delta$, so \eqref{eq:chernoff}
+bounds its failure probability by $e^{-16\ell}$ as well.
+Each test uses at most $\Delta^2$ trials, since all opposites
+meet the neighborhood of a specified end. Each trial affects
+at most $\Delta^2$ edge tests by symmetry and $2\Delta$ vertex
+tests. The dependency degree plus one is at most $D^2$, and
+$4D^2e^{-16\ell}<1$.
 
-For a fixed pattern on $r$ positions, a changed tuple uses a lost vertex
-or a changed pair. A vertex occurs in at most $r n^{r-1}$ tuples, and a
-pair in at most $r(r-1)n^{r-2}$ for $r\ge2$, where $n\le2D_0^2$ is the
-unthinned neighborhood size. The change in the normalized count is $o(1)$,
-including for induced patterns. Normalizing by the surviving maximum degree
-instead also changes each density by $o(1)$.
-
-In the unthinned blowup, each tuple of distinct base neighbors contributes
-exactly $k^{2r}$ lifts by the conflict-graph identity. An extra tuple has
-a position projecting to the root or two positions with the same projection.
-At most
-\[
- \left(r+\binom r2\right)k^{2r}(2\Delta_0^2+1)^{r-1}
-\]
-tuples have this property. Their normalized contribution is
-$O_r(\Delta_0^{-2})$. Along the original sequence take $t$ for each base
-large enough that the normalized losses and clique ratio tend to zero.
-For example require them below the reciprocal of the sequence index.
-The same vertex and pair bounds then handle every fixed $r$.
-
-Finally let $i_j$ count independent $j$-subsets of $N_X(e)$ and put
-$\xi=a/\Delta^2$. Their densities follow from the ordered independent
-patterns by division by $j!$. The partition function $\sum i_j\xi^j$
-and its size-weighted counterpart $\sum j i_j\xi^j$ have uniformly
-summable majorants $(2a)^j/j!$ and $j(2a)^j/j!$ respectively. The
-denominator is at least one, so the ratio preserves the limiting mean.
+Fix successful choices. Assign each rich edge to one selected
+opposite, keeping these parts separate from the oriented parts.
+Each has size at most $\Delta^2$, and all rich parts incident
+with $v$ use selected edges touching $N_G(v)$. Every member
+of $N_H[e]$ touches one of at most $2\Delta$ vertices of $S_e$.
+This gives the stated $r$, also bounded by $|N_H[e]|\le D$
+for each test. Substitution proves the error estimate.
 \end{proof}
 
-In particular a continuous bound depending only on these limiting
-densities has the same extremal profiles under the added hypothesis
-$\omega(X)=o(\Delta^2)$. The argument concerns fixed-order statistics of
-one rooted neighborhood. The boundary extension in \S\ref{sec:hall}
-also uses a set of edges outside that neighborhood.
+\subsection{Covers and limitations of local separation}
 
-\section{Lists, owner shares and online blowups}\label{sec:lists}
-\paragraph{A component bound and exact examples.}
-Assume $\omega(X_G)\le\omega_0\Delta^2$, as in either cited clique theorem.
-If every component of $G$ has at most $(159/50-\omega_0)\Delta^2$ edges,
-Lemma~\ref{lem:pair} applied separately in the components gives
-$\cl(G)\le\lfloor1.59\Delta^2\rfloor$. With $\omega_0=5/4$ the cutoff is
-$1.93\Delta^2$. The edge-count hypothesis concerns entire components,
-whose colorings can be combined with arbitrary lists.
+There is a related bound for a cover of the edges of $H$ by
+vertex sets, each containing both ends of the edges it covers.
+Suppose each set has size at most $2^{B/4}$ and each vertex is in
+at most $r$ sets, $r\ge1$. Put $p_0=(8B/D)^{1/r}$. Then
+\begin{equation}\label{eq:shared}
+           \ch(H)\le\min\{D,K+B+\cl{2rDp_0}\}.
+\end{equation}
+Separate such covers on the occurrence graphs suffice for any
+given lists. Add singletons for uncovered vertices. Truncate to
+the second size $s'<D$ in the nontrivial case, so $p_0<1$,
+$Dp_0\ge8B$ and $r\le D$. Give each color and covering set an
+independent coin of success probability $p_0$. At a vertex permit
+reserve use only if all coins for that color there succeed, and
+main use only if all fail. A shared coin separates adjacent uses.
+The expected reserve count is at least $s'p_0^r\ge4B$ and the
+expected exclusion count at most $rDp_0$. Independence across
+colors and \eqref{eq:chernoff} give failure probability at most
+$e^{-B/2}+e^{-rDp_0/3}\le2e^{-B/2}$. A test uses at most $D^2$
+coins, each in at most $2^{B/4}$ tests. As $8D^2e^{-B/4}<1$,
+the local lemma and separation prove \eqref{eq:shared}.
 
-For $K_{a,a}$ the conflict graph is complete of order $a^2$.
-For $C_5[I_k]$ it is complete of order $5k^2$, so has degree $5k^2-1$.
-In each case the list index equals the number of edges. Put
-$P_s=K_s\square K_2$. Its $s$ vertical edges are universal in $X_{P_s}$,
-and the top and bottom edges each form a clique. A top index pair meets
-a bottom index pair in conflict exactly when they intersect. For $s=2,3$
-all do so, giving list index $s^2k^2$ in $P_s[I_k]$. For $s\ge4$,
+We show why these local devices do not automatically give a
+general list bound independent of order. For $\Delta\ge3$ and
+any fixed integer $m'\ge D$, there are $\Delta$-regular graphs
+of girth greater than $g=2(\Delta+1)m'$. To see existence,
+take all words of length at most $g$ on $\Delta$ letters with
+no consecutive equal letters, including the empty word. For each
+letter interchange every word ending in that letter with its
+prefix obtained by deleting the last letter. These disjoint pairs
+define an involution fixing unused words. On the finite group
+they generate join each element to its right products by these
+generators. Their actions on the empty word show they are distinct
+nonidentity involutions, so this graph is simple and regular.
+A nonempty reduced word of length at most $g$ moves the empty word
+to one of that length, reading in one order or its reverse.
+A simple cycle of such length would give a reduced identity
+product, which is impossible.
+
+For $U$ a set of $j\le m'$ host edges let $V_0$ be its endpoints.
+Both $V_0$ and $N_G[V_0]$ induce forests by their sizes.
+A forest has at most as many edges as vertices by successive
+leaf removal. Thus $|V_0|\ge j$ and at least $(\Delta-1)|V_0|$
+edges touch $V_0$ by incidence counting. These edges are in
+the second forest, so it has at least $(\Delta-1)j$ vertices.
+Every edge touching that vertex set belongs to $N_H[U]$.
+Counting again gives
+\begin{equation}\label{eq:expand}
+                        |N_H[U]|\ge(\Delta-1)^2 j .
+\end{equation}
+Summing over parts shows that every partition with part size at
+most $m'$ meets at least $(\Delta-1)^2$ parts per closed conflict
+neighborhood on average.
+
+For the cover obstruction root the forest on $V_0$ and order
+the chosen edges by increasing depth of the deeper end. Any earlier
+conflicting edge meets the parent or grandparent of that end.
+Indeed a join upwards reaches at most the grandparent, while a
+join through a child or sibling avoiding those ancestors leads
+to an edge of greater depth. All joins are witnessed in this
+forest. Hence there are at most $2\Delta j$ conflicts in $U$.
+In the whole graph each edge has $2(\Delta-1)+2(\Delta-1)^2$
+conflicts, with no coincidences by girth. Summing internal
+conflicts over covering sets of size at most $m'$ therefore
+requires multiplicity at least $(\Delta-1)/2$ somewhere.
+
+Finally suppose lists are identical of size $s'$, with $k'$
+main and $h'$ reserve colors at every vertex, separated even
+from the main set at the same vertex. If the reserve vertices
+of each color induce components of size at most $m'$ in $H^2$,
+their closed $H$-neighborhoods for that color are disjoint.
+Each such neighborhood forbids main use throughout it. Sum
+\eqref{eq:expand} over components and colors and divide by
+$|V(H)|$ to obtain $s'-k'\ge(\Delta-1)^2h'$. Identical lists
+can use a common global reserve. These three restrictions concern
+local constructions alone.
+
+\subsection{Application to the strong chromatic index}\label{sec:apply}
+
+Let $H'=H[U]$ for $U\subseteq E(G)$ and suppose that all its
+cliques satisfy $\Phi(Q;c)\le1$ with full conflict degrees.
+We may first discard vertices of current degree less than
+$K=K(c)$ one at a time and require the test only on the remaining
+graph for purposes of coloring. Add discarded vertices back in
+reverse order, with fewer than $K$ colored neighbors at each step.
+For the clique bound we use the hypothesis on all cliques.
+If $K\ge D$ greedy coloring suffices. Otherwise for degrees
+$d'_e$ of the graph being colored we have
 \[
- \cl(P_s[I_k])=\left(s+\binom s2\right)k^2
-              =\frac{s+1}{2s}\Delta^2,\qquad \Delta=sk .
+ \begin{aligned}
+  2K-d'_e&\ge p_e(c)+1\ge(2c-2)\Delta^2+1,\\
+  \sum_{e\in Q}\frac{1}{2K-d'_e}&\le\Phi(Q;c)\le1.
+ \end{aligned}
 \]
-The vertical and top fibers form the required clique. Number the indices
-cyclically modulo $s$. Pair each consecutive top pair $J$ with $J+2$
-on the bottom and every nonconsecutive pair with $J+1$. Each shift is a
-bijection of its type and its paired index sets are disjoint. Match their
-$k^2$ lifts bijectively and take vertical lifts as singletons.
-Lemma~\ref{lem:pair} supplies the upper bound.
-
-\paragraph{An obstruction to one-shot Hall shares.}
-Suppose a single color supports some edges, each with an owner at one
-endpoint and a share $0<z_e\le1/K$ ($K>0$). Other shares are zero.
-Assume edges with different owners can be used together in an induced
-matching of the ambient graph. For any triangle-free subgraph $J$,
+Thus $A=4$ suffices for $c\ge5/4$ and $A=5$ for
+$c\ge1.2216587065$ since $2c-2\ge2/5$ in the latter case.
+Use Theorem~\ref{th:common} at $c\ge5/4$. Otherwise use
+Theorem~\ref{th:directed} with $b=h=B_5$, followed by $B_5$
+fresh colors, giving $2B_5=5\cdot2^{15}\ell\cl{\sqrt D}$ extra
+colors. For lists Proposition~\ref{prop:occ} gives in both cases
 \[
- \sum_{e\in E(J)} z_e\le\alpha(J)/K .
+         \ch(H')\le\min\{D,K+B_A+8t_A(|U|)\}.
 \]
-Indeed the nonowner endpoints of supported edges in $J$ form an
-independent set with one distinct vertex per edge. Two at the same
-owner would otherwise form a triangle, and different owners satisfy
-ambient compatibility.
+Without preliminary discards the maximum partial assertion uses
+lists of size at least $K+B_A$ and $h=B_A$. The exponential
+tail uses $K+9B_A$. Propositions~\ref{prop:partition} and~\ref{prop:rich}
+apply with the same $A$ and $K$. Since $\ell\le2+2\log_2\Delta$,
+$\cl{\sqrt D}\le\sqrt2\Delta+1$ and $|E(G)|\le |V(G)|^2$,
+the stated error estimates follow.
 
-For fixed $d\ge64$ and $g\ge4$ there exist simple $d$-regular graphs
-of girth at least $g$ with $\alpha(G)<4n\log d/d$, where $n=|V(G)|$.
-Here is a short existence proof. Pair the $dn$ stubs uniformly, taking
-$dn$ even, and let $s'=\lceil4n\log d/d\rceil\le n/2$ for large $n$.
-Sequentially matching stubs of a fixed $s'$-set gives independence
-probability
+Applying these facts with $c_*$, the coefficient in \eqref{eq:tri}
+and the tests of Section~\ref{sec:five} proves the coloring parts
+of Theorems~\ref{th:general}--\ref{th:five}. For the hitting set,
+apply them on $U=E(G)\setminus R$ after the greedy first step,
+using $t_5(|U|)\le t_5(m)$ and the integrality of $2r\Delta$.
+The independent greedy cap $D$ applies to the entire graph.
+
+\section{Structural barriers and obstructions}\label{sec:barriers}
+
+\subsection{An uncolored order-seven obstruction}\label{sec:obstruction}
+
+Consider the formal uncolored symbols through order seven, with
+the linkage zeros and unit of Section~\ref{sec:flags}. Take signed
+multiples of \eqref{eq:degree} through parent order six and
+nonnegative combinations of the symbols, \eqref{eq:diff}, and
+\eqref{eq:square} with $k+2m'\le7$. Include all allowable roots
+and marks. In order $m'=0,1,2,3$ the ranges for $k$ are
+$2$ through $7$, $1$ through $5$, $1$ through $3$, and $1$.
+Take the closure in this finite-dimensional space. Define $b_7$
+as the infimum of the $b$ for which $F+b\one$ belongs to this
+cone, using the expression \eqref{eq:objective} for $F$.
+The conditional inequalities and color specifications are outside
+this system.
+
+A linear functional $y$ with $y(\one)=1$ that is nonnegative on
+the cone gives $b_7\ge-F(y)$, where $F(y)$ means evaluation of
+the formal objective. The rational witness in
+\path{scripts/order7_barrier/witness_order7.txt}
+is specified by integer records $n,g,a,b',t$ giving the order,
+mask, two mark indices and numerator. Use the bit convention of
+Section~\ref{sec:keys}. Divide $t$ by the unit numerator
+$t_0=360000000000000$ for the value of the key. Assign zero to
+all triangle-containing patterns and unlinked marks. We detail
+the tests needed to establish feasibility.
+
+\begin{enumerate}
+\item Generate connected triangle-free graphs as in
+Section~\ref{sec:keys}, now rejecting triangles at each insertion.
+Deletion of a spanning-tree leaf preserves triangle-freeness as
+well as connectivity. Form all linked mark pairs including the
+diagonal. The key set is exactly the 1,016 distinct records of
+positive numerator. The unit evaluates to 1.
+\item For each eligible parent and vertex subtract the sum of
+extension numerators from the parent numerator. All differences
+are zero. For every pair of marks add the two diagonal numerators
+and subtract twice the mixed numerator. All results are nonnegative.
+A triangle or an absent link on old positions persists under
+extension. For unlinked marks the mixed entry is zero and the
+diagonals are nonnegative.
+\item For each $(k,m')$ enumerate every connected triangle-free
+flag on $k+m'$ positions, allowing every edge as mark and all
+labelings relative to the first $k$ positions. Group by labeled
+induced root. Relabeling a root permutes the entire matrix,
+so keep one root per isomorphism class. Permuting only the extra
+positions gives duplicate rows and columns by the bijection on
+cross completions. Reinstating duplicates preserves positivity
+by adding the corresponding coordinates in a quadratic form.
+For $m'=0$ use all edges of each connected root. A flag containing
+a triangle has only zero entries. This prescription includes
+disconnected roots admitting connected flags.
+\item Form $t_0 M(y)$ by summing the numerators over all cross
+subsets for each flag pair, retaining the transported marks.
+There are 123 matrices, including scalar ones. All pass the
+following fraction-free Schur complement test with no failed
+division.
+\end{enumerate}
+
+For clarity, start the Bareiss elimination with previous pivot
+$d=1$. At each step write the remaining symmetric integer matrix
+as $\left(\begin{smallmatrix}v&u^{\mathsf T}\\u&C\end{smallmatrix}\right)$.
+A negative $v$ fails on a coordinate vector. For $v=0$ require
+$u=0$, since otherwise varying the first coordinate would make
+the form negative. Delete a zero row and column without changing
+$d$. For $v>0$ check divisibility entry by entry and continue with
+\begin{equation}\label{eq:bareiss}
+                    (vC-uu^{\mathsf T})/d,\qquad d_{\rm new}=v.
+\end{equation}
+Indeed completing the square in the first coordinate leaves
+$C-uu^{\mathsf T}/v$, and the new matrix is this complement times
+$v/d>0$. Induction down to the empty matrix proves the test, also
+in the singular case.
+
+Direct evaluation of \eqref{eq:objective} gives
 \[
- \prod_{i=0}^{ds'-1}\left(1-\frac{ds'-i-1}{dn-2i-1}\right)
- \le \exp\left(-\frac{ds'(ds'-1)}{2dn}\right).
+       F(y)=-\frac{5078603846457}{10^{13}},\qquad
+       c_7\ge\frac{25078603846457}{20000000000000}
+               =1.25393019232285 .
 \]
-Multiplication by $\binom{n}{s'}\le(en/s')^{s'}$ gives an exponentially
-vanishing bound, since $\log(en/s')-ds'/(2n)+1/(2n)
-\le-\log d+1/(2n)$. For each length $1\le h<g$ the expected cycle count
-tends to $\lambda_h=(d-1)^h/(2h)$: there are
-$(n)_h[d(d-1)]^h/(2h)$ ordered-stub specifications after identifying
-orientations and starting points, and their probability is
-$\prod_{i=1}^h(dn-2i+1)^{-1}$. This includes loops and double edges.
-For the total short-cycle count $Z$, ordered vertex-disjoint tuples
-give $\EE(Z)_j\to(\sum_{h<g}\lambda_h)^j$, with the sum over positive
-lengths. Indeed overlapping distinct consistent cycles have more edges
-than vertices in their union and contribute $O(n^{-1})$ over each of
-finitely many types. Inconsistent tuples contribute zero. Odd-order
-Bonferroni lower bounds followed by increasing the order give
-$\liminf\PP(Z=0)\ge\exp(-\sum_{h<g}\lambda_h)>0$.
-Both the girth and independence conditions hold together. These graphs
-are nonbipartite since $\alpha(G)<n/2$. Averaging the share inequality
-over $nd/2$ edges therefore gives, for every random choice of the offers,
+The tests prove nonnegativity on every generator and therefore
+on the closure by continuity. This proves
+Theorem~\ref{th:barriers}(a).
+
+This functional cannot come from a graph with a weighted strong
+clique. Indeed, in a realization, color the positive edges red.
+For every triangle-containing key through order six all colored
+refinements must vanish by \eqref{eq:fiber} and nonnegativity.
+Thus the third $\mathtt T$ identity would imply $F(y)\ge-1/2$,
+contradicting the evaluation. This argument works even if triangles
+occur elsewhere in the host. If one allows an irregular host for
+the map sums, its degree identity at the unit forces every end
+of a positive edge to have degree $\Delta$. More generally apply
+the degree identity to any repeated-mark parent of order at most
+five. Its defect is a sum of nonnegative terms proportional to
+$w_{\psi(i)}^2(\Delta-\deg_G(\psi(v)))$, so it vanishes map by
+map on positive marks. This suffices for all colored degree rules
+in the six-position identity. The obstruction concerns precisely
+the indicated relaxation.
+
+\subsection{The cubic ladder and its blow-ups}\label{sec:ladder}
+
+Number the vertices of $M_8$ modulo eight. Take the eight rim
+edges $i(i+1)$ followed by the four diameters $i(i+4)$ for
+$i=0,1,2,3$. The only nonconflicts are opposite pairs of diameters.
+In fact
 \[
- d^2\min_{e\in E(G)}\EE z_e\le\frac{8\log d}{K}.
+ S_{01}=\{0,1,2,4,5,7\},\qquad S_{04}=\{0,1,3,4,5,7\}.
 \]
-Thus taking $K/\log d\to\infty$ loses the required per-color marginal
-before concentration or any assignment of representatives is considered.
-
-\paragraph{Fixed-base paintability.}
-In the painting game Lister marks a nonempty set of uncolored vertices, and Painter colors
-an independent subset of the marks each round. The $k$-paint number
-condition requires winning before any vertex ends its $k$th mark
-uncolored. For a base $H$ with $m>0$ edges and $f=\cf(H)$, put $s=t^2$.
-For every $\varepsilon>0$ we have
+The first complement spans no edge, the second spans only $26$,
+and rotations cover every edge. Select $Q_0$ consisting of the
+rim and $04,15$. It is a strong clique. The graph is triangle-free.
+Writing $d^{J}=J\one$ with $\one$ now the all-ones vector, the
+endpoint tests give
 \[
- \cp(H[I_t])\le\lceil(1+\varepsilon)fs\rceil
- \quad\text{if}\quad ms\exp\left(-\frac{\varepsilon^2s}{2(1+\varepsilon)}\right)<1 .
+\begin{array}{c|rrrrrrrr|rr}
+ &01&12&23&34&45&56&67&70&04&15\\ \hline
+ d^{J}_e &4&5&6&5&4&5&6&5&4&4\\
+ (Jd^{J})_e &22&24&26&24&22&24&26&24&22&22\\
+ g_e=m_e &6&6&6&6&6&6&6&6&7&7
+\end{array}
 \]
-Normalize an optimal base fractional coloring to a distribution on
-independent sets with each inclusion probability at least $1/f$. After
-the marks, draw a fresh set and paint one marked clone in each selected
-nonempty marked fiber. This is legal by the blowup identity. During
-the first $k=\lceil(1+\varepsilon)fs\rceil$ marks of one unpainted
-clone its fiber selection counts dominate $\mathrm{Bin}(k,1/f)$,
-padding any unused trials. This follows by using a fresh uniform variable
-at each trial with conditional success probability at least $1/f$.
-Survival through $k$ marks implies at most $s-1$ selections, since each
-painted a different clone in its fiber. The binomial lower tail gives
-the displayed exponential, and a union bound over $ms$ clones gives
-positive win probability against every Lister strategy. Finite-game
-determinacy gives a winning Painter strategy. For fixed $H$ the size
-condition eventually holds. Fractional projection sums cover constraints
-over each fiber, whereas a clone may see a different list or a different
-sequence of marks. There is no corresponding projection of list or
-paint strategies.
+Here the first row denotes path-matrix row sums only. To obtain
+the rows, count a selected edge once when exactly one of its
+ends belongs to $S_e$, then sum the first-row values over these
+same edges. Internal edges are counted in the full host.
+For example the partners of $01$ are $23,34,56,67$.
+Unit weights give $w^{\mathsf T}Jw=48>45=\Delta^2Z/2$, so
+the normalized ratio is $8/15$.
 
-\paragraph{Palette splitting.}
-A common palette in the transfer is a substantive assumption. For two
-prescribed batches take a universe of $2q$ colors. For each batch and
-each $q$-subset place a separate component with that list at every
-vertex. In every partition of the universe one part has size at most $q$,
-so some component assigned to that part retains no color. The components
-can even be stars with an extra edge between two leaves, giving complete
-conflict graphs. In the Hall extension two members of an independent pair
-can likewise start with disjoint lists. The count $n(c-l-n)$ used for a
-common pool then gives no comparable bound for arbitrary lists.
+For the spectral assertion, $Jd^{J}=2d^{J}+14\one$. Let
+$\lambda=1+\sqrt{15}$, so $\lambda^2=2\lambda+14$.
+The positive vector $v=d^{J}+(\lambda-2)\one$ has $Jv=\lambda v$.
+For any real $w$, symmetry and $J_{ij}\ge0$ give
+\[
+ \lambda\sum_i w_i^2-w^{\mathsf T}Jw
+  =\frac12\sum_{i,j}J_{ij}v_i v_j
+                  (w_i/v_i-w_j/v_j)^2\ge0 .
+\]
+Thus the maximum normalized ratio is
+$\rho=(1+\sqrt{15})/9=0.54144259402\ldots$, the positive root of
+$81\rho^2-18\rho-14=0$. On replacing each vertex by $a$ independent
+copies, each entry of $J$ becomes an $a^2$ by $a^2$ block of that
+entry. The unit comparison scales by $a^4$ and the lifted positive
+eigenvector has eigenvalue $a^2\lambda$ with maximum degree $3a$.
+Both ratios persist.
 
-The general Erd\H{o}s--Ne\v{s}et\v{r}il bound $5\Delta^2/4$ remains open.
-For unrestricted lists, improving the $1.5924\Delta^2$ bound for simple
-graphs of sufficiently large maximum degree in Kang \cite[Theorem~D]{Kang} is also
-open. The component size restriction, the fixed-base limit and the
-diffuse induced subgraph give three distinct quantifiers on the partial
-results above.
+Here $\sum r_e=100-48=52$ while $\sum g_e=62$. The ten units
+of internal-edge credit reduce the left side of \eqref{eq:credit}
+at unit weights to 38. Indeed
+\[
+            \Phi(Q_0;5/4)=\frac{8}{21/2}+\frac{2}{23/2}
+                         =\frac{452}{483}<1 .
+\]
+This value also persists in the balanced blow-ups since counts
+and denominators both scale by $a^2$.
 
-\section*{Verification}
-The numerical step of Theorem~\ref{thm:main} is the finite rational
-inequality \eqref{eq:certificate}. The accompanying standard-library
-Python program \texttt{scripts/verify\_all.py} evaluates its interval
-upper bounds and all auxiliary parameter inequalities with exact fractions.
-It also checks the rational integral estimate, solves the mixture
-equations through depth twelve, and enumerates the finite detector
-races and small clock orders. Projective points and isotropic lines are
-constructed directly for $p=2,3$. At $p=2$, exhaustive conflict tests
-give corner independence number two and the fractional dual lower bound
-$31+180/2=121$ for $N=16$. Feasible fractional colorings and dual
-weights have equal objectives on $C_5$, the Petersen graph, and their
-double blowups. Seeded samples separately test forest orders and a
-one-round occupancy calculation. The stopping-time inequalities, infinite
-families, and limits are proved analytically in the paper.
+\paragraph{Minimality.}
+For $\Delta\le2$ each end of an edge allows at most one next
+step and one further continuation. Thus the $J$ row sums are at
+most two for $\Delta=2$, enough by $2w_iw_j\le w_i^2+w_j^2$,
+and $J=0$ below degree two. For the order assertion add isolated
+vertices to reach seven if necessary. We give the exhaustive
+integer test in \path{scripts/list_and_ladder/verify.py}.
+
+Begin with one vertex. To each retained graph add a vertex with
+every subset of neighbors, including the empty set, retaining
+one representative of each isomorphism class through order six.
+Use the degree and neighbor-degree sorting of Section~\ref{sec:keys},
+minimizing the adjacency integer on lexicographically ordered
+pairs within the permitted orderings. Equality of signatures gives
+an isomorphism and all isomorphisms respect the sorting keys.
+Deleting any last vertex and transporting its neighbors proves
+completeness. The counts are $1,2,4,11,34,156$. Use all
+$156\cdot64=9984$ extensions to order seven.
+
+For each host with an edge form $H$ by the endpoint test. Start
+the recursion with $Q=X=\varnothing$, $P=V(H)$. At a call
+$(Q,P,X)$ output $Q$ if both $P,X$ are empty. Otherwise take the
+least $i\in P\cup X$ in a fixed vertex order. For each $v$ in the
+initial $P\setminus N_H(i)$ in increasing order call
+\[
+      (Q\cup\{v\},\ P\cap N_H(v),\ X\cap N_H(v)),
+\]
+then move $v$ from $P$ to $X$. These two sets partition the common
+neighbors into those still eligible and those already considered.
+Any maximal extension using only $P$ must meet $P\setminus N_H(i)$,
+since otherwise $i$ could be added. The first such member specifies
+its unique branch, and a nonempty $X$ prevents reporting a
+nonmaximal clique when $P$ is empty.
+
+This gives 19,166 maximal cliques over the nonempty hosts. For
+each, test $\Delta^2 I-2J[Q]$ at the actual maximum degree. If
+$2\sum_j J_{ij}\le\Delta^2$ in every row, the squared-difference
+bound suffices. Otherwise use \eqref{eq:bareiss} with the pivot
+rules just proved. Every division is exact and there are zero
+failures. Every smaller clique extends to a maximal one, with
+weights extended by zero. This proves minimality over all real
+weights, in particular over nonnegative ones.
+
+\paragraph{Unequal parts.}
+We give a finite polynomial proof that retains all internal edges.
+It also works in larger hosts with additional edges whenever the
+projected clique already conflicts in $M_8$. Every such projection
+lies in a rotation of $Q_0$ by the two opposite nonconflicts.
+For a complete blow-up without extra edges this projection condition
+is automatic. Let $A$ be the template adjacency matrix, $E_0$
+the twelve links, and $z_i$ the size of the nonempty part $i$
+divided by $\Delta$. Then $z\ge0$, $Az\le\one$. Write
+\[
+ u_e(z)=z_i z_j,\qquad
+ m_e(z)=\sum_{\substack{kl\in E_0\\ k,l\in N(i)\cup N(j)}}z_k z_l
+                           \quad(e=ij),
+\]
+using template neighborhoods. Above $e$ there are at most
+$\Delta^2u_e(z)$ selected edges, each of deficit at least
+$\Delta^2m_e(z)$ by \eqref{eq:closed}. It suffices to show
+\begin{equation}\label{eq:laddergoal}
+                \sum_{e\in Q_0}\frac{u_e(z)}{1/2+m_e(z)}\le1.
+\end{equation}
+For $z\ne0$ dilate to a tight degree row, since each summand
+$t^2u/(1/2+t^2m)$ is nondecreasing for $t\ge0$. The zero vector
+is trivial. The scalar majorant is chosen to be tight at $3/4$,
+the balanced pentagon value. For $m\ge0$,
+\[
+  (1/2+m)(50-64m+32m^2)-25=2m(4m-3)^2\ge0 .
+\]
+It therefore suffices on this boundary to prove
+\begin{equation}\label{eq:sextic}
+           25-\sum_{e\in Q_0}u_e(z)
+                    (50-64m_e(z)+32m_e(z)^2)\ge0 .
+\end{equation}
+
+\paragraph{Boundary decomposition.}
+The polytope $P=\{z\ge0:Az\le\one\}$ is bounded since every
+coordinate occurs in a row. At a vertex with positive support $I$
+there must be $|I|$ independent tight degree rows on $I$.
+Otherwise a small perturbation in both directions along a common
+null vector preserves all constraints. Conversely these rows and
+the zero coordinates determine the point and force it to be
+extreme. Starting with the origin, for each $1\le r\le8$ take
+all row and column sets $R,I$ of size $r$. Solve
+$A[R,I]x=\one$ when nonsingular, extend by zero and keep exactly
+the positive solutions on $I$ with $Ax\le\one$. Deduplicate and
+sort lexicographically.
+
+There are 30 vertices. Number them from 0 and denote their
+sixfold multiples by $v_i$. They comprise the origin, eight
+single 6s, twelve pairs of 6s on a link, eight cyclic runs of
+five 3s, and the constant vector of 2s. A tight constraint is
+a zero coordinate or a degree row of sum six in this scale.
+Give larger coordinate sums priority, breaking ties by smaller
+index. Call two indices compatible when the first vertex satisfying
+all constraints tight at both is one of the pair.
+
+Each boundary point in question is a convex combination of
+pairwise compatible nonzero vertices $v_i/6$. Indeed choose the
+first vertex satisfying all currently tight constraints. One
+exists since, if the active equations do not determine the point,
+moving along a null direction until a further constraint is tight
+is possible by boundedness, and repeating reaches a vertex.
+If the chosen vertex is the point, stop. Otherwise extend the
+ray from the chosen vertex through the point to the last feasible
+point. The old point is a convex combination of the vertex and
+this new point. The latter preserves the tight constraints and
+acquires another, because all strict inequalities allow a small
+extension. Repeat there. The number of constraints is finite
+and the initial tight degree row excludes the origin. For any
+earlier and later chosen vertices, their common tight constraints
+include all those used to choose the earlier one. It is still
+first among vertices meeting the common constraints. This proves
+compatibility.
+
+\paragraph{Integer coefficients and payments.}
+Set $C=72$. For $e=ij$ and indices $a,b$ define
+\[
+ U^e_{ab}=v_{a,i}v_{b,j}+v_{a,j}v_{b,i},\qquad
+ M^e_{ab}=\sum_{\substack{kl\in E_0\\ k,l\in N(i)\cup N(j)}}U^{kl}_{ab}.
+\]
+Let $\lambda_i$ be the convex coefficients above. Two independent
+draws $a,b$ with this law give $\E U^e_{ab}=C u_e(z)$ and
+$\E M^e_{ab}=C m_e(z)$. For a nondecreasing compatible six-tuple
+$t$ of indices in $\{1,\ldots,29\}$ compute
+\[
+ \begin{aligned}
+ L(t)&=45\cdot25 C^3-\sum_{\pi}\sum_{e\in Q_0}U^e_{ab}
+                         D^e_{cd,ij},\\
+ D^e_{cd,ij}&=50C^2-32C(M^e_{cd}+M^e_{ij})+32M^e_{cd}M^e_{ij}.
+ \end{aligned}
+\]
+For $\pi$ choose two of the six positions for $a,b$, then one
+of the three pairings of the other four for $c,d$ and $i,j$.
+This gives 45 choices even for repeated entries. Independence
+of the three pairs shows that the expected $L$ on six draws is
+$45C^3$ times the left side of \eqref{eq:sextic}. As the expression
+is symmetric, the coefficient of $\lambda^t=\prod_{i\in t}\lambda_i$
+with multiplicity is
+\[
+                    p(t)=720L(t)/\prod_i n_i(t)! ,
+\]
+where $n_i(t)$ counts occurrences. Incompatible tuples have zero
+monomial on the chosen support.
+
+For $i<j$ both present in $t$ form $u$ by replacing one $i$ by
+$j$ and $v$ by replacing one $j$ by $i$, then sort. These remain
+compatible and $\lambda^u+\lambda^v-2\lambda^t\ge0$ by factoring
+out the other four factors and using $(\lambda_i-\lambda_j)^2$.
+The following exact enumeration expresses the negative terms
+using these inequalities.
+\begin{enumerate}
+\item Generate the tuples by appending indices no smaller than
+the previous one and compatible with all earlier entries.
+Compute all $p(t)$. Set the spent amounts $s(t)=0$.
+\item Process negative tuples by increasing lexicographic
+$(p(t),t)$. Set $d=-p(t)$. For each distinct pair $i<j$ in $t$
+form the triple $(a,u,v)$ with
+$a=\min\{p(u)-s(u),p(v)-s(v)\}$.
+\item Visit these triples in decreasing lexicographic order.
+Stop for $d=0$ or $a\le0$. Otherwise let $w=\min\{a,\fl{d/2}\}$,
+add $w$ to each of $s(u),s(v)$ and subtract $2w$ from $d$.
+Require $d=0$ at the end of the pass.
+\item Check $s(t)\le p(t)$ at every tuple used for payment.
+\end{enumerate}
+For fixed $t$ the distinct replacements have different changes
+of multiplicity, so no two triples in that pass draw on the
+same tuple. The integer counts are 183,230 tuples, 16 initial
+zeros, 305 negatives and zero unpaid deficits. Every spending
+check passes. Each payment contributes a nonnegative multiple of
+the displayed square times a monomial, leaving only nonnegative
+coefficients. This proves \eqref{eq:sextic}, then
+\eqref{eq:laddergoal}, and completes Theorem~\ref{th:barriers}(b).
+
+\subsection{Strict separation for directed transitions}\label{sec:separation}
+
+We compare the tests \eqref{eq:row}--\eqref{eq:col} with budgets
+$s_x=2K-d_x$. Fix capacities and let $(\mathcal T g)(M)$ be the
+maximum left side of \eqref{eq:col} with $g$ in place of $f$,
+allowing the empty family. This is a maximum of nonnegative
+linear forms in each coordinate. It is monotone, positively
+homogeneous and subadditive. If $\mathcal T^l g\le g$ for some
+$g>0$ and finite integer $l\ge1$, then
+\begin{equation}\label{eq:finite}
+ f=\sum_{i=0}^{l-1}\mathcal T^i g>0,\qquad
+ \mathcal T f\le\sum_{i=1}^l\mathcal T^i g\le f .
+\end{equation}
+Thus failure for arbitrary positive $f$, even ignoring the size
+condition, precludes every such finite-depth test.
+
+\paragraph{The two cores.}
+For $8\mid n$, $n>0$, make two disjoint cliques of size $300n$.
+In core $i$ split the vertices into $A_i,B_i$ of sizes $108n,192n$
+and split each group into atoms of size $n$. Group the A atoms
+into 36 cells of three atoms each and the B atoms into 16 cells
+of twelve each, labeling corresponding cells on the two sides.
+Across cores, join A cells completely for unequal labels and
+B cells completely for equal labels, adding no other edges.
+Call this graph $H_n$. The A and B degrees are $405n-1$ and
+$312n-1$. Put $D=405n$. A clique using both cores lies entirely
+in A, using at most one side of each label, or in B on one label.
+These cliques have size at most $108n$ and $24n$, respectively.
+In fact $\chi(H_n)=300n$. Match corresponding A vertices across
+the cores and pair the B cells by a cyclic shift of labels,
+matching their vertices bijectively. Each pair can share a color
+and a core gives the lower bound.
+
+At $K=308n$ the respective budgets are $211n+1$ and $304n+1$.
+The plain reciprocal sum on a core tends to
+$108/211+192/304=4584/4009>1$. Take $\beta=f=1$ and capacities
+\[
+ \begin{array}{c|cc}
+ \text{Source}&\text{Within core}&\text{Across cores}\\ \hline
+ A&1/(211n)&1/(211n)\\
+ B&1/(400n)&1/(15n)
+ \end{array}
+\]
+so \eqref{eq:size} holds with $A=27$ as the parameter. The A
+rows pass \eqref{eq:row} directly. A B row can use at most
+$300n-1$ cheap entries and so needs at least $4n+2$ expensive
+ones. Its sum is at least
+$(300n-1)/(400n)+(4n+2)/(15n)\ge61/60$.
+
+For \eqref{eq:col} choose one maximizing representative per
+group. They form a clique in $E(M)$. If all are in one core and
+$M$ meets that core, all point inside by uniqueness and the sum
+is at most $108/211+192/400=5232/5275$. If $M$ misses that core
+it is a singleton in the other one and sees across at most
+$105n$ vertices in A or $12n$ in B. The respective bounds are
+$105/211$ and $12/15$. A mixed A clique costs at most $108/211$.
+In a mixed B clique an expensive representative points to an
+element of $M$ on the opposite side of its label. Its own side
+then contains no member of $M$ by uniqueness. Hence only one side
+can contribute expensive representatives, for a bound of
+$12/15+12/400<1$. This proves the positive assertion.
+
+\paragraph{Why even two outgoing rates fail.}
+Increase $K$ to $308n+n/8$. Permit an arbitrary rate $b_x\ge0$
+from each vertex $x$ to all neighbors outside its atom and
+arbitrary nonnegative capacities inside the atom. Suppose there
+are positive potentials and independent-set weights satisfying
+\eqref{eq:row}--\eqref{eq:col}. Write $z_x=f(\{x\})$ and
+$b(L)=\sum_{x\in L}b_x$ for atom $L$. For a clique $Q$ which
+is a union of atoms, singleton states force
+\begin{equation}\label{eq:atoms}
+                        \sum_{L\subseteq Q}\frac{b(L)}{1+b(L)}\le1,
+\end{equation}
+where the sum is over its atoms. Indeed let
+$T_L=\sum_{x\in L}z_xb_x$ and $T=\sum_{L\subseteq Q}T_L$.
+For each $y\in L$ use $M=\{y\}$ and all vertices in the other
+atoms as singleton groups. Then $z_y\ge T-T_L$.
+Multiplying by $b_y$ and summing gives $T_L\ge b(L)(T-T_L)$.
+Divide by $1+b(L)$ and sum to get \eqref{eq:atoms} for $T>0$.
+When $T=0$ all $b(L)$ vanish.
+
+Write $a_i,c_i$ for the total potentials in $A_i,B_i$ and $p_L$
+for the potential sum in $L$. The larger budgets are
+$(211+1/4)n+1$ and $(304+1/4)n+1$. A common set of the required
+number of neighbors outside $L$ of total potential at most
+$R-p_L$ forces $b(L)\ge p_L/(R-p_L)$ by summing \eqref{eq:row}
+over $L$. Its atom cost $b(L)/(1+b(L))$ is therefore at least
+$p_L/R$. For $j$ the other core, use these three choices.
+\begin{enumerate}
+\item An A atom has $107n+105n=212n$ available A neighbors
+outside it. Choose the required number, giving $R=a_1+a_2$.
+\item For the same atom use all other A vertices of its core
+outside $L$ and then the cheapest $(104+1/4)n+1$ B vertices
+of the core. Their average is at most the overall B average.
+Thus $R=a_i+h c_i$ where $h=((104+1/4)n+1)/(192n)$.
+\item For a B atom use the $299n$ vertices of its core outside
+$L$ and the cheapest $(5+1/4)n+1$ vertices of the opposite B
+cell of its label. That cell has total potential at most $c_j$,
+so $R=a_i+c_i+t c_j$ where $t=((5+1/4)n+1)/(12n)$.
+\end{enumerate}
+All sizes fit for $n\ge8$, and $h+t\le1523/1536<1$.
+The last two choices in \eqref{eq:atoms} on core $i$ give
+\[
+   \frac{a_i}{a_i+h c_i}+\frac{c_i}{a_i+c_i+t c_j}\le1
+   \quad\Longrightarrow\quad
+           (1-h)a_i\le ht c_j.
+\]
+It follows that $a_i+t c_j\le t c_j/(1-h)<c_j$. The third
+choice now gives total B cost strictly greater than
+$\sum_i c_i/(c_i+c_j)=1$ across both cores. The first choice
+gives total A cost at least $\sum_i a_i/(a_1+a_2)=1$. This
+contradicts the sum of \eqref{eq:atoms} for the two cores.
+Nonnegativity makes the row test only harder at smaller positive
+budgets, and \eqref{eq:finite} proves the finite-depth assertion.
+
+\paragraph{Realization as selected conflicts.}
+For $n=t^2$ with $4\mid t$ use $t$ centers and $t$ private
+vertices for each atom and join them completely across these
+two sets. Whenever two atoms are adjacent in $H_n$, join their
+center sets completely. Add no other edges. Select just the
+$t^2$ bipartite edges in each atom. Within an atom each pair
+has two cross adjacencies counted by positions. Between atoms
+only the center pair can be a join. Thus the induced conflict
+graph is $H_n$ and the internal and external types agree with
+multiple and single crosses respectively. An A center has degree
+$t+404t=405t$, the maximum. Even two row-specific rates according
+to the value of $J$ therefore fail on these realizations.
+The separation concerns the transition criterion and gives no
+chromatic lower bound beyond the cliques of $H_n$. This completes
+Theorem~\ref{th:barriers}.
+
+\subsection{Computational evidence and open questions}
+
+Adversarial searches on blow-ups and finite hosts made more than
+$1.22\cdot10^7$ trials, counting repetitions. The searches included
+unequal parts, clique parts, unselected links, private completion
+and direct changes to simple graphs. No violation of
+$\Phi(Q;5/4)\le1$ was detected at the numerical screening
+tolerances. In a retained collection of 23,745 records with
+repetitions, checked exactly after rounding continuous sizes to
+a rational grid, 6,752 had equality and none exceeded one.
+These are diagnostic searches. Neither the continuous optimization
+nor the selection of examples exhausts the possible hosts.
+
+Does $\Phi(Q;5/4)\le1$ hold without any local restriction?
+A proof would give the asymptotic Erd\H{o}s--Ne\v{s}et\v{r}il
+bound by Theorem~\ref{th:common}. The finite conjecture would
+still require eliminating the additive error. It would also be
+useful to handle dense families of induced pentagons beyond the
+complete-link test, to determine the optimum of the colored
+relaxation, and to obtain an order-independent list error
+$o(\Delta^2)$ at the general coefficient.
+
+\section{Verification and reproducibility}\label{sec:verify}
+
+The integer data are part of the proof. The four standalone
+programs below and the driver \path{scripts/verify_all.py} use
+Python 3.9 or later and only its standard library. The driver
+collects the four module reports and their source checks into
+one JSON object. The fast and full modes give identical summary
+bytes. The arithmetic checks needed for the proofs run in both
+modes. Additional finite examples in the full checks test the
+implementations.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Program & Negative controls\\
+\midrule
+\path{scripts/general_and_triangles/verify.py}&26\\
+\path{scripts/induced_c5/verify.py}&27\\
+\path{scripts/list_and_ladder/verify.py}&27\\
+\path{scripts/order7_barrier/verify.py}&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first verifier enumerates the keys, expands all five sections,
+checks the orbit multiplicities, \eqref{eq:merge}, the two
+boundary coefficients and the unmarked cover. The second
+reconstructs both dictionaries of Section~\ref{sec:pentdata} and sums every
+negative magnitude. The third enumerates the order-seven hosts
+for the path test and checks the sextic coefficients and payments.
+It needs no external reciprocal bound for these enumerations.
+The fourth verifies the rational functional, all 123 matrix tests
+and the ladder identities. The 93 negative controls check rejection
+of invalid data or parameters. For each of the five programs the
+abstract syntax tree counts of assertions, floating-point literals,
+true divisions and nonstandard imports are $0/0/0/0$ in that order.
+
+The SHA-256 digests below identify the two external data files in
+their respective module directories and the common driver output.
+\begin{flushleft}
+\small
+\textit{General and triangle certificate} (\path{certificate.txt})\\
+\texttt{2bef77916aa03049e1293469b2c226744feca58791b32eef6797afeb90a6614e}\\[4pt]
+\textit{Order-seven witness} (\path{witness_order7.txt})\\
+\texttt{bf1cfd580392c4ce8c26a479971c03e15d3d20cdcf1a956a0ad76a82e2a3e7ef}\\[4pt]
+\textit{Unified JSON output in either mode}\\
+\texttt{8512253da362c378c9ca23fa0623df7c8230208ca74cd7eafa6d55e54fdb4100}
+\end{flushleft}
+
+The finite checks establish integer identities, signs, rational
+comparisons, matrix positivity and the stated exhaustive enumerations.
+The reductions from graphs to map sums, the conditional use of the
+optimizer, equality and stability, the probabilistic coloring
+argument and the general separation proof are mathematical arguments
+in Sections~\ref{sec:flags}--\ref{sec:barriers}. Tests on particular
+graphs and probability parameters supplement these proofs. The
+programs do not replay the adversarial searches or certify the
+optimality of a relaxation.
 
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, posed the problems,
-directed the proof strategy, and take responsibility for the content of the
-paper. AI assistants (Codex and Antigravity) contributed to proof exploration,
-verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{10}
-\bibitem{Erdos} P. Erd\H{o}s, Problems and results in combinatorial analysis
-and graph theory, \emph{Discrete Math.} \textbf{72} (1988), nos.~1--3,
-81--92. \href{https://doi.org/10.1016/0012-365X(88)90196-3}{doi:10.1016/0012-365X(88)90196-3}.
-\bibitem{EG} P. Erd\H{o}s and T. Gallai, Graphs with vertices of prescribed
-degrees (in Hungarian), \emph{Mat. Lapok} \textbf{11} (1960), 264--274.
-\href{https://users.renyi.hu/~p_erdos/1961-05.pdf}{Original article}.
-\bibitem{Kang} R. J. Kang, Halfway to the Erd\H{o}s--Ne\v{s}et\v{r}il
-conjecture?, Zenodo working paper, November 26, 2026.
-\href{https://doi.org/10.5281/zenodo.24545027}{doi:10.5281/zenodo.24545027}.
-\bibitem{KMP} H. Kumar, B. Mohar and S. Pragada, An improved bound for
-the strong clique index of graphs, \arx{2607.02698v1}, 2026.
-\bibitem{Lu} Z. Lu, C. Qiao, Q. Ying and H. Song, The proof of the
-Faudree--Gy\'arf\'as--Schelp--Tuza conjecture, \arx{2611.38638v1}, 2026.
-\bibitem{Luo} R. Luo, G. Yu and X. Zhou, The Brualdi--Quinn conjecture
-on strong edge-coloring holds fractionally and asymptotically,
+\begin{thebibliography}{99}
+\bibitem{BBDX}
+R. Bi, P. Bradshaw, A. Dhawan and J. Xu,
+The strong chromatic index of $K_{t,t}$-free graphs,
+\arx{2603.15207v1}, 2026.
+
+\bibitem{BPP}
+M. Bonamy, T. Perrett and L. Postle,
+Colouring graphs with sparse neighbourhoods: Bounds and applications,
+\emph{J. Combin. Theory Ser. B} \textbf{155} (2022), 278--317.
+\doi{10.1016/j.jctb.2022.01.009}.
+
+\bibitem{BJ}
+H. Bruhn and F. Joos, A stronger bound for the strong chromatic index,
+\emph{Combin. Probab. Comput.} \textbf{27} (2018), no.~1, 21--43.
+\doi{10.1017/S0963548317000244}.
+
+\bibitem{Cameron}
+K. Cameron, Induced matchings,
+\emph{Discrete Appl. Math.} \textbf{24} (1989), nos.~1--3, 97--102.
+\doi{10.1016/0166-218X(92)90275-F}.
+
+\bibitem{CKP}
+W. Cames van Batenburg, R. J. Kang and F. Pirot,
+Strong cliques and forbidden cycles,
+\emph{Indag. Math. (N.S.)} \textbf{31} (2020), no.~1, 64--82.
+\doi{10.1016/j.indag.2019.09.003}.
+
+\bibitem{CGTT}
+F. R. K. Chung, A. Gy\'arf\'as, Z. Tuza and W. T. Trotter,
+The maximum number of edges in $2K_2$-free graphs of bounded degree,
+\emph{Discrete Math.} \textbf{81} (1990), no.~2, 129--135.
+\doi{10.1016/0012-365X(90)90144-7}.
+
+\bibitem{DHHKVLocal}
+E. Davey, E. Hurley, R. de Joannis de Verclos, R. J. Kang and J. Volec,
+Local flag algebras, \arx{2607.12461v1}, 2026.
+
+\bibitem{DHHKV}
+E. Davey, E. Hurley, R. de Joannis de Verclos, R. J. Kang and J. Volec,
+Strong edge-colouring via local flag algebras, \arx{2607.17421v1}, 2026.
+
+\bibitem{Erdos}
+P. Erd\H{o}s, Problems and results in combinatorial analysis and
+graph theory, \emph{Discrete Math.} \textbf{72} (1988), nos.~1--3,
+81--92. \doi{10.1016/0012-365X(88)90196-3}.
+
+\bibitem{FGST}
+R. J. Faudree, R. H. Schelp, A. Gy\'arf\'as and Zs. Tuza,
+\href{https://www.renyi.hu/~gyarfas/Cikkek/52_FaudreeSchelpGyarfasTuza_TheStrongChromaticIindexOfGraphs.pdf}{The strong chromatic index of graphs},
+\emph{Ars Combin.} \textbf{29B} (1990), 205--211.
+
+\bibitem{HJK}
+E. Hurley, R. de Joannis de Verclos and R. J. Kang,
+An improved procedure for colouring graphs of bounded local density,
+\emph{Adv. Combin.} \textbf{2022} (2022), Paper No.~7, 33~pp.
+\doi{10.19086/aic.2022.7}.
+
+\bibitem{Kang}
+R. J. Kang, Halfway to the Erd\H{o}s--Ne\v{s}et\v{r}il conjecture?,
+Zenodo working paper, November 26, 2026.
+\doi{10.5281/zenodo.24545027}.
+
+\bibitem{KMP}
+H. Kumar, B. Mohar and S. Pragada, An improved bound for the strong
+clique index of graphs, \arx{2607.02698v1}, 2026.
+
+\bibitem{LF}
+X. Lu and Y.-D. Feng, Strong edge-colouring of graphs with forbidden
+induced stars, \arx{2612.09037v1}, 2026.
+
+\bibitem{Lu}
+Z. Lu, C. Qiao, Q. Ying and H. Song,
+The proof of the Faudree--Gy\'arf\'as--Schelp--Tuza conjecture,
+\arx{2611.38638v1}, 2026.
+
+\bibitem{Luo}
+R. Luo, G. Yu and X. Zhou, The Brualdi--Quinn conjecture on strong
+edge-coloring holds fractionally and asymptotically,
 \arx{2611.10883v1}, 2026.
-\bibitem{Ohba} J. A. Noel, B. A. Reed and H. Wu, A proof of a conjecture
-of Ohba, \emph{J. Graph Theory} \textbf{79} (2015), no.~2, 86--102.
-\href{https://doi.org/10.1002/jgt.21819}{doi:10.1002/jgt.21819}.
-\bibitem{PayneThas} S. E. Payne and J. A. Thas, \emph{Finite Generalized
-Quadrangles}, second ed., EMS Series of Lectures in Mathematics, European
-Mathematical Society, 2009. \href{https://doi.org/10.4171/066}{doi:10.4171/066}.
-\bibitem{Wang} R. Wang, Strong edge coloring via random star forests,
-\arx{2612.02357v1}, December 1, 2026.
+
+\bibitem{Mahdian}
+M. Mahdian, \href{https://research.google/pubs/the-strong-chromatic-index-of-c4-free-graphs/}{The strong chromatic index of $C_4$-free graphs},
+\emph{Random Structures Algorithms} \textbf{17} (2000), nos.~3--4,
+357--375.
+
+\bibitem{MR}
+M. Molloy and B. Reed, A bound on the strong chromatic index
+of a graph, \emph{J. Combin. Theory Ser. B} \textbf{69} (1997),
+no.~2, 103--109. \doi{10.1006/jctb.1997.1724}.
+
+\bibitem{WangLocal}
+R. Wang, An improved bound on the strong chromatic index via
+local flag algebras, \arx{2611.22031v2}, 2026.
+
+\bibitem{Wang}
+R. Wang, Strong edge coloring via random star forests,
+\arx{2612.02357v1}, 2026.
+
+\bibitem{WP}
+P. Wu and Q. Peng, Reed's colouring conjecture up to a square-root
+error: local and list bounds, Zenodo preprint, 2026.
+\doi{10.5281/zenodo.25114587}.
 \end{thebibliography}
 \end{document}
-
