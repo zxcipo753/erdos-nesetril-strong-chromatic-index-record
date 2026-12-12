@@ -14,11 +14,11 @@ contact:
     family-names: Peng
     email: qianpeng@student.unimelb.edu.au
     orcid: "https://orcid.org/0009-0009-2486-2485"
-version: "3.0.0"
+version: "3.1.0"
 date-released: "2026-12-12"
 license: CC-BY-4.0
 repository-code: "https://github.com/zxcipo753/erdos-nesetril-strong-chromatic-index-record"
-url: "https://github.com/zxcipo753/erdos-nesetril-strong-chromatic-index-record/releases/tag/v3.0.0"
+url: "https://github.com/zxcipo753/erdos-nesetril-strong-chromatic-index-record/releases/tag/v3.1.0"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25033813"
@@ -48,7 +48,7 @@ preferred-citation:
   year: 2026
   month: 12
   date-released: "2026-12-12"
-  version: "3.0.0"
+  version: "3.1.0"
   doi: "10.5281/zenodo.25033813"
   url: "https://doi.org/10.5281/zenodo.25033813"
   notes: "Preprint. The DOI identifies the work across releases."

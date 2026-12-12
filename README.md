@@ -2,7 +2,7 @@
 
 [Qian Peng](https://orcid.org/0009-0009-2486-2485) (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) · December 12, 2026
 
-[Release 3.0.0](https://github.com/zxcipo753/erdos-nesetril-strong-chromatic-index-record/releases/tag/v3.0.0) · [Zenodo concept DOI 10.5281/zenodo.25033813](https://doi.org/10.5281/zenodo.25033813) · [Manuscript source](erdos_nesetril_strong_chromatic_index_record.tex) · [Citation](CITATION.cff)
+[Release 3.1.0](https://github.com/zxcipo753/erdos-nesetril-strong-chromatic-index-record/releases/tag/v3.1.0) · [Zenodo concept DOI 10.5281/zenodo.25033813](https://doi.org/10.5281/zenodo.25033813) · [Manuscript source](erdos_nesetril_strong_chromatic_index_record.tex) · [Citation](CITATION.cff)
 
 Every finite simple graph of maximum degree at most $\Delta\ge 1$ admits a strong edge coloring with at most
 
@@ -44,7 +44,7 @@ Let $D=2\Delta^2$, $\ell=\lceil\log_2 D\rceil$, $s=2^{14}\ell\lceil\sqrt D\rceil
 | All simple graphs | $\lceil 5\Delta^2/4\rceil$ | $K+2s$ | $K+B_4+8t_4(m)$ |
 | No induced five-cycle | $\lceil 1.2216587065\Delta^2\rceil$ | $K+2B_5$ | $K+B_5+8t_5(m)$ |
 
-The general list estimate has leading coefficient $5/4$ whenever $\log(2+|V(G)|)=o(\Delta^2)$. In the second row the strong clique number is at most $\lfloor1.2216587065\Delta^2\rfloor$. If a set of edges of maximum degree $r$ meets every induced five-cycle, the coloring bounds of that row hold with
+The list estimates in both rows have the indicated leading coefficients whenever $\log(2+|V(G)|)=o(\Delta^2)$. In the second row the strong clique number is at most $\lfloor1.2216587065\Delta^2\rfloor$. If a set of edges of maximum degree $r$ meets every induced five-cycle, the coloring bounds of that row hold with
 
 $$
 K=\left\lceil\min\left\{1.2216587065\Delta^2+\frac{35}{4}r\Delta,\,

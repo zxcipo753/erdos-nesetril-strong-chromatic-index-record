@@ -112,19 +112,23 @@ for triangle-free graphs and $\omega(H)\le\Delta^2$ if all
 five-cycles are forbidden. Kumar, Mohar and Pragada \cite{KMP}
 obtained $\omega(H)\le(2607/1987)\Delta^2$ in general.
 
-Lu, Qiao, Ying and Song \cite{Lu} give the parity-sharp unweighted
-Faudree--Gy\'arf\'as--Schelp--Tuza bound $\Delta^2+\fl{\Delta/2}^2$
-for loopless multigraphs and characterize unweighted equality at
-$5\Delta^2/4$ (with a further cardinality estimate below $1.1251\Delta^2$
-when induced five-cycles are excluded, without a reciprocal or coloring
-bound). Our proof for simple graphs is independent. On simple graphs
-the reciprocal inequality in Theorem~\ref{th:exact} strictly
-strengthens the unweighted $5\Delta^2/4$ estimate with quantitative
-stability, taking account of every conflict of a clique edge including
-conflicts with edges outside the clique. Its cardinality consequence
-alone does not give the odd-degree correction in \cite{FGST}, and a
-clique bound by itself does not imply a coloring bound (for example,
-$L(C_7)^2$ has $\omega=3$ and $\chi=4$).
+Lu, Qiao, Ying and Song \cite[Theorem~1.3]{Lu} give the parity-sharp
+unweighted Faudree--Gy\'arf\'as--Schelp--Tuza bound
+$\Delta^2+\fl{\Delta/2}^2$ for loopless multigraphs, and Lemma~S3.13
+of their supplement characterizes unweighted equality at
+$5\Delta^2/4$. (For simple graphs, setting $q_C=0$ in their~(3.8)
+gives a cardinality estimate below $1.1251\Delta^2$ when induced
+five-cycles are excluded, without a reciprocal or coloring bound.)
+Our derivation for simple graphs is self-contained, with new moment
+targets, the general multiplication rule of Section~\ref{sec:counts},
+and new certificates. On simple graphs the reciprocal inequality in
+Theorem~\ref{th:exact} strictly strengthens the unweighted
+$5\Delta^2/4$ estimate with quantitative stability, taking account of
+every conflict of a clique edge including conflicts with edges outside
+the clique. Its cardinality consequence alone does not give the
+odd-degree correction in \cite{FGST}, and a clique bound by itself
+does not imply a coloring bound (for example, $L(C_7)^2$ has
+$\omega=3$ and $\chi=4$).
 
 To see why the degrees matter, suppose a vertex of degree $d$
 in a partially colored graph sees all $K$ colors. At least $2K-d$
@@ -452,8 +456,13 @@ subject to Lemma~\ref{lem:moments}.
 
 The local flag method of \cite{DHHKVLocal} suggests normalizing by
 the maximum degree. Here we also divide by the number of oriented
-clique edges. We count maps with repetitions so that independent
-choices multiply exactly, even at small degrees.
+clique edges and count maps with repetitions so that independent
+choices multiply exactly, even at small degrees. The same oriented
+marked-edge normalization, repeated-image convention, labeled
+extensions and rooted products appear in the supplement to \cite{Lu}
+(Sections~S1.1--S1.2 and equations~(S3.1)--(S3.10)); the presentation
+below is self-contained and supplies the general multiplication rule
+\eqref{eq:multiply} and moment identities needed for our certificates.
 
 \subsection{Induced maps with collisions}
 
@@ -1118,12 +1127,14 @@ For $t\ge0$ put
 \[
              c(t)=1+\tfrac14\min_{j=1,2}(a_j+\lambda_jt).
 \]
-Let $U\subseteq E(G)$. If every nonempty clique of
+Let $U\subseteq E(G)$. If every nonempty clique $Q$ of
 $H[U]$ satisfies
 \begin{equation}\label{eq:rows}
                 \max_{e\in Q}\sum_{f\in Q} C_{ef}\le2t\Delta^3,
 \end{equation}
-then symmetry and $2w_e w_f\le w_e^2+w_f^2$ give $\eta(w)\le t$.
+then for each nonempty clique $Q$ of $H[U]$ and each nonzero
+nonnegative weight vector $w$ supported on $Q$, symmetry and
+$2w_e w_f\le w_e^2+w_f^2$ give $\eta(w)\le t$.
 Indeed
 \[
  \sum_{e,f\in Q}C_{ef}w_ew_f
@@ -1726,10 +1737,13 @@ neighbors. Greedily fill the holes from their reserves, since
 only previously filled holes can obstruct a reserve color.
 
 The occurrence graph of a color is the graph induced by the
-vertices whose lists contain it. We can separate main colors
-from reserves by making a single random choice for each connected
-component of each occurrence graph. The component size controls
-how many vertices depend on that choice.
+vertices whose lists contain it. Following the reserve-separation
+construction of Wu and Peng \cite[Section~7.1]{WP}, we separate main
+colors from reserves by making a single random choice for each
+connected component of each occurrence graph, taking our reciprocal
+dispersal estimate (Theorem~\ref{th:list} under the budgets
+\eqref{eq:budget} with $b=h=B_A$) as the new input. The component
+size controls how many vertices depend on that choice.
 
 \begin{proposition}[Occurrence components]\label{prop:occ}
 Under \eqref{eq:budget}, for any
@@ -1966,7 +1980,8 @@ induced stars, \arx{2612.09037v1}, 2026.
 \bibitem{Lu}
 Z. Lu, C. Qiao, Q. Ying and H. Song,
 The Proof of the Faudree--Gy\'arf\'as--Schelp--Tuza Conjecture,
-\arx{2611.38638v1}, 2026.
+\arx{2611.38638v1}, 2026; supplementary proofs and computational
+verification at \url{https://github.com/rewere143-cell/fgst-strong-clique}.
 
 \bibitem{Luo}
 R. Luo, G. Yu and X. Zhou, The Brualdi--Quinn conjecture on strong
@@ -1994,6 +2009,6 @@ R. Wang, Strong edge coloring via random star forests,
 \bibitem{WP}
 P. Wu and Q. Peng, Reed's colouring conjecture up to a square-root
 error: local and list bounds, Zenodo preprint, 2026.
-\doi{10.5281/zenodo.25114587}.
+\doi{10.5281/zenodo.25115320}.
 \end{thebibliography}
 \end{document}
