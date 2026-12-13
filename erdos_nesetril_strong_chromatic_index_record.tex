@@ -104,6 +104,17 @@ even the loss of a linear term in passing from $5\Delta^2/4$
 to the conjectured bound matters. We make no attempt to optimize
 the threshold.
 
+Independently of the present work, Abhishek Methuku announced a proof
+of the parity-sensitive Erd\H{o}s--Ne\v{s}et\v{r}il conjecture for
+sufficiently large maximum degree in simple graphs together with a
+Lean~4 formalization \cite{Methuku}. Our proof was developed completely
+independently and sits within a broader framework that also establishes
+the exact reciprocal strong clique inequality with quantitative
+stability and rigidity (Theorem~\ref{th:exact}), explicit all-degree
+ordinary and strong list edge coloring bounds
+(Theorem~\ref{th:color}), and weighted and cover-dependent bounds for
+graphs with few or no induced five-cycles (Theorem~\ref{th:five}).
+
 \subsection{From clique size to individual degrees}
 For sufficiently large maximum degree, Molloy and Reed \cite{MR}
 gave the first improvement on the leading constant 2, stating
@@ -342,7 +353,7 @@ incidence counts. Once no clique exceeds the reciprocal threshold,
 the resulting fixed gap gives paths of constant depth. The
 Lov\'asz local lemma then disperses the uncolored vertices uniformly
 in the graph order. Section~\ref{sec:verification} describes the
-finite calculations and their scope.
+Lean~4 formalization, the finite calculations, and their scope.
 
 \section{Two moments sufficient for the exact \texorpdfstring{$5/4$}{5/4} reciprocal bound}\label{sec:moments}
 
@@ -3072,16 +3083,63 @@ Unified JSON standard output\\
 
 The finite certificate steps are the coefficient comparisons in
 Sections~\ref{sec:integer} and~\ref{sec:five}. The third module
-checks arithmetic and individual constructions. The counting
-rules, passage from moments to reciprocals, regular completion,
-rigidity, core extraction, extension for arbitrary exteriors and
-probabilistic recoloring arguments are proved in the text.
+checks arithmetic and individual constructions. The probabilistic
+coloring transfer of Section~\ref{sec:transfer} and the core-removal
+and matching arguments of Section~\ref{sec:exactlarge}
+(Theorems~\ref{th:exactcolor} and~\ref{th:color}, together with the
+coloring bounds of Theorem~\ref{th:five}(b)) are proved in the text.
 The finite graph tests do not establish the universal coloring
-statement by enumeration. No Lean~4 formalization is claimed.
+statement by enumeration.
+
+\paragraph{Lean~4 formalization and quadruple-kernel verification.}
+The complete proof of Theorem~\ref{th:exact}
+(Sections~\ref{sec:moments}--\ref{sec:rigidity}) together with
+Theorem~\ref{th:five}(a) and the reciprocal and clique inequalities of
+Theorem~\ref{th:five}(b) (Section~\ref{sec:five}) has been formalized
+end-to-end in Lean~4.35.0 with Mathlib under \path{lean/} ($192$ files,
+$66\,435$ lines). The root entry module \path{lean/ErdosNesetril.lean}
+exports four universe-polymorphic main theorems together with four
+matching definitional \texttt{rfl} specification gates tying every
+formalized statement directly to raw Mathlib \texttt{SimpleGraph}
+definitions. All eight exported declarations pass four independent
+typecheckers: Lean~4.35.0 via \texttt{lake --wfail build ErdosNesetril}
+(zero errors and zero warnings), both \texttt{leanchecker} and
+\texttt{leanchecker-paranoid} run with \texttt{--from-export}, and the
+independent Rust kernel \texttt{nanoda\_bin}, which verified all
+$35\,648$ exported declarations with zero errors. The formalization
+contains no \texttt{sorry}, no custom axioms, and no
+\texttt{native\_decide}; every exported target depends solely on the
+standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}. The repository stores the five kernel verification
+logs under \path{lean/}, and the accompanying release distributes the
+compressed proof export archive listed below.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Manuscript result & Declarations in \path{lean/ErdosNesetril.lean}\\
+\midrule
+Theorem~\ref{th:exact} & \texttt{erdos\_nesetril\_exact\_reciprocal}\\
+                       & \texttt{spec\_gate\_rfl\_exact\_reciprocal}\\
+\addlinespace[2pt]
+Theorem~\ref{th:five}(a) & \texttt{erdos\_nesetril\_induced\_c5\_weighted}\\
+                         & \texttt{spec\_gate\_rfl\_induced\_c5\_weighted}\\
+\addlinespace[2pt]
+Theorem~\ref{th:five}(b) (free) & \texttt{erdos\_nesetril\_induced\_c5\_free}\\
+                                & \texttt{spec\_gate\_rfl\_induced\_c5\_free}\\
+\addlinespace[2pt]
+Theorem~\ref{th:five}(b) (cover) & \texttt{erdos\_nesetril\_induced\_c5\_cover}\\
+                                 & \texttt{spec\_gate\_rfl\_induced\_c5\_cover}\\
+\midrule
+\multicolumn{2}{@{}l@{}}{\path{erdos_nesetril_export.ndjson.gz} (SHA-256)}\\
+\multicolumn{2}{@{}l@{}}{\texttt{11912457d8740086c27feb83c59ecce10ce83743c1fd7e26089e99510caf6085}}\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \section*{Author contributions and use of AI}
 
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \bibitem{BBDX}
@@ -3175,6 +3233,11 @@ edge-coloring holds fractionally and asymptotically,
 M. Mahdian, \href{https://research.google/pubs/the-strong-chromatic-index-of-c4-free-graphs/}{The strong chromatic index of $C_4$-free graphs},
 \emph{Random Structures Algorithms} \textbf{17} (2000), nos.~3--4,
 357--375.
+
+\bibitem{Methuku}
+A. Methuku, A proof of the Erd\H{o}s--Ne\v{s}et\v{r}il conjecture for
+large $\Delta$, Lean~4 proof repository, December 10, 2026;
+\url{https://github.com/methuku-git-hub/erdos-nesetril-lean}.
 
 \bibitem{MR}
 M. Molloy and B. Reed, A bound on the strong chromatic index

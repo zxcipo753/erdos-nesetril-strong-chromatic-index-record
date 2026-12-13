@@ -2,7 +2,9 @@
 
 [Qian Peng](https://orcid.org/0009-0009-2486-2485) (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) · December 13, 2026
 
-[Release 4.1.0](https://github.com/zxcipo753/erdos-nesetril-strong-chromatic-index-record/releases/tag/v4.1.0) · [Zenodo concept DOI 10.5281/zenodo.25033813](https://doi.org/10.5281/zenodo.25033813) · [Manuscript source](erdos_nesetril_strong_chromatic_index_record.tex) · [Citation](CITATION.cff)
+[Release 4.2.0](https://github.com/zxcipo753/erdos-nesetril-strong-chromatic-index-record/releases/tag/v4.2.0) · [Zenodo concept DOI 10.5281/zenodo.25033813](https://doi.org/10.5281/zenodo.25033813) · [Manuscript source](erdos_nesetril_strong_chromatic_index_record.tex) · [Citation](CITATION.cff)
+
+> **Quadruple-Kernel Lean 4 + Rust `nanoda_bin` Verified (`4/4` PASS):** Complete end-to-end formalization of **Theorem 2** (exact $5\Delta^2/4$ reciprocal strong clique inequality, quantitative stability, weighted form, and balanced $C_5$-blow-up rigidity) and **Theorem 4(a)–(b)** (weighted induced five-cycle inequalities, induced-$C_5$-free reciprocal/clique bound $1.2216587065$, and induced-$C_5$-cover reciprocal bound) in Lean 4.35.0 + Mathlib under [`lean/`](lean/) (`192` files, `66,435` lines, `0 sorry`, `0` custom axioms, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only, `4` universe-polymorphic main theorems + `4` native Mathlib `rfl` Spec-Gates, independently verified across `lake --wfail build ErdosNesetril`, `leanchecker --from-export`, `leanchecker-paranoid --from-export`, and Rust `nanoda_bin` checking `35,648` declarations with `0` errors).
 
 For every integer $\Delta\ge 10^{1000}$ and every finite simple graph $G$ of maximum degree at most $\Delta$, Theorem 1 proves
 
@@ -16,6 +18,8 @@ uniformly in $|V(G)|$. This proves the parity-sensitive Erdős–Nešetřil stro
 Section 8 removes an enlarged five-part core whenever a strong clique has reciprocal sum close to one. A fixed gap in that sum on the residual graph allows recoloring along paths of bounded length using the Lovász local lemma. In reverse order, every coloring of the induced exterior extends over the removed core and its crossing edges. Missing links supply induced pairs of edges that can share colors. Hall's criterion reduces the remaining assignments to counting colors blocked on an entire set of edges. The proof couples the inward and outward degrees of each exterior vertex and treats the two tight odd-degree cases by exact counts.
 
 For **every** $\Delta\ge1$ the ordinary and list bounds have leading term $5\Delta^2/4$ with respective errors $O(\Delta\log(2\Delta))$ and $O(\Delta\log(2\Delta)+\log(2+|V(G)|))$. The ordinary error is uniform in graph order. The exact reciprocal inequality gives quantitative stability and rigidity. In graphs without induced five-cycles the quadratic coefficient for clique size and both coloring bounds drops to $1.2216587065$.
+
+Independently of this work, Abhishek Methuku announced a proof and Lean 4 formalization of the parity-sensitive large-$\Delta$ Erdős–Nešetřil conjecture for simple graphs ([`methuku-git-hub/erdos-nesetril-lean`](https://github.com/methuku-git-hub/erdos-nesetril-lean), December 10, 2026); our proof was developed completely independently within the unified reciprocal, list, and induced five-cycle framework above.
 
 ## The reciprocal inequality
 
@@ -75,7 +79,27 @@ The [driver](scripts/verify_all.py) runs three standalone modules. Both modes ch
 
 The driver runs **101 negative controls** ($36+27+38$). For each of the four scripts the abstract syntax tree counts are `0/0/0/0` for assertions, floating-point or complex literals, true divisions, and disallowed imports or dynamic execution. The unified JSON output is identical in fast and full modes, with and without `-O`.
 
-The coefficient comparisons in Sections 4 and 6 are finite proof steps. The large-degree module checks arithmetic and individual constructions. The manuscript proves the counting rules, the moment and reciprocal estimates from the certificates, regular completion, rigidity, core extraction, extension over arbitrary exterior colorings, and the probabilistic coloring arguments. The graph sweeps do not prove the universal theorem by enumeration. There is no proof-assistant formalization.
+The coefficient comparisons in Sections 4 and 6 are finite proof steps. The large-degree module checks arithmetic and individual constructions. The probabilistic coloring transfer of Section 7 and the core-removal and matching arguments of Section 8 (Theorems 1 and 3 and the coloring inequalities of Theorem 4(b)) are proved in the manuscript text. The graph sweeps do not prove the universal theorem by enumeration.
+
+## Lean 4 formalization and quadruple-kernel verification
+
+The complete proof of **Theorem 2** (Sections 2–5) together with **Theorem 4(a)** and the reciprocal and clique bounds of **Theorem 4(b)** (Section 6) is formalized end-to-end in Lean 4.35.0 with Mathlib under [`lean/`](lean/) (`192` `.lean` files, `66,435` lines). The root entry module [`lean/ErdosNesetril.lean`](lean/ErdosNesetril.lean) exports 8 declarations — 4 universe-polymorphic theorems (`V : Type u`) and 4 matching definitional `rfl` specification gates tied directly to raw Mathlib `SimpleGraph`:
+
+| Manuscript result | Exported theorem | Definitional `rfl` Spec-Gate |
+| --- | --- | --- |
+| Theorem 2 (Sections 2–5) | `ErdosNesetril.erdos_nesetril_exact_reciprocal` | `ErdosNesetril.spec_gate_rfl_exact_reciprocal` |
+| Theorem 4(a) (Section 6) | `ErdosNesetril.erdos_nesetril_induced_c5_weighted` | `ErdosNesetril.spec_gate_rfl_induced_c5_weighted` |
+| Theorem 4(b), induced-$C_5$-free | `ErdosNesetril.erdos_nesetril_induced_c5_free` | `ErdosNesetril.spec_gate_rfl_induced_c5_free` |
+| Theorem 4(b), induced-$C_5$ cover | `ErdosNesetril.erdos_nesetril_induced_c5_cover` | `ErdosNesetril.spec_gate_rfl_induced_c5_cover` |
+
+All 8 declarations passed four independent typecheckers with `0 sorry`, `0` custom axioms, `0 native_decide`, and standard axioms `[propext, Classical.choice, Quot.sound]` only:
+
+1. **Lean 4.35.0** (`cd lean && lake --wfail build ErdosNesetril`) — `0` errors, `0` warnings ([`lean/build_r8.log`](lean/build_r8.log), [`lean/axioms_report.txt`](lean/axioms_report.txt)).
+2. **`leanchecker --from-export`** — `Lean default kernel accepts the solution` ([`lean/leanchecker_report.txt`](lean/leanchecker_report.txt)).
+3. **`leanchecker-paranoid --from-export`** — `Lean default kernel accepts the solution` ([`lean/leanchecker_paranoid_report.txt`](lean/leanchecker_paranoid_report.txt)).
+4. **Rust `nanoda_bin`** ([`lean/nanoda.json`](lean/nanoda.json)) — `Checked 35648 declarations with no errors` ([`lean/nanoda_report.txt`](lean/nanoda_report.txt)).
+
+The compressed proof export archive `erdos_nesetril_export.ndjson.gz` (57,125,989 bytes, SHA-256 `11912457d8740086c27feb83c59ecce10ce83743c1fd7e26089e99510caf6085`) is distributed as a release asset on GitHub and Zenodo.
 
 | File or output | SHA-256 |
 | --- | --- |

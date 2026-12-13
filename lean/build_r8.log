@@ -1,0 +1,27 @@
+============================================================
+[2026-12-13T03:46:27Z] PROJECT 3 (RUN 8): ErdosNesetril
+============================================================
+[2026-12-13T03:46:27Z] Running taskset -c 0-7 lake --wfail build ErdosNesetril...
+✔ [3341/3349] Built ErdosNesetril.ExactSecH (2.9s)
+✔ [3342/3349] Built ErdosNesetril.ExactSecP1 (3.1s)
+✔ [3343/3349] Built ErdosNesetril.ExactSecP3 (3.1s)
+✔ [3345/3349] Built ErdosNesetril.ExactSecP2 (3.2s)
+✔ [3346/3349] Built ErdosNesetril.ExactSecP4 (2.9s)
+✔ [3347/3349] Built ErdosNesetril.MainTheorem (5.0s)
+✔ [3348/3349] Built ErdosNesetril (2.0s)
+Build completed successfully (3349 jobs).
+[2026-12-13T03:46:43Z] lake --wfail build ErdosNesetril exited with 0
+[2026-12-13T03:46:43Z] Running #print axioms check on all 8 targets...
+'ErdosNesetril.erdos_nesetril_exact_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetril.erdos_nesetril_induced_c5_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetril.erdos_nesetril_induced_c5_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetril.erdos_nesetril_induced_c5_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetril.spec_gate_rfl_exact_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetril.spec_gate_rfl_induced_c5_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetril.spec_gate_rfl_induced_c5_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetril.spec_gate_rfl_induced_c5_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2026-12-13T03:47:01Z] Running leanexport...
+[2026-12-13T03:47:26Z] leanexport exited with 0 (size: -rw-r--r-- 1 root root 334M Dec 13 03:47 /root/work/erdos_nesetril/erdos_nesetril_export.ndjson)
+[2026-12-13T03:47:26Z] Running leanchecker --from-export...
+Lean default kernel accepts the solution
+[2026-12-13T06:27:15Z] Running leanchecker-paranoid --from-export...

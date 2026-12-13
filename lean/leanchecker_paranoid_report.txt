@@ -1,0 +1,3 @@
+[2026-12-13T04:56:14Z] Starting parallel leanchecker-paranoid --from-export...
+Lean default kernel accepts the solution
+PARANOID_PARALLEL_RC=0 at 2026-12-13T08:46:16Z

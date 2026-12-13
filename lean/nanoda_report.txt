@@ -1,0 +1,9 @@
+[2026-12-13T03:57:19Z] Starting parallel nanoda_bin on erdos_nesetril_export.ndjson...
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 35648 declarations with no errors
+NANODA_PARALLEL_RC=0

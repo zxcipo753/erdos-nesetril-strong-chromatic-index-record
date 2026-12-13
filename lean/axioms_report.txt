@@ -1,0 +1,8 @@
+'ErdosNesetril.erdos_nesetril_exact_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetril.erdos_nesetril_induced_c5_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetril.erdos_nesetril_induced_c5_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetril.erdos_nesetril_induced_c5_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetril.spec_gate_rfl_exact_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetril.spec_gate_rfl_induced_c5_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetril.spec_gate_rfl_induced_c5_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosNesetril.spec_gate_rfl_induced_c5_cover' depends on axioms: [propext, Classical.choice, Quot.sound]

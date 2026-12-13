@@ -1,7 +1,11 @@
 __pycache__/
 *.py[cod]
 *.log
+!lean/build_r8.log
 .DS_Store
 release/
+lean/.lake/
+*.ndjson
+*.ndjson.gz
 *_LOCAL_ONLY*
 POSTPUB*
