@@ -2,7 +2,7 @@
 
 [Qian Peng](https://orcid.org/0009-0009-2486-2485) (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) · December 13, 2026
 
-[Release 4.0.0](https://github.com/zxcipo753/erdos-nesetril-strong-chromatic-index-record/releases/tag/v4.0.0) · [Zenodo concept DOI 10.5281/zenodo.25033813](https://doi.org/10.5281/zenodo.25033813) · [Manuscript source](erdos_nesetril_strong_chromatic_index_record.tex) · [Citation](CITATION.cff)
+[Release 4.1.0](https://github.com/zxcipo753/erdos-nesetril-strong-chromatic-index-record/releases/tag/v4.1.0) · [Zenodo concept DOI 10.5281/zenodo.25033813](https://doi.org/10.5281/zenodo.25033813) · [Manuscript source](erdos_nesetril_strong_chromatic_index_record.tex) · [Citation](CITATION.cff)
 
 For every integer $\Delta\ge 10^{1000}$ and every finite simple graph $G$ of maximum degree at most $\Delta$, Theorem 1 proves
 
